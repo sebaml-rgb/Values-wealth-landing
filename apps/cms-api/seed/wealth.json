@@ -1,0 +1,72 @@
+{
+  "slug": "wealth",
+  "locale": "es-CL",
+  "seo": {
+    "title": "A&G Wealth Solutions | Gestión patrimonial y family office",
+    "description": "Asesoría patrimonial multigeneracional para familias, empresarios y profesionales, con el respaldo de A&G, primer multi-family office de España.",
+    "canonical": "https://valuescorp.cl/wealth",
+    "ogImage": "/assets/og-image.jpg"
+  },
+  "utility": {
+    "officesLabel": "Oficinas",
+    "clientAccessLabel": "Acceso clientes",
+    "languageLabel": "Español"
+  },
+  "nav": {
+    "brandAria": "Values Corp A&G Wealth Solutions, inicio",
+    "logoSrc": "/assets/logo-lockup-wealth.png?v=5",
+    "links": [
+      { "label": "Gestión patrimonial", "href": "#gestion" },
+      { "label": "Estrategia de inversión", "href": "#estrategia" },
+      { "label": "Mercados en línea", "href": "#equipo" },
+      { "label": "Contacto", "href": "#contacto" }
+    ],
+    "ctaLabel": "Agendar reunión"
+  },
+  "hero": {
+    "kicker": "Gestión patrimonial independiente",
+    "title": "Construimos el valor que trasciende generaciones",
+    "subtitle": "Estrategias a tu medida, sin conflictos de interés.",
+    "primaryCta": { "label": "Agendar reunión", "href": "#contacto" },
+    "secondaryCta": { "label": "Conocer nuestro enfoque", "href": "#estrategia" },
+    "taglines": [
+      "Tranquilidad hoy, respaldo para el mañana",
+      "Credibilidad local, visión global"
+    ],
+    "videoWebm": null,
+    "videoMp4": "/assets/hero-wealth-bg.web.mp4",
+    "videoMp4Fallback": "/assets/hero-wealth-bg.mp4"
+  },
+  "sections": {
+    "gestion": {
+      "kicker": "A quién acompañamos",
+      "title": "Un modelo de asesoría distinto para cada etapa patrimonial",
+      "intro": "Pasa el cursor sobre cada tarjeta para ver el enfoque. En móvil, toca una vez para girar y de nuevo para ir al contacto.",
+      "cards": [
+        {
+          "id": "familias",
+          "title": "Familias y legados",
+          "image": "/assets/seg-familias-abs.webp",
+          "backText": "Planificación multigeneracional, protocolos de sucesión y consolidación del patrimonio familiar con un mismo interlocutor."
+        },
+        {
+          "id": "empresarios",
+          "title": "Empresarios y emprendedores",
+          "image": "/assets/seg-empresarios-abs.webp",
+          "backText": "Liquidez, diversificación del riesgo concentrado y acompañamiento en ventas, reinversiones y retiros."
+        },
+        {
+          "id": "profesionales",
+          "title": "Profesionales independientes",
+          "image": "/assets/seg-profesionales-abs.webp",
+          "backText": "Estructura patrimonial, ahorro disciplinado y carteras alineadas a horizontes de largo plazo."
+        }
+      ]
+    },
+    "contacto": {
+      "title": "Agendar reunión",
+      "intro": "Cuéntanos tu perfil y te contactaremos para coordinar una conversación confidencial.",
+      "submitLabel": "Agendar reunión"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+.admin {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  font-family: system-ui, sans-serif;
+}
+
+.admin textarea {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.admin__actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.admin__hint {
+  color: #555;
+  font-size: 14px;
+}
+
+.admin__ok {
+  color: #0a6;
+}
+
+.admin__err {
+  color: #b00;
+}

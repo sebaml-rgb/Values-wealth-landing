@@ -1,0 +1,23 @@
+<main class="admin">
+  <h1>CMS Wealth</h1>
+  <p class="admin__hint">Panel interno. En Azure, protege <code>/admin</code> con Entra ID (Static Web Apps).</p>
+
+  @if (!page()) {
+    <label>
+      Token de administración
+      <input type="password" [ngModel]="token()" (ngModelChange)="token.set($event)" />
+    </label>
+    <button type="button" (click)="connect()">Conectar</button>
+  } @else {
+    <textarea rows="28" [ngModel]="rawJson()" (ngModelChange)="rawJson.set($event)"></textarea>
+    <div class="admin__actions">
+      <button type="button" (click)="save()">Guardar en CMS</button>
+      <a href="/">Ver sitio</a>
+    </div>
+    @switch (status()) {
+      @case ('saved') { <p class="admin__ok">Contenido actualizado.</p> }
+      @case ('error') { <p class="admin__err">Error al cargar o guardar.</p> }
+      @case ('loading') { <p>Cargando…</p> }
+    }
+  }
+</main>

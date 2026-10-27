@@ -1,0 +1,19 @@
+@import './styles/wealth-tokens';
+
+* {
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: var(--vc-ws-font);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--vc-ws-focus);
+  outline-offset: 3px;
+}
