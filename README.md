@@ -5,16 +5,26 @@ Landing **A&G Wealth Solutions**: legacy estático (`index.html`) + **Angular** 
 ## Desarrollo local (recomendado)
 
 ```bash
-npm install
-npm run cms:install          # solo formulario de contacto (Resend)
-cd wordpress && docker compose up -d   # primera vez: instalar WP en :8080
-npm run dev:wp
+npm run dev:local
 ```
+
+Abre en Chrome **http://localhost:4200** (no uses `file://` ni abras `index.html` desde el Finder).
+
+WordPress opcional: `npm run wp:up` → http://127.0.0.1:8080/wp-admin/install.php
+
+### Si Chrome “no funciona”
+
+| Problema | Solución |
+|----------|----------|
+| Blanco / error de carga | Mantén `npm run dev:local` abierto (Angular `:4200` + CMS `:7071`). |
+| Abriste el HTML a mano | Solo vale **http://localhost:4200** con el servidor levantado. |
+| wp-admin no carga | Usa **127.0.0.1:8080** en lugar de `localhost` (Docker en Mac). |
+| Puerto en uso | Mata otros `ng serve` / `npx serve` y repite `npm run dev:local`. |
 
 | Qué | URL |
 |-----|-----|
 | Sitio (Angular) | http://localhost:4200/ |
-| **Editar contenido (WordPress)** | http://localhost:8080/wp-admin → **Wealth Landing** |
+| **Editar contenido (WordPress)** | http://127.0.0.1:8080/wp-admin → **Wealth Landing** |
 | Atajo desde Angular | http://localhost:4200/admin |
 | API contenido | http://localhost:8080/wp-json/values/v1/wealth |
 | Contacto (API Node) | `POST /api/contact` vía proxy → `:7071` |

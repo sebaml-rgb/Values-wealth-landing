@@ -5,6 +5,6 @@ export const environment = {
   apiBaseUrl: '',
   contentProvider: 'wordpress' as ContentProvider,
   wordpressWealthPath: '/wp-json/values/v1/wealth',
-  /** Panel de edición (WordPress wp-admin). */
-  wordpressAdminUrl: 'http://localhost:8080/wp-admin/admin.php?page=values-wealth-landing',
+  wordpressDirectUrl: 'http://127.0.0.1:8080/wp-json/values/v1/wealth',
+  wordpressAdminUrl: 'http://127.0.0.1:8080/wp-admin/admin.php?page=values-wealth-landing',
 };

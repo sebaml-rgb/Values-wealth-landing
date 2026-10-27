@@ -11,7 +11,8 @@
     "wp:down": "docker compose -f wordpress/docker-compose.yml down",
     "wp:logs": "docker compose -f wordpress/docker-compose.yml logs -f wordpress",
     "dev": "npm run cms:seed && concurrently -k \"npm run cms:dev\" \"npm run web:dev\"",
-    "dev:wp": "npm run cms:seed && concurrently -k \"npm run cms:dev\" \"npm run web:dev\""
+    "dev:wp": "npm run cms:seed && concurrently -k \"npm run cms:dev\" \"npm run web:dev\"",
+    "dev:local": "bash scripts/dev-local.sh"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
