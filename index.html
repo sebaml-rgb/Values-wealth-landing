@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<!-- Misma política de scripts que index: React en /vendor/, contacto POST same-origin. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A&amp;G Wealth Solutions | Gestión patrimonial y family office</title>
+<meta name="description" content="Asesoría patrimonial multigeneracional para familias, empresarios y profesionales, con el respaldo de A&amp;G, primer multi-family office de España.">
+<link rel="canonical" href="https://valuescorp.cl/wealth">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#276678">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Values Corp">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="A&amp;G Wealth Solutions | Gestión patrimonial y family office">
+<meta property="og:description" content="Asesoría patrimonial multigeneracional para familias, empresarios y profesionales, con el respaldo de A&amp;G, primer multi-family office de España.">
+<meta property="og:url" content="https://valuescorp.cl/wealth">
+<meta property="og:image" content="https://valuescorp.cl/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "@id": "https://valuescorp.cl/wealth#service", "name": "Values Corp A&G Wealth Solutions", "url": "https://valuescorp.cl/wealth", "description": "Gestión patrimonial y asesoría de inversiones multigeneracional en Chile.", "areaServed": {"@type": "Country", "name": "Chile"}, "email": "contacto@valuescorp.cl", "parentOrganization": {"@id": "https://valuescorp.cl/#org", "name": "Values Corp"}}</script>
+<script src="./vendor/boot-resources.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="/assets/fonts/montserrat/montserrat.css" />
+<style>
+  /* Hallmark · polish · wealth · built: Values Corp · brand: A&G Wealth Solutions */
+  /* critique: dc-runtime inline colours remain; tokens cover chrome, focus and controls */
+  /* waive: 54 · uppercase lockup art in bundled logo PNG */
+  :root {
+    --vc-ws-accent: #68A2B9;
+    --vc-ws-accent-deep: #4E8AA3;
+    --vc-ws-ink: #202020;
+    --vc-ws-ink-muted: #4A4A4A;
+    --vc-ws-surface: #F6F7F7;
+    --vc-ws-surface-page: #FBFCFC;
+    --vc-ws-on-dark: #FFFFFF;
+    --vc-ws-dark: #23404D;
+    --vc-ws-dark-soft: #DDEAF0;
+    --vc-ws-dark-muted: #B4D0DD;
+    --vc-ws-hairline: #D9D9D9;
+    --vc-ws-link: var(--vc-ws-accent-deep);
+    --vc-ws-container: 1280px;
+    --vc-ws-gutter: 24px;
+    --vc-ws-header-stack: 122px;
+    --vc-ws-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --vc-ws-motion: 220ms;
+    --vc-ws-focus: #23404D;
+    --vc-ws-font: Montserrat, sans-serif;
+    --vc-ws-utility-sep: rgba(255, 255, 255, 0.35);
+    --vc-ws-header-shadow: rgba(217, 217, 217, 0.6);
+    --vc-ws-shade-top: rgba(35, 64, 77, 0.82);
+    --vc-ws-shade-mid: rgba(35, 64, 77, 0.12);
+    --vc-ws-hero-video-filter: sepia(0.22) saturate(1.35) hue-rotate(156deg) brightness(0.9) contrast(1.04);
+  }
+  html, body { overflow-x: clip; }
+  html { scroll-padding-top: var(--vc-ws-header-stack); }
+  [id] { scroll-margin-top: var(--vc-ws-header-stack); }
+  body {
+    margin: 0;
+    font-family: var(--vc-ws-font);
+    color: var(--vc-ws-ink);
+    background: var(--vc-ws-surface-page);
+    -webkit-font-smoothing: antialiased;
+  }
+  * { box-sizing: border-box; }
+  a { color: var(--vc-ws-link); text-decoration: none; transition: color var(--vc-ws-motion) var(--vc-ws-ease); }
+  a:hover { color: var(--vc-ws-ink); }
+  input, select, textarea, button { font-family: var(--vc-ws-font); }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--vc-ws-focus);
+    outline-offset: 3px;
+  }
+  .vc-ws-skip {
+    position: absolute;
+    left: var(--vc-ws-gutter);
+    top: -48px;
+    z-index: 100;
+    padding: 12px 18px;
+    background: var(--vc-ws-dark);
+    color: var(--vc-ws-on-dark);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+  .vc-ws-skip:focus { top: 12px; }
+  .vc-ws-page { width: 100%; }
+  .vc-ws-utility {
+    background: var(--vc-ws-dark);
+    color: var(--vc-ws-on-dark);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .vc-ws-utility__inner {
+    max-width: var(--vc-ws-container);
+    margin: 0 auto;
+    padding: 8px var(--vc-ws-gutter);
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .vc-ws-utility a { color: var(--vc-ws-dark-soft); }
+  .vc-ws-utility a:hover { color: var(--vc-ws-on-dark); }
+  .vc-ws-utility__sep { color: var(--vc-ws-utility-sep); user-select: none; }
+  .vc-ws-utility__soon { color: var(--vc-ws-on-dark); opacity: 0.85; cursor: default; }
+  .vc-ws-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--vc-ws-on-dark);
+    border-bottom: 1px solid var(--vc-ws-hairline);
+    box-shadow: 0 1px 0 var(--vc-ws-header-shadow);
+  }
+  .vc-ws-header__inner {
+    max-width: var(--vc-ws-container);
+    margin: 0 auto;
+    padding: 14px var(--vc-ws-gutter);
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .vc-ws-brand {
+    display: block;
+    flex-shrink: 0;
+    line-height: 0;
+  }
+  .vc-ws-brand img {
+    display: block;
+    width: min(100%, 280px);
+    height: auto;
+    max-height: 40px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .vc-ws-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 12px;
+  }
+  .vc-ws-nav__link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vc-ws-ink);
+    padding: 8px 4px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .vc-ws-nav__link:hover { color: var(--vc-ws-accent); }
+  .vc-ws-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 14px 26px;
+    min-height: 48px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background var(--vc-ws-motion) var(--vc-ws-ease), color var(--vc-ws-motion) var(--vc-ws-ease), border-color var(--vc-ws-motion) var(--vc-ws-ease), transform var(--vc-ws-motion) var(--vc-ws-ease);
+  }
+  .vc-ws-btn:hover { transform: translateY(-1px); }
+  .vc-ws-btn:active { transform: translateY(0); }
+  .vc-ws-btn--primary {
+    background: var(--vc-ws-accent);
+    color: var(--vc-ws-on-dark);
+    border-color: var(--vc-ws-accent);
+  }
+  .vc-ws-btn--primary:hover {
+    background: var(--vc-ws-accent-deep);
+    border-color: var(--vc-ws-accent-deep);
+    color: var(--vc-ws-on-dark);
+  }
+  .vc-ws-btn--outline {
+    background: transparent;
+    color: var(--vc-ws-accent-deep);
+    border-color: var(--vc-ws-accent);
+  }
+  .vc-ws-btn--outline:hover {
+    background: var(--vc-ws-dark-soft);
+    color: var(--vc-ws-dark);
+  }
+  .vc-ws-kicker {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--vc-ws-accent-deep);
+    margin: 0 0 16px;
+  }
+  .vc-ws-kicker--on-dark { color: var(--vc-ws-dark-muted); margin-bottom: 20px; }
+  .vc-ws-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--vc-ws-hairline);
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .vc-ws-tab {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 16px 22px;
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: var(--vc-ws-ink-muted);
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color var(--vc-ws-motion) var(--vc-ws-ease), border-color var(--vc-ws-motion) var(--vc-ws-ease);
+  }
+  .vc-ws-tab[aria-selected="true"] {
+    font-weight: 700;
+    color: var(--vc-ws-ink);
+    border-bottom-color: var(--vc-ws-accent);
+  }
+  .vc-ws-tab:hover { color: var(--vc-ws-ink); }
+  .vc-ws-horizon {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--vc-ws-accent);
+  }
+  [data-parallax] { will-change: transform; }
+  [data-parallax-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  [data-parallax-reveal].dc-parallax-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.75s var(--vc-ws-ease), transform 0.75s var(--vc-ws-ease);
+    transition-delay: calc(var(--reveal-delay, 0) * 90ms);
+  }
+  .vc-ws-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--vc-ws-dark);
+    min-height: clamp(520px, 72vh, 720px);
+  }
+  .vc-ws-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .vc-ws-hero__video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    display: block;
+    opacity: 0.62;
+    filter: var(--vc-ws-hero-video-filter);
+  }
+  .vc-ws-hero__colorwash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      125deg,
+      rgba(35, 64, 77, 0.38) 0%,
+      rgba(78, 138, 163, 0.22) 55%,
+      rgba(104, 162, 185, 0.14) 100%
+    );
+    mix-blend-mode: color;
+    opacity: 0.85;
+  }
+  .vc-ws-hero__veil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(35, 64, 77, 0.42) 0%,
+      rgba(35, 64, 77, 0.12) 42%,
+      transparent 68%
+    );
+  }
+  .vc-ws-hero__copy {
+    position: relative;
+    z-index: 2;
+    padding: 0;
+    max-width: 560px;
+    min-width: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .vc-ws-hero__copy .vc-ws-kicker {
+    color: rgba(221, 234, 240, 0.82);
+    font-weight: 600;
+  }
+  .vc-ws-hero__copy h1 {
+    color: rgba(255, 255, 255, 0.96);
+    font-weight: 300;
+  }
+  .vc-ws-hero__copy p {
+    color: rgba(221, 234, 240, 0.88);
+    font-weight: 400;
+  }
+  .vc-ws-hero__copy .vc-ws-hero__tagline {
+    color: rgba(221, 234, 240, 0.75);
+    font-weight: 500;
+  }
+  .vc-ws-hero__copy .vc-ws-hero__tagline-accent {
+    color: rgba(180, 208, 221, 0.9);
+    font-weight: 500;
+  }
+  .vc-ws-hero__copy .vc-ws-btn--outline {
+    color: var(--vc-ws-on-dark);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+  .vc-ws-hero__copy .vc-ws-btn--outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--vc-ws-on-dark);
+    border-color: var(--vc-ws-on-dark);
+  }
+  .vc-ws-hero__inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--vc-ws-container);
+    margin: 0 auto;
+    padding: clamp(48px, 6vw, 88px) var(--vc-ws-gutter);
+    display: flex;
+    align-items: center;
+    min-height: inherit;
+  }
+  .vc-ws-hero__chevrons {
+    position: absolute;
+    right: 6%;
+    bottom: 10%;
+    width: min(46vw, 480px);
+    height: min(38vh, 340px);
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+  }
+  .vc-ws-hero__chevron-svg {
+    position: absolute;
+    bottom: 0;
+    height: auto;
+    aspect-ratio: 100 / 60.7;
+  }
+  .vc-ws-hero__chevron-svg--back {
+    right: -8%;
+    width: 108%;
+    opacity: 0.55;
+  }
+  .vc-ws-hero__chevron-svg--front {
+    right: 0;
+    width: 100%;
+    opacity: 0.72;
+  }
+  .vc-ws-hero__chevron-path--back {
+    fill: rgba(255, 255, 255, 0.14);
+    stroke: rgba(221, 234, 240, 0.28);
+    stroke-width: 0.35;
+  }
+  .vc-ws-hero__chevron-path--front {
+    fill: rgba(104, 162, 185, 0.22);
+    stroke: rgba(221, 234, 240, 0.35);
+    stroke-width: 0.4;
+  }
+  .vc-ws-flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 24px;
+    perspective: 1400px;
+  }
+  .vc-ws-flip {
+    display: block;
+    height: 420px;
+    perspective: 1200px;
+    color: inherit;
+    border-radius: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vc-ws-flip:focus-visible { outline-offset: 4px; }
+  .vc-ws-flip__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s var(--vc-ws-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .vc-ws-flip:hover .vc-ws-flip__inner,
+    .vc-ws-flip:focus-within .vc-ws-flip__inner {
+      transform: rotateY(180deg);
+    }
+  }
+  .vc-ws-flip.is-flipped .vc-ws-flip__inner {
+    transform: rotateY(180deg);
+  }
+  .vc-ws-flip__face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .vc-ws-flip__face--back {
+    transform: rotateY(180deg);
+    background: var(--vc-ws-dark);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .vc-ws-flip__face--back h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--vc-ws-on-dark);
+  }
+  .vc-ws-flip__face--back p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--vc-ws-dark-soft);
+  }
+  .vc-ws-flip__media {
+    position: absolute;
+    inset: -8% 0 0;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+  }
+  .vc-ws-flip__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--vc-ws-shade-top) 0%, var(--vc-ws-shade-mid) 58%);
+    pointer-events: none;
+  }
+  .vc-ws-flip__pill {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    display: inline-block;
+    background: var(--vc-ws-accent-deep);
+    color: var(--vc-ws-on-dark);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 22px;
+    border-radius: 999px;
+  }
+  .vc-ws-flip__hint {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vc-ws-dark-muted);
+  }
+  .vc-ws-field label {
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vc-ws-ink-muted);
+  }
+  .vc-ws-field input,
+  .vc-ws-field select,
+  .vc-ws-field textarea {
+    border: 1px solid var(--vc-ws-hairline);
+    background: var(--vc-ws-on-dark);
+    padding: 14px 16px;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--vc-ws-ink);
+    border-radius: 4px;
+    width: 100%;
+  }
+  .vc-ws-field textarea { min-height: 96px; resize: vertical; }
+  .vc-ws-form-status { min-height: 1.25em; white-space: nowrap; }
+  .vc-ws-form-status [style*="display: none"] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .vc-ws-btn:hover { transform: none; }
+    [data-parallax] { will-change: auto; }
+    [data-parallax-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+    .vc-ws-flip__inner { transform: none !important; }
+    .vc-ws-flip__face--back { position: relative; transform: none; margin-top: 12px; }
+    .vc-ws-flip { height: auto; }
+    .vc-ws-flip__inner { height: auto; display: grid; gap: 0; }
+    .vc-ws-flip__face { position: relative; inset: auto; }
+    .vc-ws-hero__video { display: none; filter: none; }
+    .vc-ws-hero__colorwash { display: none; }
+  }
+</style>
+</helmet>
+
+<div class="vc-ws-page">
+
+  <a class="vc-ws-skip" href="#contacto">Ir al contacto</a>
+
+  <div class="vc-ws-utility">
+    <div class="vc-ws-utility__inner">
+      <a href="#contacto">Oficinas</a>
+      <span class="vc-ws-utility__sep" aria-hidden="true">|</span>
+      <span class="vc-ws-utility__soon" title="Próximamente">Acceso clientes</span>
+      <span class="vc-ws-utility__sep" aria-hidden="true">|</span>
+      <span lang="es">Español</span>
+    </div>
+  </div>
+
+  <header class="vc-ws-header">
+    <div class="vc-ws-header__inner">
+      <a href="/" class="vc-ws-brand" aria-label="Values Corp A&amp;G Wealth Solutions, inicio">
+        <img width="2493" height="356" src="assets/logo-lockup-wealth.png?v=5" alt="" />
+      </a>
+      <nav class="vc-ws-nav" aria-label="Secciones principales">
+        <a class="vc-ws-nav__link" href="#gestion">Gestión patrimonial</a>
+        <a class="vc-ws-nav__link" href="#estrategia">Estrategia de inversión</a>
+        <a class="vc-ws-nav__link" href="#equipo">Mercados en línea</a>
+        <a class="vc-ws-nav__link" href="#contacto">Contacto</a>
+        <a class="vc-ws-btn vc-ws-btn--primary" href="#contacto">Agendar reunión</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="vc-ws-hero">
+    <div class="vc-ws-hero__media" aria-hidden="true">
+      <video class="vc-ws-hero__video" autoplay muted loop playsinline preload="auto" title="">
+        <source src="/assets/hero-wealth-bg.web.mp4" type="video/mp4" />
+        <source src="/assets/hero-wealth-bg.mp4" type="video/mp4" />
+      </video>
+      <div class="vc-ws-hero__colorwash"></div>
+      <div class="vc-ws-hero__veil"></div>
+    </div>
+    <div class="vc-ws-hero__chevrons" data-parallax="0.04" aria-hidden="true">
+      <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--back" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
+        <path class="vc-ws-hero__chevron-path--back" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
+      </svg>
+      <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--front" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
+        <path class="vc-ws-hero__chevron-path--front" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
+      </svg>
+    </div>
+    <div class="vc-ws-hero__inner">
+      <div class="vc-ws-hero__copy">
+        <p class="vc-ws-kicker">Gestión patrimonial independiente</p>
+        <h1 style="font-size:clamp(36px,4.4vw,60px);font-weight:300;line-height:1.08;letter-spacing:-0.02em;margin:0 0 24px;text-wrap:pretty;overflow-wrap:break-word">Construimos el valor que trasciende generaciones</h1>
+        <p style="font-size:17px;line-height:1.65;margin:0 0 32px;max-width:480px;text-wrap:pretty">Estrategias a tu medida, sin conflictos de interés.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a class="vc-ws-btn vc-ws-btn--primary" href="#contacto">Agendar reunión</a>
+          <a class="vc-ws-btn vc-ws-btn--outline" href="#estrategia">Conocer nuestro enfoque</a>
+        </div>
+        <div class="vc-ws-hero__tagline" style="margin-top:44px;display:flex;gap:32px;flex-wrap:wrap;font-size:13px">
+          <span>Tranquilidad hoy, respaldo para el mañana</span>
+          <span class="vc-ws-hero__tagline-accent">Credibilidad local, visión global</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gestion" style="max-width:1280px;margin:0 auto;padding:96px 24px 0">
+    <div data-parallax-reveal style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:40px">
+      <div style="max-width:620px">
+        <p class="vc-ws-kicker">A quién acompañamos</p>
+        <h2 style="font-size:clamp(28px,3vw,38px);font-weight:300;line-height:1.15;letter-spacing:-0.01em;margin:0">Un modelo de asesoría distinto para cada etapa patrimonial</h2>
+        <p style="font-size:15px;line-height:1.6;color:var(--vc-ws-ink-muted);margin:16px 0 0;max-width:520px">Pasa el cursor sobre cada tarjeta para ver el enfoque. En móvil, toca una vez para girar y de nuevo para ir al contacto.</p>
+      </div>
+      <a href="#contacto" style="font-size:14px;font-weight:700;color:var(--vc-ws-link);border-bottom:1px solid var(--vc-ws-accent);padding-bottom:4px">Ver todas las soluciones</a>
+    </div>
+    <div class="vc-ws-flip-grid">
+      <a class="vc-ws-flip" data-parallax-reveal style="--reveal-delay:0" href="#contacto" aria-label="Familias y legados">
+        <div class="vc-ws-flip__inner">
+          <div class="vc-ws-flip__face vc-ws-flip__face--front">
+            <img class="vc-ws-flip__media" data-parallax="0.04" width="914" height="1600" src="assets/seg-familias-abs.webp" alt="" />
+            <div class="vc-ws-flip__shade"></div>
+            <span class="vc-ws-flip__pill">Familias y legados</span>
+          </div>
+          <div class="vc-ws-flip__face vc-ws-flip__face--back">
+            <span class="vc-ws-flip__hint">Enfoque</span>
+            <h3>Familias y legados</h3>
+            <p>Planificación multigeneracional, protocolos de sucesión y consolidación del patrimonio familiar con un mismo interlocutor.</p>
+          </div>
+        </div>
+      </a>
+      <a class="vc-ws-flip" data-parallax-reveal style="--reveal-delay:1" href="#contacto" aria-label="Empresarios y emprendedores">
+        <div class="vc-ws-flip__inner">
+          <div class="vc-ws-flip__face vc-ws-flip__face--front">
+            <img class="vc-ws-flip__media" data-parallax="0.05" width="900" height="1600" src="assets/seg-empresarios-abs.webp" alt="" />
+            <div class="vc-ws-flip__shade"></div>
+            <span class="vc-ws-flip__pill">Empresarios y emprendedores</span>
+          </div>
+          <div class="vc-ws-flip__face vc-ws-flip__face--back">
+            <span class="vc-ws-flip__hint">Enfoque</span>
+            <h3>Empresarios y emprendedores</h3>
+            <p>Liquidez del negocio, diversificación fuera de la empresa y alineación con el ciclo de vida del emprendedor.</p>
+          </div>
+        </div>
+      </a>
+      <a class="vc-ws-flip" data-parallax-reveal style="--reveal-delay:2" href="#contacto" aria-label="Profesionales de altos ingresos">
+        <div class="vc-ws-flip__inner">
+          <div class="vc-ws-flip__face vc-ws-flip__face--front">
+            <img class="vc-ws-flip__media" data-parallax="0.045" width="900" height="1600" src="assets/seg-profesionales-abs.webp" alt="" />
+            <div class="vc-ws-flip__shade"></div>
+            <span class="vc-ws-flip__pill">Profesionales de altos ingresos</span>
+          </div>
+          <div class="vc-ws-flip__face vc-ws-flip__face--back">
+            <span class="vc-ws-flip__hint">Enfoque</span>
+            <h3>Profesionales de altos ingresos</h3>
+            <p>Acumulación acelerada, horizontes de largo plazo y estructuras patrimoniales coherentes con tu perfil de riesgo.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section style="max-width:1280px;margin:0 auto;padding:96px 24px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;background:#FFFFFF;border:1px solid #D9D9D9">
+      <div style="background:#FFFFFF;padding:40px 32px;border-top:1px solid #D9D9D9;border-left:1px solid #D9D9D9;margin:-1px 0 0 -1px">
+        <div style="font-size:13px;font-weight:700;color:#68A2B9;letter-spacing:0.12em;margin-bottom:28px">01</div>
+        <h3 style="font-size:20px;font-weight:600;margin:0 0 12px;line-height:1.25">Diagnóstico patrimonial</h3>
+        <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0">Revisamos activos, estructuras societarias y objetivos familiares antes de proponer cualquier instrumento.</p>
+      </div>
+      <div style="background:#FFFFFF;padding:40px 32px;border-top:1px solid #D9D9D9;border-left:1px solid #D9D9D9;margin:-1px 0 0 -1px">
+        <div style="font-size:13px;font-weight:700;color:#68A2B9;letter-spacing:0.12em;margin-bottom:28px">02</div>
+        <h3 style="font-size:20px;font-weight:600;margin:0 0 12px;line-height:1.25">Perfil de riesgo y horizonte</h3>
+        <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0">Definimos tolerancia, liquidez requerida y plazos para cada bolsa de capital del grupo familiar.</p>
+      </div>
+      <div style="background:#FFFFFF;padding:40px 32px;border-top:1px solid #D9D9D9;border-left:1px solid #D9D9D9;margin:-1px 0 0 -1px">
+        <div style="font-size:13px;font-weight:700;color:#68A2B9;letter-spacing:0.12em;margin-bottom:28px">03</div>
+        <h3 style="font-size:20px;font-weight:600;margin:0 0 12px;line-height:1.25">Cartera a medida</h3>
+        <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0">Construimos la asignación combinando gestión activa, indexada y activos privados según el mandato.</p>
+      </div>
+      <div style="background:#FFFFFF;padding:40px 32px;border-top:1px solid #D9D9D9;border-left:1px solid #D9D9D9;margin:-1px 0 0 -1px">
+        <div style="font-size:13px;font-weight:700;color:#68A2B9;letter-spacing:0.12em;margin-bottom:28px">04</div>
+        <h3 style="font-size:20px;font-weight:600;margin:0 0 12px;line-height:1.25">Seguimiento y gobierno</h3>
+        <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0">Comités periódicos, reportes consolidados y acompañamiento en la transición generacional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="estrategia" style="background:var(--vc-ws-surface);padding:96px 0">
+    <div style="max-width:1280px;margin:0 auto;padding:0 24px">
+      <div style="max-width:640px;margin-bottom:40px">
+        <p class="vc-ws-kicker">Estrategia de inversión</p>
+        <h2 style="font-size:clamp(28px,3vw,38px);font-weight:300;line-height:1.15;margin:0 0 16px">Soluciones de inversión</h2>
+        <p style="font-size:16px;line-height:1.65;color:#4A4A4A;margin:0">Seleccionamos vehículos de terceros y mandatos propios sin incentivos de distribución. Cada línea se activa según el perfil definido en la asesoría.</p>
+      </div>
+
+      <div class="vc-ws-tabs" role="tablist" aria-label="Clases de inversión">
+        <button type="button" role="tab" id="ws-tab-fixed" aria-controls="ws-panel-strategy" aria-selected="{{ tabFixedSelected }}" onClick="{{ pickFixed }}" class="vc-ws-tab">Renta fija</button>
+        <button type="button" role="tab" id="ws-tab-equity" aria-controls="ws-panel-strategy" aria-selected="{{ tabEquitySelected }}" onClick="{{ pickEquity }}" class="vc-ws-tab">Renta variable</button>
+        <button type="button" role="tab" id="ws-tab-alts" aria-controls="ws-panel-strategy" aria-selected="{{ tabAltsSelected }}" onClick="{{ pickAlts }}" class="vc-ws-tab">Activos alternativos</button>
+      </div>
+      <div id="ws-panel-strategy" role="tabpanel" aria-labelledby="{{ tabPanelLabel }}">
+
+      <sc-if value="{{ isFixed }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Deuda soberana global</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Exposición a duración con cobertura de moneda para preservar poder de compra.</p>
+            <p class="vc-ws-horizon">Horizonte 3 a 5 años</p>
+          </div>
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Crédito corporativo</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Cartera diversificada de emisores investment grade y selección táctica de high yield.</p>
+            <p class="vc-ws-horizon">Horizonte 3 a 7 años</p>
+          </div>
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Liquidez gestionada</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Instrumentos de corto plazo para el capital operativo y las reservas familiares.</p>
+            <p class="vc-ws-horizon">Horizonte menor a 18 meses</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isEquity }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Núcleo global indexado</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Base eficiente en costos sobre mercados desarrollados, revisada por comité.</p>
+            <p class="vc-ws-horizon">Horizonte 7 años o más</p>
+          </div>
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Selección activa</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Gestores con proceso verificable y track record en ciclos completos de mercado.</p>
+            <p class="vc-ws-horizon">Horizonte 7 años o más</p>
+          </div>
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Temáticas de largo plazo</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Posiciones satélite acotadas en tendencias estructurales, con límite por cartera.</p>
+            <p class="vc-ws-horizon">Horizonte 10 años o más</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAlts }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Capital privado</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Programas de coinversión y fondos con llamadas de capital escalonadas.</p>
+            <p class="vc-ws-horizon">Iliquidez 8 a 10 años</p>
+          </div>
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Activos reales</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Renta inmobiliaria e infraestructura como cobertura frente a la inflación.</p>
+            <p class="vc-ws-horizon">Iliquidez 5 a 8 años</p>
+          </div>
+          <div style="background:#FFFFFF;padding:36px 32px;box-shadow:0 4px 25px rgba(20,20,20,0.06)">
+            <h3 style="font-size:19px;font-weight:600;margin:0 0 10px">Deuda privada</h3>
+            <p style="font-size:15px;line-height:1.6;color:#4A4A4A;margin:0 0 20px">Financiamiento directo a compañías con garantías y flujos contractuales.</p>
+            <p class="vc-ws-horizon">Iliquidez 4 a 6 años</p>
+          </div>
+        </div>
+      </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;background:#23404D;color:#FFFFFF;overflow:hidden;padding:110px 0">
+    <div data-parallax="0.05" style="position:absolute;inset:0;opacity:0.16;background-image:radial-gradient(#FFFFFF 1.6px, transparent 1.7px);background-size:22px 22px"></div>
+    <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:center">
+      <div data-parallax-reveal>
+        <p class="vc-ws-kicker vc-ws-kicker--on-dark">Nuestra filosofía</p>
+        <h2 style="font-size:clamp(28px,3.2vw,42px);font-weight:300;line-height:1.15;margin:0 0 20px;text-wrap:pretty">Tranquilidad hoy, respaldo para el mañana</h2>
+        <p style="font-size:17px;line-height:1.7;color:#DDEAF0;margin:0;max-width:520px">Somos asesores independientes: no distribuimos producto propio ni recibimos incentivos de terceros. Nuestra única obligación es con el patrimonio que administramos y con la generación que lo recibirá.</p>
+      </div>
+      <div style="display:grid;gap:1px;background:rgba(255,255,255,0.18)">
+        <div style="background:#23404D;padding:28px 4px 28px 0">
+          <p style="font-size:14px;font-weight:600;color:#B4D0DD;margin:0 0 8px">Arquitectura abierta</p>
+          <p style="font-size:15px;line-height:1.6;color:#DDEAF0;margin:0">Acceso a gestores globales sin restricciones de plataforma.</p>
+        </div>
+        <div style="background:#23404D;padding:28px 4px 28px 0">
+          <p style="font-size:14px;font-weight:600;color:#B4D0DD;margin:0 0 8px">Honorarios transparentes</p>
+          <p style="font-size:15px;line-height:1.6;color:#DDEAF0;margin:0">Una sola comisión de asesoría, informada por escrito.</p>
+        </div>
+        <div style="background:#23404D;padding:28px 4px 28px 0">
+          <p style="font-size:14px;font-weight:600;color:#B4D0DD;margin:0 0 8px">Continuidad familiar</p>
+          <p style="font-size:15px;line-height:1.6;color:#DDEAF0;margin:0">Protocolos de sucesión y educación financiera para la siguiente generación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipo" style="max-width:1280px;margin:0 auto;padding:96px 24px">
+    <div style="max-width:620px;margin-bottom:40px">
+      <p class="vc-ws-kicker">Mercados en línea</p>
+      <h2 style="font-size:clamp(28px,3vw,38px);font-weight:300;line-height:1.15;margin:0 0 12px">Asesoría experta, relación directa</h2>
+      <p style="font-size:16px;line-height:1.65;color:#4A4A4A;margin:0">Cuatro disciplinas en un mismo mandato, con un único punto de contacto.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start">
+      <div style="max-width:440px">
+        <p style="font-size:18px;line-height:1.7;color:#4A4A4A;margin:0 0 28px">El equipo combina banca privada, gestión de carteras y planificación patrimonial. Cada cliente trabaja con un asesor responsable y acceso directo al comité de inversiones.</p>
+        <div style="display:grid;gap:20px;border-top:1px solid #D9D9D9;padding-top:28px">
+          <div style="display:flex;justify-content:space-between;gap:24px;align-items:baseline">
+            <span style="font-size:15px;color:#4A4A4A">Asesor responsable por cliente</span>
+            <span style="font-size:14px;font-weight:600;color:#68A2B9">Siempre el mismo</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:24px;align-items:baseline">
+            <span style="font-size:15px;color:#4A4A4A">Comité de inversiones</span>
+            <span style="font-size:14px;font-weight:600;color:#68A2B9">Mensual</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:24px;align-items:baseline">
+            <span style="font-size:15px;color:#4A4A4A">Reporte consolidado de cartera</span>
+            <span style="font-size:14px;font-weight:600;color:#68A2B9">Trimestral</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid #D9D9D9">
+        <div style="padding:32px 28px;border-top:1px solid #D9D9D9;border-left:1px solid #D9D9D9;margin:-1px 0 0 -1px">
+          <h3 style="font-size:17px;font-weight:600;margin:0 0 10px">Asesoría patrimonial</h3>
+          <p style="font-size:14px;line-height:1.6;color:#4A4A4A;margin:0">Estructura del patrimonio, liquidez y objetivos de cada generación.</p>
+        </div>
+        <div style="padding:32px 28px;border-top:1px solid #D9D9D9;border-left:1px solid #D9D9D9;margin:-1px 0 0 -1px">
+          <h3 style="font-size:17px;font-weight:600;margin:0 0 10px">Selección de gestores</h3>
+          <p style="font-size:14px;line-height:1.6;color:#4A4A4A;margin:0">Due diligence de vehículos globales, sin acuerdos de distribución.</p>
+        </div>
+        <div style="padding:32px 28px;border-top:1px solid #D9D9D9;border-left:1px solid #D9D9D9;margin:-1px 0 0 -1px">
+          <h3 style="font-size:17px;font-weight:600;margin:0 0 10px">Sucesión y gobierno</h3>
+          <p style="font-size:14px;line-height:1.6;color:#4A4A4A;margin:0">Protocolos familiares, vehículos de traspaso y coordinación con asesores legales.</p>
+        </div>
+        <div style="padding:32px 28px;border-top:1px solid #D9D9D9;border-left:1px solid #D9D9D9;margin:-1px 0 0 -1px">
+          <h3 style="font-size:17px;font-weight:600;margin:0 0 10px">Control y reporting</h3>
+          <p style="font-size:14px;line-height:1.6;color:#4A4A4A;margin:0">Consolidación de custodios, comisiones y desempeño en un solo informe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="contacto" style="max-width:1280px;margin:0 auto;padding:96px 24px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:64px;align-items:start">
+      <div>
+        <p class="vc-ws-kicker">Contacto</p>
+        <h2 style="font-size:clamp(28px,3vw,38px);font-weight:300;line-height:1.15;margin:0 0 20px">Agendar reunión</h2>
+        <p style="font-size:16px;line-height:1.7;color:#4A4A4A;margin:0 0 32px;max-width:440px">Una primera conversación de 45 minutos, sin costo ni compromiso, para entender tu situación patrimonial y explicarte cómo trabajamos.</p>
+        <div style="display:grid;gap:16px;font-size:16px">
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-size:13px;font-weight:600;color:#68A2B9;min-width:78px">Email</span><a href="mailto:contacto@valuescorp.cl">contacto@valuescorp.cl</a></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-size:13px;font-weight:600;color:#68A2B9;min-width:78px">Web</span><span>www.valuescorp.cl</span></div>
+        </div>
+      </div>
+      <form onSubmit="{{ submit }}" style="background:var(--vc-ws-surface);padding:40px;display:grid;gap:20px">
+        <label class="vc-ws-field">Nombre y apellido
+          <input name="nombre" required type="text" autocomplete="name" />
+        </label>
+        <label class="vc-ws-field">Email
+          <input name="email" required type="email" autocomplete="email" />
+        </label>
+        <label class="vc-ws-field">Perfil
+          <select name="perfil">
+            <option>Familias y legados</option>
+            <option>Empresarios y emprendedores</option>
+            <option>Profesionales de altos ingresos</option>
+          </select>
+        </label>
+        <label class="vc-ws-field">Mensaje
+          <textarea name="mensaje" rows="3"></textarea>
+        </label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+        <button type="submit" class="vc-ws-btn vc-ws-btn--primary vc-ws-form-status" aria-live="polite"><span style="{{ lblIdle }}">Agendar reunión</span><span style="{{ lblSending }}">Enviando…</span><span style="{{ lblSent }}">Solicitud enviada</span><span style="{{ lblFailed }}">No se pudo enviar. Reintentar</span></button>
+        <p style="font-size:12px;line-height:1.55;color:#4A4A4A;margin:0">Al enviar aceptas la <a href="/privacidad" style="color:inherit;text-decoration:underline">política de privacidad</a>. Tus datos se utilizan únicamente para coordinar la reunión.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer style="background:#23404D;color:#FFFFFF;padding:64px 0 32px">
+    <div style="max-width:1280px;margin:0 auto;padding:0 24px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.18)">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+            <svg viewBox="0 0 100 60.7" style="width:34px;height:20px;display:block" aria-hidden="true">
+              <path d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z" fill="#FFFFFF"></path>
+            </svg>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:17px;font-weight:600;color:#FFFFFF">values corp</span>
+              <span style="width:1px;height:22px;background:rgba(255,255,255,0.35)"></span>
+              <span style="font-size:17px;font-weight:600;color:#FFFFFF">a&amp;g</span>
+              <span style="width:1px;height:22px;background:rgba(255,255,255,0.35)"></span>
+              <span style="font-size:9px;font-weight:700;letter-spacing:0.16em;line-height:1.3;color:#DDEAF0;max-width:70px">WEALTH<br />SOLUTIONS</span>
+            </div>
+          </div>
+          <p style="font-size:14px;line-height:1.6;color:#DDEAF0;margin:0;max-width:280px">Construimos el valor que trasciende generaciones.</p>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.12em;color:#B4D0DD;margin-bottom:18px">SOLUCIONES</div>
+          <div style="display:grid;gap:12px;font-size:14px">
+            <a href="#gestion" style="color:#FFFFFF">Gestión Patrimonial</a>
+            <a href="#estrategia" style="color:#FFFFFF">Estrategia de Inversión</a>
+            <a href="#estrategia" style="color:#FFFFFF">Activos alternativos</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.12em;color:#B4D0DD;margin-bottom:18px">FIRMA</div>
+          <div style="display:grid;gap:12px;font-size:14px">
+            <a href="#equipo" style="color:#FFFFFF">Mercados en Línea</a>
+            <a href="https://valuescorp.cl/" style="color:#FFFFFF">Values Corp</a>
+            <a href="https://valuescorp.cl/factoring" style="color:#FFFFFF">Factoring Solutions</a>
+            <a href="#contacto" style="color:#FFFFFF">Contacto</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.12em;color:#B4D0DD;margin-bottom:18px">CONTACTO</div>
+          <div style="display:grid;gap:12px;font-size:14px;color:#DDEAF0">
+            <a href="mailto:contacto@valuescorp.cl" style="color:#FFFFFF">contacto@valuescorp.cl</a>
+            <span>www.valuescorp.cl</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;line-height:1.6;color:rgba(255,255,255,0.7)">
+        <p style="margin:0;max-width:760px">La información de este sitio tiene carácter informativo y no constituye una recomendación de inversión. Las rentabilidades pasadas no garantizan rentabilidades futuras. Toda inversión implica riesgo de pérdida de capital.</p>
+        <div style="display:flex;gap:20px;flex-wrap:wrap">
+          <a href="/privacidad" style="color:rgba(255,255,255,0.7)">Política de privacidad</a>
+          <a href="/terminos" style="color:rgba(255,255,255,0.7)">Términos legales</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Agendar Reunión&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;}}">
+function initWealthMotion(root) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const parallaxEls = [...root.querySelectorAll('[data-parallax]:not([data-parallax-reveal])')];
+  const revealEls = [...root.querySelectorAll('[data-parallax-reveal]')];
+  const coarsePointer = window.matchMedia('(hover: none)').matches;
+
+  const revealVisible = (el) => el.classList.add('dc-parallax-visible');
+
+  const heroVideo = root.querySelector('.vc-ws-hero__video');
+  let onVisChange;
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    heroVideo.loop = true;
+    heroVideo.setAttribute('loop', '');
+    const keepPlaying = () => {
+      if (reduce || document.hidden) return;
+      if (heroVideo.paused || heroVideo.ended) {
+        heroVideo.play().catch(() => {});
+      }
+    };
+    heroVideo.addEventListener('ended', keepPlaying);
+    heroVideo.addEventListener('stalled', keepPlaying);
+    onVisChange = () => keepPlaying();
+    document.addEventListener('visibilitychange', onVisChange);
+    if (!reduce) keepPlaying();
+  }
+  if (reduce) {
+    revealEls.forEach(revealVisible);
+    if (heroVideo) {
+      heroVideo.pause();
+      heroVideo.removeAttribute('autoplay');
+    }
+    return () => {
+      onVisChange && document.removeEventListener('visibilitychange', onVisChange);
+    };
+  }
+
+  let revealObserver;
+  if ('IntersectionObserver' in window) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        revealVisible(entry.target);
+        revealObserver.unobserve(entry.target);
+      });
+    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach(revealVisible);
+  }
+
+  root.querySelectorAll('.vc-ws-flip').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (!coarsePointer) return;
+      if (!card.classList.contains('is-flipped')) {
+        e.preventDefault();
+        root.querySelectorAll('.vc-ws-flip.is-flipped').forEach((other) => {
+          if (other !== card) other.classList.remove('is-flipped');
+        });
+        card.classList.add('is-flipped');
+      }
+    });
+  });
+
+  let ticking = false;
+  const update = () => {
+    const vh = window.innerHeight;
+    const scrollY = window.scrollY;
+    for (const el of parallaxEls) {
+      const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+      const rect = el.getBoundingClientRect();
+      const elDocTop = rect.top + scrollY;
+      const offset = (scrollY + vh * 0.55 - elDocTop - rect.height * 0.5) * speed;
+      el.style.transform = `translate3d(0, ${offset}px, 0)`;
+    }
+    ticking = false;
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+
+  return () => {
+    if (onVisChange) document.removeEventListener('visibilitychange', onVisChange);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+    revealObserver?.disconnect();
+    parallaxEls.forEach((el) => { el.style.transform = ''; });
+  };
+}
+
+class Component extends DCLogic {
+  state = { tab: 'fixed', sent: false };
+
+  componentDidMount() {
+    this._motionCleanup = initWealthMotion(document);
+  }
+
+  componentWillUnmount() {
+    this._motionCleanup?.();
+  }
+
+  renderVals() {
+    const t = this.state.tab;
+    const tabLabel = t === 'fixed' ? 'ws-tab-fixed' : t === 'equity' ? 'ws-tab-equity' : 'ws-tab-alts';
+    return {
+      tabFixedSelected: t === 'fixed',
+      tabEquitySelected: t === 'equity',
+      tabAltsSelected: t === 'alts',
+      tabPanelLabel: tabLabel,
+      isFixed: t === 'fixed',
+      isEquity: t === 'equity',
+      isAlts: t === 'alts',
+      pickFixed: () => this.setState({ tab: 'fixed' }),
+      pickEquity: () => this.setState({ tab: 'equity' }),
+      pickAlts: () => this.setState({ tab: 'alts' }),
+      submit: async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget || e.target;
+        if (this.state.sending) return;
+        this.setState({ sending: true, failed: false });
+        try {
+          const data = Object.fromEntries(new FormData(form));
+          const r = await fetch('/api/contact', { // same-origin (CSP connect-src 'self')
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...data, page: 'wealth' }),
+          });
+          if (!r.ok) throw new Error(String(r.status));
+          form.reset();
+          this.setState({ sending: false, sent: true });
+        } catch {
+          this.setState({ sending: false, failed: true });
+        }
+      },
+      lblIdle: this.state.sent || this.state.sending || this.state.failed ? { display: 'none' } : {},
+      lblSending: this.state.sending ? {} : { display: 'none' },
+      lblSent: this.state.sent && !this.state.sending ? {} : { display: 'none' },
+      lblFailed: this.state.failed && !this.state.sending ? {} : { display: 'none' },
+    };
+  }
+}
+</script>
+</body>
+</html>
