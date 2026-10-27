@@ -1,0 +1,14 @@
+.values-wealth-admin .values-wealth-form {
+	margin-top: 1em;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	padding: 0 1.5em 1em;
+}
+
+.values-wealth-admin code {
+	display: inline-block;
+	margin-top: 0.5em;
+	padding: 4px 8px;
+	background: #f0f0f1;
+}

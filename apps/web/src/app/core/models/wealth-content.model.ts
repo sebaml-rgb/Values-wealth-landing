@@ -15,6 +15,35 @@ export interface WealthFlipCard {
   backText: string;
 }
 
+export interface WealthStep {
+  num: string;
+  title: string;
+  text: string;
+}
+
+export interface WealthStrategyItem {
+  title: string;
+  text: string;
+  horizon: string;
+}
+
+export interface WealthPillar {
+  title: string;
+  text: string;
+}
+
+export interface WealthStat {
+  label: string;
+  value: string;
+}
+
+export interface WealthDiscipline {
+  title: string;
+  text: string;
+}
+
+export type StrategyTab = 'fixed' | 'equity' | 'alts';
+
 export interface WealthPageContent {
   slug: string;
   locale: string;
@@ -52,10 +81,41 @@ export interface WealthPageContent {
       intro: string;
       cards: WealthFlipCard[];
     };
-    contacto: {
+    proceso: {
+      steps: WealthStep[];
+    };
+    estrategia: {
+      kicker: string;
       title: string;
       intro: string;
+      tabs: Record<StrategyTab, WealthStrategyItem[]>;
+    };
+    filosofia: {
+      kicker: string;
+      title: string;
+      text: string;
+      pillars: WealthPillar[];
+    };
+    equipo: {
+      kicker: string;
+      title: string;
+      intro: string;
+      body: string;
+      stats: WealthStat[];
+      disciplines: WealthDiscipline[];
+    };
+    contacto: {
+      kicker: string;
+      title: string;
+      intro: string;
+      email: string;
+      webLabel: string;
       submitLabel: string;
+      privacyNote: string;
+    };
+    footer: {
+      tagline: string;
+      disclaimer: string;
     };
   };
 }

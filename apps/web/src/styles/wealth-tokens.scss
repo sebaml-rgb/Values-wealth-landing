@@ -8,6 +8,7 @@
   --vc-ws-on-dark: #ffffff;
   --vc-ws-dark: #23404d;
   --vc-ws-dark-soft: #ddeaf0;
+  --vc-ws-dark-muted: #b4d0dd;
   --vc-ws-hairline: #d9d9d9;
   --vc-ws-link: var(--vc-ws-accent-deep);
   --vc-ws-container: 1280px;
@@ -19,8 +20,15 @@
   --vc-ws-font: Montserrat, sans-serif;
   --vc-ws-utility-sep: rgba(255, 255, 255, 0.35);
   --vc-ws-header-shadow: rgba(217, 217, 217, 0.6);
+  --vc-ws-shade-top: rgba(35, 64, 77, 0.82);
+  --vc-ws-shade-mid: rgba(35, 64, 77, 0.12);
   --vc-ws-hero-video-filter: sepia(0.22) saturate(1.35) hue-rotate(156deg) brightness(0.9)
     contrast(1.04);
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 html {
@@ -48,6 +56,10 @@ a:hover {
   color: var(--vc-ws-ink);
 }
 
+a.vc-ws-btn:hover {
+  text-decoration: none;
+}
+
 .vc-ws-page {
   width: 100%;
 }
@@ -72,6 +84,7 @@ a:hover {
   background: var(--vc-ws-dark);
   color: var(--vc-ws-on-dark);
   font-size: 13px;
+  font-weight: 500;
 }
 
 .vc-ws-utility__inner {
@@ -98,22 +111,33 @@ a:hover {
   z-index: 50;
   background: var(--vc-ws-on-dark);
   border-bottom: 1px solid var(--vc-ws-hairline);
+  box-shadow: 0 1px 0 var(--vc-ws-header-shadow);
 }
 
 .vc-ws-header__inner {
   max-width: var(--vc-ws-container);
   margin: 0 auto;
   padding: 14px var(--vc-ws-gutter);
+  min-height: 76px;
   display: flex;
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
 }
 
+.vc-ws-brand {
+  display: block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
 .vc-ws-brand img {
-  max-width: 280px;
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
   max-height: 40px;
   object-fit: contain;
+  object-position: left center;
 }
 
 .vc-ws-nav {
@@ -122,23 +146,31 @@ a:hover {
   align-items: center;
   gap: 20px;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 12px;
 }
 
 .vc-ws-nav__link {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--vc-ws-ink);
+  padding: 8px 4px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.vc-ws-nav__link:hover {
+  color: var(--vc-ws-accent);
 }
 
 .vc-ws-kicker {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--vc-ws-accent-deep);
-  margin: 0 0 12px;
+  margin: 0 0 16px;
 }
 
 .vc-ws-btn {
@@ -147,59 +179,63 @@ a:hover {
   justify-content: center;
   font-size: 14px;
   font-weight: 700;
-  padding: 14px 24px;
+  letter-spacing: 0.02em;
+  padding: 14px 26px;
+  min-height: 48px;
   border-radius: 999px;
-  border: 0;
+  border: 1px solid transparent;
   cursor: pointer;
+  transition:
+    background var(--vc-ws-motion) var(--vc-ws-ease),
+    color var(--vc-ws-motion) var(--vc-ws-ease),
+    border-color var(--vc-ws-motion) var(--vc-ws-ease),
+    transform var(--vc-ws-motion) var(--vc-ws-ease);
+  text-decoration: none;
+}
+
+.vc-ws-btn:hover {
+  transform: translateY(-1px);
+}
+
+.vc-ws-btn:active {
+  transform: translateY(0);
 }
 
 .vc-ws-btn--primary {
   background: var(--vc-ws-accent);
   color: var(--vc-ws-on-dark);
+  border-color: var(--vc-ws-accent);
+}
+
+.vc-ws-btn--primary:hover {
+  background: var(--vc-ws-accent-deep);
+  border-color: var(--vc-ws-accent-deep);
+  color: var(--vc-ws-on-dark);
 }
 
 .vc-ws-btn--outline {
-  border: 1px solid var(--vc-ws-accent);
-  color: var(--vc-ws-accent-deep);
   background: transparent;
+  color: var(--vc-ws-accent-deep);
+  border-color: var(--vc-ws-accent);
 }
 
-.vc-ws-hero {
-  position: relative;
-  min-height: min(88vh, 820px);
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  background: var(--vc-ws-surface);
+.vc-ws-btn--outline:hover {
+  background: var(--vc-ws-dark-soft);
+  color: var(--vc-ws-dark);
 }
 
-.vc-ws-hero__media {
-  position: absolute;
-  inset: 0;
+[data-parallax-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
 }
 
-.vc-ws-hero__video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.4;
-  filter: var(--vc-ws-hero-video-filter);
-}
-
-.vc-ws-hero__colorwash,
-.vc-ws-hero__veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.vc-ws-hero__inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: var(--vc-ws-container);
-  margin: 0 auto;
-  padding: 120px var(--vc-ws-gutter) 80px;
+[data-parallax-reveal].dc-parallax-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.75s var(--vc-ws-ease),
+    transform 0.75s var(--vc-ws-ease);
+  transition-delay: calc(var(--reveal-delay, 0) * 90ms);
 }
 
 .vc-ws-flip-grid {

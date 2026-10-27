@@ -1,5 +1,10 @@
+import type { ContentProvider } from './environment.types';
+
 export const environment = {
   production: true,
-  /** En Azure Static Web Apps, el proxy linked API apunta al App Service del CMS. */
   apiBaseUrl: '',
+  contentProvider: 'wordpress' as ContentProvider,
+  /** Proxy SWA / Front Door hacia el WordPress de Azure. */
+  wordpressWealthPath: '/wp-json/values/v1/wealth',
+  wordpressAdminUrl: '/wp-admin/admin.php?page=values-wealth-landing',
 };

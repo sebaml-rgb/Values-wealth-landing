@@ -7,7 +7,11 @@
     "cms:dev": "npm run dev --prefix apps/cms-api",
     "web:dev": "npm run start --prefix apps/web",
     "web:build": "npm run build --prefix apps/web",
-    "dev": "npm run cms:seed && concurrently -k \"npm run cms:dev\" \"npm run web:dev\""
+    "wp:up": "docker compose -f wordpress/docker-compose.yml up -d",
+    "wp:down": "docker compose -f wordpress/docker-compose.yml down",
+    "wp:logs": "docker compose -f wordpress/docker-compose.yml logs -f wordpress",
+    "dev": "npm run cms:seed && concurrently -k \"npm run cms:dev\" \"npm run web:dev\"",
+    "dev:wp": "npm run cms:seed && concurrently -k \"npm run cms:dev\" \"npm run web:dev\""
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

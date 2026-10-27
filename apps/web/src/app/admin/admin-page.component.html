@@ -1,23 +1,21 @@
 <main class="admin">
-  <h1>CMS Wealth</h1>
-  <p class="admin__hint">Panel interno. En Azure, protege <code>/admin</code> con Entra ID (Static Web Apps).</p>
-
-  @if (!page()) {
-    <label>
-      Token de administración
-      <input type="password" [ngModel]="token()" (ngModelChange)="token.set($event)" />
-    </label>
-    <button type="button" (click)="connect()">Conectar</button>
-  } @else {
-    <textarea rows="28" [ngModel]="rawJson()" (ngModelChange)="rawJson.set($event)"></textarea>
+  @if (isWordPress) {
+    <h1>CMS · WordPress</h1>
+    <p class="admin__lead">
+      El contenido se edita en <strong>wp-admin</strong>, con el aspecto habitual de WordPress (menú lateral, pestañas, botón Actualizar).
+    </p>
+    <ol class="admin__steps">
+      <li>Entra al panel de WordPress.</li>
+      <li>Menú <strong>Wealth Landing</strong> → elige la pestaña (Hero, A quién acompañamos, etc.).</li>
+      <li>Pulsa <strong>Actualizar</strong> y recarga el sitio Angular para ver los cambios.</li>
+    </ol>
     <div class="admin__actions">
-      <button type="button" (click)="save()">Guardar en CMS</button>
-      <a href="/">Ver sitio</a>
+      <a class="admin__wp" [href]="wpAdminUrl" target="_blank" rel="noopener">Abrir wp-admin ↗</a>
+      <a class="admin__site" href="/" target="_blank" rel="noopener">Ver sitio Angular ↗</a>
     </div>
-    @switch (status()) {
-      @case ('saved') { <p class="admin__ok">Contenido actualizado.</p> }
-      @case ('error') { <p class="admin__err">Error al cargar o guardar.</p> }
-      @case ('loading') { <p>Cargando…</p> }
-    }
+    <p class="admin__meta">API headless: <code>{{ wpRestUrl }}</code></p>
+  } @else {
+    <h1>CMS legacy (Node)</h1>
+    <p>Activa <code>contentProvider: 'wordpress'</code> en environment para usar WordPress.</p>
   }
 </main>

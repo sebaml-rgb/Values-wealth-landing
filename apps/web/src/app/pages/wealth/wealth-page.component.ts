@@ -1,9 +1,18 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  afterNextRender,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
+import { initWealthMotion } from './wealth-motion';
 import { Title, Meta } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { ContentService } from '../../core/services/content.service';
 import { ContactService } from '../../core/services/contact.service';
-import { WealthPageContent } from '../../core/models/wealth-content.model';
+import { StrategyTab, WealthPageContent } from '../../core/models/wealth-content.model';
 
 @Component({
   selector: 'app-wealth-page',
@@ -17,10 +26,15 @@ export class WealthPageComponent implements OnInit {
   private readonly contact = inject(ContactService);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly page = signal<WealthPageContent | null>(null);
+  private motionCleanup?: () => void;
+  private motionScheduled = false;
   readonly loadError = signal(false);
   readonly contactState = signal<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  readonly strategyTab = signal<StrategyTab>('fixed');
 
   form = {
     nombre: '',
@@ -31,14 +45,35 @@ export class WealthPageComponent implements OnInit {
   };
 
   ngOnInit(): void {
+    this.destroyRef.onDestroy(() => this.motionCleanup?.());
+
     this.content.getWealthPage().subscribe({
       next: (data) => {
         this.page.set(data);
         this.title.setTitle(data.seo.title);
         this.meta.updateTag({ name: 'description', content: data.seo.description });
+        this.scheduleMotion();
       },
       error: () => this.loadError.set(true),
     });
+  }
+
+  private scheduleMotion(): void {
+    if (this.motionScheduled) return;
+    this.motionScheduled = true;
+    afterNextRender(() => {
+      this.motionCleanup?.();
+      const root = this.host.nativeElement.querySelector('.vc-ws-page');
+      if (root) this.motionCleanup = initWealthMotion(root);
+    });
+  }
+
+  setStrategyTab(tab: StrategyTab): void {
+    this.strategyTab.set(tab);
+  }
+
+  strategyItems(p: WealthPageContent): WealthPageContent['sections']['estrategia']['tabs'][StrategyTab] {
+    return p.sections.estrategia.tabs[this.strategyTab()];
   }
 
   submitContact(): void {

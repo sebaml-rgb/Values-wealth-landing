@@ -1,0 +1,137 @@
+{
+  "slug": "wealth",
+  "locale": "es-CL",
+  "seo": {
+    "title": "A&G Wealth Solutions | Gestión patrimonial y family office",
+    "description": "Asesoría patrimonial multigeneracional para familias, empresarios y profesionales, con el respaldo de A&G, primer multi-family office de España.",
+    "canonical": "https://valuescorp.cl/wealth",
+    "ogImage": "/assets/og-image.jpg"
+  },
+  "utility": {
+    "officesLabel": "Oficinas",
+    "clientAccessLabel": "Acceso clientes",
+    "languageLabel": "Español"
+  },
+  "nav": {
+    "brandAria": "Values Corp A&G Wealth Solutions, inicio",
+    "logoSrc": "/assets/logo-lockup-wealth.png?v=5",
+    "links": [
+      { "label": "Gestión patrimonial", "href": "#gestion" },
+      { "label": "Estrategia de inversión", "href": "#estrategia" },
+      { "label": "Mercados en línea", "href": "#equipo" },
+      { "label": "Contacto", "href": "#contacto" }
+    ],
+    "ctaLabel": "Agendar reunión"
+  },
+  "hero": {
+    "kicker": "Gestión patrimonial independiente",
+    "title": "Construimos el valor que trasciende generaciones",
+    "subtitle": "Estrategias a tu medida, sin conflictos de interés.",
+    "primaryCta": { "label": "Agendar reunión", "href": "#contacto" },
+    "secondaryCta": { "label": "Conocer nuestro enfoque", "href": "#estrategia" },
+    "taglines": [
+      "Tranquilidad hoy, respaldo para el mañana",
+      "Credibilidad local, visión global"
+    ],
+    "videoWebm": null,
+    "videoMp4": "/assets/hero-wealth-bg.web.mp4",
+    "videoMp4Fallback": "/assets/hero-wealth-bg.mp4"
+  },
+  "sections": {
+    "gestion": {
+      "kicker": "A quién acompañamos",
+      "title": "Un modelo de asesoría distinto para cada etapa patrimonial",
+      "intro": "Pasa el cursor sobre cada tarjeta para ver el enfoque. En móvil, toca una vez para girar y de nuevo para ir al contacto.",
+      "cards": [
+        {
+          "id": "familias",
+          "title": "Familias y legados",
+          "image": "/assets/seg-familias-abs.webp",
+          "backText": "Planificación multigeneracional, protocolos de sucesión y consolidación del patrimonio familiar con un mismo interlocutor."
+        },
+        {
+          "id": "empresarios",
+          "title": "Empresarios y emprendedores",
+          "image": "/assets/seg-empresarios-abs.webp",
+          "backText": "Liquidez del negocio, diversificación fuera de la empresa y alineación con el ciclo de vida del emprendedor."
+        },
+        {
+          "id": "profesionales",
+          "title": "Profesionales de altos ingresos",
+          "image": "/assets/seg-profesionales-abs.webp",
+          "backText": "Acumulación acelerada, horizontes de largo plazo y estructuras patrimoniales coherentes con tu perfil de riesgo."
+        }
+      ]
+    },
+    "proceso": {
+      "steps": [
+        { "num": "01", "title": "Diagnóstico patrimonial", "text": "Revisamos activos, estructuras societarias y objetivos familiares antes de proponer cualquier instrumento." },
+        { "num": "02", "title": "Perfil de riesgo y horizonte", "text": "Definimos tolerancia, liquidez requerida y plazos para cada bolsa de capital del grupo familiar." },
+        { "num": "03", "title": "Cartera a medida", "text": "Construimos la asignación combinando gestión activa, indexada y activos privados según el mandato." },
+        { "num": "04", "title": "Seguimiento y gobierno", "text": "Comités periódicos, reportes consolidados y acompañamiento en la transición generacional." }
+      ]
+    },
+    "estrategia": {
+      "kicker": "Estrategia de inversión",
+      "title": "Soluciones de inversión",
+      "intro": "Seleccionamos vehículos de terceros y mandatos propios sin incentivos de distribución. Cada línea se activa según el perfil definido en la asesoría.",
+      "tabs": {
+        "fixed": [
+          { "title": "Deuda soberana global", "text": "Exposición a duración con cobertura de moneda para preservar poder de compra.", "horizon": "Horizonte 3 a 5 años" },
+          { "title": "Crédito corporativo", "text": "Cartera diversificada de emisores investment grade y selección táctica de high yield.", "horizon": "Horizonte 3 a 7 años" },
+          { "title": "Liquidez gestionada", "text": "Instrumentos de corto plazo para el capital operativo y las reservas familiares.", "horizon": "Horizonte menor a 18 meses" }
+        ],
+        "equity": [
+          { "title": "Núcleo global indexado", "text": "Base eficiente en costos sobre mercados desarrollados, revisada por comité.", "horizon": "Horizonte 7 años o más" },
+          { "title": "Selección activa", "text": "Gestores con proceso verificable y track record en ciclos completos de mercado.", "horizon": "Horizonte 7 años o más" },
+          { "title": "Temáticas de largo plazo", "text": "Posiciones satélite acotadas en tendencias estructurales, con límite por cartera.", "horizon": "Horizonte 10 años o más" }
+        ],
+        "alts": [
+          { "title": "Capital privado", "text": "Programas de coinversión y fondos con llamadas de capital escalonadas.", "horizon": "Iliquidez 8 a 10 años" },
+          { "title": "Activos reales", "text": "Renta inmobiliaria e infraestructura como cobertura frente a la inflación.", "horizon": "Iliquidez 5 a 8 años" },
+          { "title": "Deuda privada", "text": "Financiamiento directo a compañías con garantías y flujos contractuales.", "horizon": "Iliquidez 4 a 6 años" }
+        ]
+      }
+    },
+    "filosofia": {
+      "kicker": "Nuestra filosofía",
+      "title": "Tranquilidad hoy, respaldo para el mañana",
+      "text": "Somos asesores independientes: no distribuimos producto propio ni recibimos incentivos de terceros. Nuestra única obligación es con el patrimonio que administramos y con la generación que lo recibirá.",
+      "pillars": [
+        { "title": "Arquitectura abierta", "text": "Acceso a gestores globales sin restricciones de plataforma." },
+        { "title": "Honorarios transparentes", "text": "Una sola comisión de asesoría, informada por escrito." },
+        { "title": "Continuidad familiar", "text": "Protocolos de sucesión y educación financiera para la siguiente generación." }
+      ]
+    },
+    "equipo": {
+      "kicker": "Mercados en línea",
+      "title": "Asesoría experta, relación directa",
+      "intro": "Cuatro disciplinas en un mismo mandato, con un único punto de contacto.",
+      "body": "El equipo combina banca privada, gestión de carteras y planificación patrimonial. Cada cliente trabaja con un asesor responsable y acceso directo al comité de inversiones.",
+      "stats": [
+        { "label": "Asesor responsable por cliente", "value": "Siempre el mismo" },
+        { "label": "Comité de inversiones", "value": "Mensual" },
+        { "label": "Reporte consolidado de cartera", "value": "Trimestral" }
+      ],
+      "disciplines": [
+        { "title": "Asesoría patrimonial", "text": "Estructura del patrimonio, liquidez y objetivos de cada generación." },
+        { "title": "Selección de gestores", "text": "Due diligence de vehículos globales, sin acuerdos de distribución." },
+        { "title": "Sucesión y gobierno", "text": "Protocolos familiares, vehículos de traspaso y coordinación con asesores legales." },
+        { "title": "Control y reporting", "text": "Consolidación de custodios, comisiones y desempeño en un solo informe." }
+      ]
+    },
+    "contacto": {
+      "kicker": "Contacto",
+      "title": "Agendar reunión",
+      "intro": "Una primera conversación de 45 minutos, sin costo ni compromiso, para entender tu situación patrimonial y explicarte cómo trabajamos.",
+      "email": "contacto@valuescorp.cl",
+      "webLabel": "www.valuescorp.cl",
+      "submitLabel": "Agendar reunión",
+      "privacyNote": "Al enviar aceptas la política de privacidad. Tus datos se utilizan únicamente para coordinar la reunión."
+    },
+    "footer": {
+      "tagline": "Construimos el valor que trasciende generaciones.",
+      "disclaimer": "La información de este sitio tiene carácter informativo y no constituye una recomendación de inversión. Las rentabilidades pasadas no garantizan rentabilidades futuras. Toda inversión implica riesgo de pérdida de capital."
+    }
+  }
+}

@@ -2,6 +2,7 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mergeWealthContent } from './merge-content.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultPath = path.join(__dirname, '..', 'data', 'cms.sqlite');
@@ -25,7 +26,8 @@ export function openDb() {
 export function getPage(db, slug) {
   const row = db.prepare('SELECT body FROM pages WHERE slug = ?').get(slug);
   if (!row) return null;
-  return JSON.parse(row.body);
+  const body = JSON.parse(row.body);
+  return slug === 'wealth' ? mergeWealthContent(body) : body;
 }
 
 export function upsertPage(db, slug, body) {

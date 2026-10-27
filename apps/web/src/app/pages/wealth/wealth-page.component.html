@@ -28,14 +28,14 @@
 
     <section class="vc-ws-hero">
       <div class="vc-ws-hero__media" aria-hidden="true">
-        <video class="vc-ws-hero__video" autoplay muted loop playsinline preload="auto">
+        <video class="vc-ws-hero__video" autoplay muted loop playsinline preload="auto" title="">
           <source [src]="p.hero.videoMp4" type="video/mp4" />
           <source [src]="p.hero.videoMp4Fallback" type="video/mp4" />
         </video>
         <div class="vc-ws-hero__colorwash"></div>
         <div class="vc-ws-hero__veil"></div>
       </div>
-      <div class="vc-ws-hero__chevrons" aria-hidden="true">
+      <div class="vc-ws-hero__chevrons" data-parallax="0.04" aria-hidden="true">
         <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--back" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
           <path class="vc-ws-hero__chevron-path--back" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
         </svg>
@@ -62,7 +62,7 @@
     </section>
 
     <section id="gestion" class="vc-ws-section">
-      <div class="vc-ws-section__head">
+      <div class="vc-ws-section__head" data-parallax-reveal>
         <div>
           <p class="vc-ws-kicker">{{ p.sections.gestion.kicker }}</p>
           <h2 class="vc-ws-section__title">{{ p.sections.gestion.title }}</h2>
@@ -90,10 +90,107 @@
       </div>
     </section>
 
+    @if (p.sections.proceso) {
+      <section class="vc-ws-section vc-ws-section--proceso">
+        <div class="vc-ws-proceso-grid">
+          @for (step of p.sections.proceso.steps; track step.num) {
+            <div class="vc-ws-proceso-cell">
+              <div class="vc-ws-proceso-num">{{ step.num }}</div>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.text }}</p>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    @if (p.sections.estrategia) {
+      <section id="estrategia" class="vc-ws-section vc-ws-section--estrategia">
+        <div class="vc-ws-section--estrategia-inner">
+          <div class="vc-ws-section__head vc-ws-section__head--stack">
+            <p class="vc-ws-kicker">{{ p.sections.estrategia.kicker }}</p>
+            <h2 class="vc-ws-section__title">{{ p.sections.estrategia.title }}</h2>
+            <p class="vc-ws-section__intro">{{ p.sections.estrategia.intro }}</p>
+          </div>
+          <div class="vc-ws-tabs" role="tablist" aria-label="Clases de inversión">
+            <button type="button" role="tab" class="vc-ws-tab" [attr.aria-selected]="strategyTab() === 'fixed'" (click)="setStrategyTab('fixed')">Renta fija</button>
+            <button type="button" role="tab" class="vc-ws-tab" [attr.aria-selected]="strategyTab() === 'equity'" (click)="setStrategyTab('equity')">Renta variable</button>
+            <button type="button" role="tab" class="vc-ws-tab" [attr.aria-selected]="strategyTab() === 'alts'" (click)="setStrategyTab('alts')">Activos alternativos</button>
+          </div>
+          <div class="vc-ws-strategy-grid" role="tabpanel">
+            @for (item of strategyItems(p); track item.title) {
+              <div class="vc-ws-strategy-card">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+                <p class="vc-ws-horizon">{{ item.horizon }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (p.sections.filosofia) {
+      <section class="vc-ws-section vc-ws-section--filosofia">
+        <div class="vc-ws-filosofia-grid">
+          <div>
+            <p class="vc-ws-kicker vc-ws-kicker--on-dark">{{ p.sections.filosofia.kicker }}</p>
+            <h2 class="vc-ws-filosofia-title">{{ p.sections.filosofia.title }}</h2>
+            <p class="vc-ws-filosofia-text">{{ p.sections.filosofia.text }}</p>
+          </div>
+          <div class="vc-ws-filosofia-pillars">
+            @for (pillar of p.sections.filosofia.pillars; track pillar.title) {
+              <div class="vc-ws-filosofia-pillar">
+                <p class="vc-ws-filosofia-pillar-title">{{ pillar.title }}</p>
+                <p>{{ pillar.text }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (p.sections.equipo) {
+      <section id="equipo" class="vc-ws-section">
+        <p class="vc-ws-kicker">{{ p.sections.equipo.kicker }}</p>
+        <h2 class="vc-ws-section__title">{{ p.sections.equipo.title }}</h2>
+        <p class="vc-ws-section__intro">{{ p.sections.equipo.intro }}</p>
+        <div class="vc-ws-equipo-grid">
+          <div class="vc-ws-equipo-copy">
+            <p>{{ p.sections.equipo.body }}</p>
+            <div class="vc-ws-equipo-stats">
+              @for (stat of p.sections.equipo.stats; track stat.label) {
+                <div class="vc-ws-equipo-stat">
+                  <span>{{ stat.label }}</span>
+                  <strong>{{ stat.value }}</strong>
+                </div>
+              }
+            </div>
+          </div>
+          <div class="vc-ws-equipo-disciplines">
+            @for (d of p.sections.equipo.disciplines; track d.title) {
+              <div class="vc-ws-equipo-discipline">
+                <h3>{{ d.title }}</h3>
+                <p>{{ d.text }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
     <section id="contacto" class="vc-ws-section vc-ws-section--contact">
-      <h2 class="vc-ws-section__title">{{ p.sections.contacto.title }}</h2>
-      <p class="vc-ws-section__intro">{{ p.sections.contacto.intro }}</p>
-      <form class="vc-ws-form" (ngSubmit)="submitContact()">
+      <div class="vc-ws-contact-grid">
+        <div>
+          <p class="vc-ws-kicker">{{ p.sections.contacto.kicker }}</p>
+          <h2 class="vc-ws-section__title">{{ p.sections.contacto.title }}</h2>
+          <p class="vc-ws-section__intro">{{ p.sections.contacto.intro }}</p>
+          <div class="vc-ws-contact-meta">
+            <div><span>Email</span><a [href]="'mailto:' + p.sections.contacto.email">{{ p.sections.contacto.email }}</a></div>
+            <div><span>Web</span><span>{{ p.sections.contacto.webLabel }}</span></div>
+          </div>
+        </div>
+      <form class="vc-ws-form vc-ws-form--boxed" (ngSubmit)="submitContact()">
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="vc-ws-hp" [(ngModel)]="form.website" />
         <label>
           Nombre
@@ -105,7 +202,12 @@
         </label>
         <label>
           Perfil
-          <input name="perfil" [(ngModel)]="form.perfil" />
+          <select name="perfil" [(ngModel)]="form.perfil">
+            <option value="">Seleccionar</option>
+            @for (card of p.sections.gestion.cards; track card.id) {
+              <option [value]="card.title">{{ card.title }}</option>
+            }
+          </select>
         </label>
         <label class="vc-ws-form__full">
           Mensaje
@@ -122,11 +224,54 @@
             {{ p.sections.contacto.submitLabel }}
           }
         </button>
+        <p class="vc-ws-form-note">Al enviar aceptas la <a href="/privacidad">política de privacidad</a>. Tus datos se utilizan únicamente para coordinar la reunión.</p>
       </form>
+      </div>
     </section>
+
+    @if (p.sections.footer) {
+      <footer class="vc-ws-footer">
+        <div class="vc-ws-footer__inner">
+          <div class="vc-ws-footer__grid">
+            <div>
+              <p class="vc-ws-footer__tagline">{{ p.sections.footer.tagline }}</p>
+            </div>
+            <div>
+              <p class="vc-ws-footer__heading">Soluciones</p>
+              <a href="#gestion">Gestión patrimonial</a>
+              <a href="#estrategia">Estrategia de inversión</a>
+            </div>
+            <div>
+              <p class="vc-ws-footer__heading">Firma</p>
+              <a href="#equipo">Mercados en línea</a>
+              <a href="https://valuescorp.cl/">Values Corp</a>
+              <a href="https://valuescorp.cl/factoring">Factoring Solutions</a>
+            </div>
+            <div>
+              <p class="vc-ws-footer__heading">Contacto</p>
+              <a [href]="'mailto:' + p.sections.contacto.email">{{ p.sections.contacto.email }}</a>
+            </div>
+          </div>
+          <div class="vc-ws-footer__legal">
+            <p>{{ p.sections.footer.disclaimer }}</p>
+            <div>
+              <a href="/privacidad">Política de privacidad</a>
+              <a href="/terminos">Términos legales</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    }
   </div>
 } @else if (loadError()) {
-  <p class="vc-ws-fallback">No pudimos cargar el contenido. Revisa que el CMS esté en línea.</p>
+  <div class="vc-ws-fallback vc-ws-fallback--error">
+    <h1>No se pudo cargar la landing</h1>
+    <p>Angular necesita contenido desde WordPress (<code>/wp-json/values/v1/wealth</code>) o el CMS Node en <code>:7071</code>.</p>
+    <ol>
+      <li>WordPress: <code>npm run wp:up</code> y completa la instalación en <a href="http://localhost:8080/wp-admin/install.php">localhost:8080</a></li>
+      <li>O arranca todo: <code>npm run dev:wp</code> desde el repo</li>
+    </ol>
+  </div>
 } @else {
   <p class="vc-ws-fallback">Cargando…</p>
 }

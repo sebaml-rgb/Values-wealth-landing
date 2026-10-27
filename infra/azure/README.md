@@ -1,6 +1,8 @@
-# Despliegue en Azure (Angular + CMS)
+# Despliegue en Azure (Angular + CMS Node legacy)
 
-Arquitectura recomendada para **Values Wealth Landing**:
+> **CMS principal (WordPress headless):** ver [README-wordpress.md](./README-wordpress.md).
+
+Arquitectura alternativa con **apps/cms-api**:
 
 | Componente | Servicio Azure | Rol |
 |------------|----------------|-----|

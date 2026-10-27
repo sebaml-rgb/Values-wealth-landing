@@ -1,18 +1,25 @@
 # Values Wealth Landing
 
-Landing de **Values Corp | A&G Wealth Solutions**. Convive la versión estática legacy (`index.html`) con la nueva stack **Angular + CMS** en `apps/`.
+Landing **A&G Wealth Solutions**: legacy estático (`index.html`) + **Angular** con CMS **WordPress headless**.
 
-## Desarrollo local (Angular + CMS)
+## Desarrollo local (recomendado)
 
 ```bash
 npm install
-npm run cms:install
-npm run dev
+npm run cms:install          # solo formulario de contacto (Resend)
+cd wordpress && docker compose up -d   # primera vez: instalar WP en :8080
+npm run dev:wp
 ```
 
-- Sitio: [http://localhost:4200/](http://localhost:4200/)
-- CMS API: [http://localhost:7071/health](http://localhost:7071/health)
-- Panel contenido: [http://localhost:4200/admin](http://localhost:4200/admin) (token `CMS_ADMIN_TOKEN` en `apps/cms-api/.env`)
+| Qué | URL |
+|-----|-----|
+| Sitio (Angular) | http://localhost:4200/ |
+| **Editar contenido (WordPress)** | http://localhost:8080/wp-admin → **Wealth Landing** |
+| Atajo desde Angular | http://localhost:4200/admin |
+| API contenido | http://localhost:8080/wp-json/values/v1/wealth |
+| Contacto (API Node) | `POST /api/contact` vía proxy → `:7071` |
+
+Guía WordPress: [wordpress/README.md](wordpress/README.md)
 
 ## Legacy estático
 
@@ -22,14 +29,14 @@ npx serve -l 3456
 
 ## Azure
 
-Guía de arquitectura y despliegue: [infra/azure/README.md](infra/azure/README.md)
+- WordPress headless: [infra/azure/README-wordpress.md](infra/azure/README-wordpress.md)
+- Stack Node legacy (alternativa): [infra/azure/README.md](infra/azure/README.md)
 
-## Variables (contacto)
+## Variables
 
-- `RESEND_API_KEY` (requerida en CMS API o Vercel legacy)
-- `CONTACT_TO`, `CONTACT_FROM` (opcionales)
-- `CMS_ADMIN_TOKEN` (edición de contenido)
+- **Contacto:** `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` en `apps/cms-api/.env`
+- **CMS Node (legacy):** `CMS_ADMIN_TOKEN` — no necesario si usas WordPress (`contentProvider: 'wordpress'` en Angular)
 
 ## Origen
 
-Extraído del monorepo `Values-corp-holding` (página `wealth.html` y assets asociados).
+Extraído del monorepo `Values-corp-holding`.

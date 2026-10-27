@@ -6,35 +6,24 @@
   color: var(--vc-ws-ink-muted);
 }
 
-.vc-ws-hero__title {
-  font-size: clamp(36px, 4.4vw, 60px);
-  font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0 0 24px;
-  text-wrap: pretty;
+.vc-ws-fallback--error {
+  max-width: 520px;
+  margin: 80px auto;
+  text-align: left;
+  line-height: 1.55;
 }
 
-.vc-ws-hero__subtitle {
-  font-size: 17px;
-  line-height: 1.65;
-  margin: 0 0 32px;
-  max-width: 480px;
-  color: var(--vc-ws-ink-muted);
+.vc-ws-fallback--error h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--vc-ws-ink);
 }
 
-.vc-ws-hero__actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.vc-ws-hero__tagline {
-  margin-top: 44px;
-  display: flex;
-  gap: 32px;
-  flex-wrap: wrap;
-  font-size: 13px;
+.vc-ws-fallback--error code {
+  font-size: 0.85em;
+  background: var(--vc-ws-surface);
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
 .vc-ws-section {
@@ -111,4 +100,345 @@
   left: -9999px;
   opacity: 0;
   pointer-events: none;
+}
+
+.vc-ws-section--proceso {
+  padding-top: 48px;
+}
+
+.vc-ws-proceso-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0;
+  border: 1px solid var(--vc-ws-hairline);
+  background: #fff;
+}
+
+.vc-ws-proceso-cell {
+  padding: 40px 32px;
+  border-top: 1px solid var(--vc-ws-hairline);
+  border-left: 1px solid var(--vc-ws-hairline);
+  margin: -1px 0 0 -1px;
+}
+
+.vc-ws-proceso-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vc-ws-accent);
+  letter-spacing: 0.12em;
+  margin-bottom: 28px;
+}
+
+.vc-ws-proceso-cell h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.vc-ws-proceso-cell p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--vc-ws-ink-muted);
+  margin: 0;
+}
+
+.vc-ws-section--estrategia {
+  max-width: none;
+  padding: 96px 0 0;
+  background: var(--vc-ws-surface);
+}
+
+.vc-ws-section--estrategia-inner {
+  max-width: var(--vc-ws-container);
+  margin: 0 auto;
+  padding: 0 var(--vc-ws-gutter);
+}
+
+.vc-ws-section__head--stack {
+  display: block;
+  margin-bottom: 40px;
+}
+
+.vc-ws-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--vc-ws-hairline);
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.vc-ws-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 16px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vc-ws-ink-muted);
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.vc-ws-tab[aria-selected='true'] {
+  font-weight: 700;
+  color: var(--vc-ws-ink);
+  border-bottom-color: var(--vc-ws-accent);
+}
+
+.vc-ws-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  padding-bottom: 96px;
+}
+
+.vc-ws-strategy-card {
+  background: #fff;
+  padding: 36px 32px;
+  box-shadow: 0 4px 25px rgba(20, 20, 20, 0.06);
+}
+
+.vc-ws-strategy-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.vc-ws-strategy-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--vc-ws-ink-muted);
+  margin: 0 0 20px;
+}
+
+.vc-ws-horizon {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vc-ws-accent);
+  margin: 0;
+}
+
+.vc-ws-section--filosofia {
+  max-width: none;
+  padding: 110px var(--vc-ws-gutter);
+  background: var(--vc-ws-dark);
+  color: var(--vc-ws-on-dark);
+}
+
+.vc-ws-filosofia-grid {
+  max-width: var(--vc-ws-container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 56px;
+  align-items: center;
+}
+
+.vc-ws-kicker--on-dark {
+  color: var(--vc-ws-dark-muted);
+}
+
+.vc-ws-filosofia-title {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+
+.vc-ws-filosofia-text {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--vc-ws-dark-soft);
+  margin: 0;
+  max-width: 520px;
+}
+
+.vc-ws-filosofia-pillars {
+  display: grid;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.vc-ws-filosofia-pillar {
+  background: var(--vc-ws-dark);
+  padding: 28px 4px 28px 0;
+}
+
+.vc-ws-filosofia-pillar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vc-ws-dark-muted);
+  margin: 0 0 8px;
+}
+
+.vc-ws-filosofia-pillar p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--vc-ws-dark-soft);
+  margin: 0;
+}
+
+.vc-ws-equipo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 48px;
+  margin-top: 40px;
+}
+
+.vc-ws-equipo-copy p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--vc-ws-ink-muted);
+}
+
+.vc-ws-equipo-stats {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--vc-ws-hairline);
+  display: grid;
+  gap: 20px;
+}
+
+.vc-ws-equipo-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 15px;
+}
+
+.vc-ws-equipo-stat strong {
+  color: var(--vc-ws-accent);
+  font-size: 14px;
+}
+
+.vc-ws-equipo-disciplines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0;
+  border: 1px solid var(--vc-ws-hairline);
+}
+
+.vc-ws-equipo-discipline {
+  padding: 32px 28px;
+  border-top: 1px solid var(--vc-ws-hairline);
+  border-left: 1px solid var(--vc-ws-hairline);
+  margin: -1px 0 0 -1px;
+}
+
+.vc-ws-equipo-discipline h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.vc-ws-equipo-discipline p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vc-ws-ink-muted);
+  margin: 0;
+}
+
+.vc-ws-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 64px;
+  align-items: start;
+}
+
+.vc-ws-contact-meta {
+  display: grid;
+  gap: 16px;
+  font-size: 16px;
+  margin-top: 32px;
+}
+
+.vc-ws-contact-meta div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.vc-ws-contact-meta span:first-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vc-ws-accent);
+  min-width: 78px;
+}
+
+.vc-ws-form--boxed {
+  max-width: none;
+  margin-top: 0;
+  background: var(--vc-ws-surface);
+  padding: 40px;
+}
+
+.vc-ws-form select {
+  padding: 12px 14px;
+  border: 1px solid var(--vc-ws-hairline);
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.vc-ws-form-note {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--vc-ws-ink-muted);
+  margin: 0;
+}
+
+.vc-ws-footer {
+  background: var(--vc-ws-dark);
+  color: var(--vc-ws-on-dark);
+  padding: 64px 0 32px;
+}
+
+.vc-ws-footer__inner {
+  max-width: var(--vc-ws-container);
+  margin: 0 auto;
+  padding: 0 var(--vc-ws-gutter);
+}
+
+.vc-ws-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.vc-ws-footer__grid a {
+  display: block;
+  color: var(--vc-ws-on-dark);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.vc-ws-footer__heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--vc-ws-dark-muted);
+  margin: 0 0 6px;
+}
+
+.vc-ws-footer__tagline {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vc-ws-dark-soft);
+  margin: 0;
+}
+
+.vc-ws-footer__legal {
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.vc-ws-footer__legal a {
+  color: rgba(255, 255, 255, 0.7);
+  margin-left: 20px;
 }

@@ -1,33 +1,55 @@
 .admin {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 32px 24px 64px;
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 32px;
   font-family: system-ui, sans-serif;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(35, 64, 77, 0.1);
 }
 
-.admin textarea {
-  width: 100%;
-  font-family: ui-monospace, monospace;
-  font-size: 13px;
-  margin-top: 16px;
+.admin__lead {
+  line-height: 1.55;
+  color: #4a4a4a;
+}
+
+.admin__steps {
+  line-height: 1.6;
+  padding-left: 1.25rem;
 }
 
 .admin__actions {
   display: flex;
-  gap: 16px;
-  align-items: center;
-  margin-top: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0;
 }
 
-.admin__hint {
-  color: #555;
-  font-size: 14px;
+.admin__wp {
+  padding: 12px 20px;
+  background: #23404d;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
 }
 
-.admin__ok {
-  color: #0a6;
+.admin__site {
+  padding: 12px 20px;
+  border: 1px solid #68a2b9;
+  color: #4e8aa3;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
 }
 
-.admin__err {
-  color: #b00;
+.admin__meta {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.admin__meta code {
+  background: #f4f6f7;
+  padding: 2px 6px;
+  border-radius: 4px;
 }
