@@ -67,10 +67,21 @@ export interface WealthPageContent {
   hero: {
     kicker: string;
     title: string;
+    titleLines?: string[];
     subtitle: string;
     primaryCta: WealthCta;
     secondaryCta: WealthCta;
     taglines: string[];
+    highlight?: {
+      stats: {
+        moreLabel?: string;
+        prefix?: string;
+        countTarget: number;
+        suffix?: string;
+        label: string;
+        format?: 'es-CL' | 'plain';
+      }[];
+    };
     videoMp4: string;
     videoMp4Fallback: string;
   };

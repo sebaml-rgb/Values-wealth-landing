@@ -17,47 +17,92 @@
         <a href="/" class="vc-ws-brand" [attr.aria-label]="p.nav.brandAria">
           <img width="2493" height="356" [src]="p.nav.logoSrc" alt="" />
         </a>
-        <nav class="vc-ws-nav" aria-label="Secciones principales">
-          @for (link of p.nav.links; track link.href) {
-            <a class="vc-ws-nav__link" [href]="link.href">{{ link.label }}</a>
-          }
+        <div class="vc-ws-header__center">
+          <nav class="vc-ws-nav-pill" aria-label="Secciones principales">
+            @for (link of navPillLinks(p); track link.href) {
+              <a class="vc-ws-nav-pill__link" [href]="link.href">{{ link.label }}</a>
+            }
+          </nav>
+        </div>
+        <div class="vc-ws-header__cta">
           <a class="vc-ws-btn vc-ws-btn--primary" href="#contacto">{{ p.nav.ctaLabel }}</a>
-        </nav>
+        </div>
       </div>
     </header>
 
     <section class="vc-ws-hero">
       <div class="vc-ws-hero__media" aria-hidden="true">
-        <video class="vc-ws-hero__video" autoplay muted loop playsinline preload="auto" title="">
+        <video class="vc-ws-hero__video" autoplay muted playsinline preload="auto" title="">
           <source [src]="p.hero.videoMp4" type="video/mp4" />
           <source [src]="p.hero.videoMp4Fallback" type="video/mp4" />
         </video>
         <div class="vc-ws-hero__colorwash"></div>
         <div class="vc-ws-hero__veil"></div>
       </div>
-      <div class="vc-ws-hero__chevrons" data-parallax="0.04" aria-hidden="true">
-        <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--back" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
-          <path class="vc-ws-hero__chevron-path--back" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
-        </svg>
-        <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--front" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
-          <path class="vc-ws-hero__chevron-path--front" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
-        </svg>
+      <div class="vc-ws-hero__chevrons-anchor" aria-hidden="true">
+        <div class="vc-ws-hero__chevrons" data-parallax="0.04">
+          <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--back" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
+            <path class="vc-ws-hero__chevron-path--back" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
+          </svg>
+          <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--front" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
+            <path class="vc-ws-hero__chevron-path--front" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
+          </svg>
+        </div>
       </div>
       <div class="vc-ws-hero__inner">
-        <div class="vc-ws-hero__copy">
-          <p class="vc-ws-kicker">{{ p.hero.kicker }}</p>
-          <h1 class="vc-ws-hero__title">{{ p.hero.title }}</h1>
-          <p class="vc-ws-hero__subtitle">{{ p.hero.subtitle }}</p>
-          <div class="vc-ws-hero__actions">
-            <a class="vc-ws-btn vc-ws-btn--primary" [href]="p.hero.primaryCta.href">{{ p.hero.primaryCta.label }}</a>
-            <a class="vc-ws-btn vc-ws-btn--outline" [href]="p.hero.secondaryCta.href">{{ p.hero.secondaryCta.label }}</a>
-          </div>
-          <div class="vc-ws-hero__tagline">
-            @for (t of p.hero.taglines; track t; let i = $index) {
-              <span [class.vc-ws-hero__tagline-accent]="i === 1">{{ t }}</span>
+        <div class="vc-ws-hero__stage">
+          <div class="vc-ws-hero__copy">
+            <p class="vc-ws-kicker vc-ws-hero-enter">{{ p.hero.kicker }}</p>
+            <h1 class="vc-ws-hero__title vc-ws-hero__title--lines">
+              @for (line of heroTitleLines(p); track line) {
+                <span class="vc-ws-hero__title-line">{{ line }}</span>
+              }
+            </h1>
+            <p class="vc-ws-hero__subtitle vc-ws-hero-enter vc-ws-hero-enter--2">{{ p.hero.subtitle }}</p>
+            <div class="vc-ws-hero__actions vc-ws-hero-enter vc-ws-hero-enter--3">
+              <a class="vc-ws-btn vc-ws-btn--primary" [href]="p.hero.primaryCta.href">{{ p.hero.primaryCta.label }}</a>
+              <a class="vc-ws-btn vc-ws-btn--outline" [href]="p.hero.secondaryCta.href">{{ p.hero.secondaryCta.label }}</a>
+            </div>
+            <div class="vc-ws-hero__tagline vc-ws-hero-enter vc-ws-hero-enter--4">
+              @for (t of p.hero.taglines; track t; let i = $index) {
+                <span [class.vc-ws-hero__tagline-accent]="i === 1">{{ t }}</span>
+              }
+            </div>
+            @if (p.hero.highlight?.stats; as stats) {
+              <div class="vc-ws-hero__metrics vc-ws-hero-enter vc-ws-hero-enter--5" aria-label="Cifras destacadas">
+                @for (s of stats; track s.label; let last = $last) {
+                  <p class="vc-ws-hero__metric">
+                    @if (s.moreLabel) {
+                      {{ s.moreLabel }}
+                    }
+                    <span class="vc-ws-hero__metric-num">
+                      @if (s.prefix) {
+                        {{ s.prefix }}
+                      }
+                      <span
+                        [attr.data-count-up]="s.countTarget"
+                        [attr.data-count-format]="s.format === 'es-CL' ? 'es-CL' : null"
+                        >0</span
+                      >
+                      @if (s.suffix) {
+                        {{ s.suffix }}
+                      }
+                    </span>
+
+                    {{ s.label }}
+                  </p>
+                  @if (!last) {
+                    <span class="vc-ws-hero__metric-sep" aria-hidden="true">·</span>
+                  }
+                }
+              </div>
             }
           </div>
         </div>
+        <a class="vc-ws-hero__scroll vc-ws-hero-enter vc-ws-hero-enter--6" href="#gestion">
+          <span>Explorar</span>
+          <span class="vc-ws-hero__scroll-icon" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
 
@@ -70,23 +115,34 @@
         </div>
         <a href="#contacto" class="vc-ws-link-more">Ver todas las soluciones</a>
       </div>
-      <div class="vc-ws-flip-grid">
-        @for (card of p.sections.gestion.cards; track card.id) {
-          <a class="vc-ws-flip" href="#contacto" [attr.aria-label]="card.title">
-            <div class="vc-ws-flip__inner">
-              <div class="vc-ws-flip__face vc-ws-flip__face--front">
-                <img class="vc-ws-flip__media" [src]="card.image" alt="" />
-                <div class="vc-ws-flip__shade"></div>
-                <span class="vc-ws-flip__pill">{{ card.title }}</span>
+      <div class="vc-ws-gestion-carousel">
+        <div class="swiper vc-ws-gestion-swiper">
+          <div class="swiper-wrapper">
+            @for (card of p.sections.gestion.cards; track card.id) {
+              <div class="swiper-slide">
+                <a class="vc-ws-flip" href="#contacto" [attr.aria-label]="card.title">
+                  <div class="vc-ws-flip__inner">
+                    <div class="vc-ws-flip__face vc-ws-flip__face--front">
+                      <img class="vc-ws-flip__media" [src]="card.image" alt="" />
+                      <div class="vc-ws-flip__shade"></div>
+                      <span class="vc-ws-flip__pill">{{ card.title }}</span>
+                    </div>
+                    <div class="vc-ws-flip__face vc-ws-flip__face--back">
+                      <span class="vc-ws-flip__hint">Enfoque</span>
+                      <h3>{{ card.title }}</h3>
+                      <p>{{ card.backText }}</p>
+                    </div>
+                  </div>
+                </a>
               </div>
-              <div class="vc-ws-flip__face vc-ws-flip__face--back">
-                <span class="vc-ws-flip__hint">Enfoque</span>
-                <h3>{{ card.title }}</h3>
-                <p>{{ card.backText }}</p>
-              </div>
-            </div>
-          </a>
-        }
+            }
+          </div>
+        </div>
+        <div class="vc-ws-gestion-controls">
+          <button type="button" class="vc-ws-gestion-prev" aria-label="Anterior"></button>
+          <div class="vc-ws-gestion-pagination"></div>
+          <button type="button" class="vc-ws-gestion-next" aria-label="Siguiente"></button>
+        </div>
       </div>
     </section>
 

@@ -1,10 +1,15 @@
 /* Hero — paridad con index.html / wealth.html */
 
 .vc-ws-hero {
+  --vc-ws-hero-chevron-bottom: clamp(168px, 21.5vh, 232px);
   position: relative;
   overflow: hidden;
   background: var(--vc-ws-dark);
-  min-height: clamp(520px, 72vh, 720px);
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(620px, 92vh, 920px);
+  margin-top: calc(-1 * var(--vc-ws-header-bar, 76px));
+  padding-top: var(--vc-ws-header-bar, 76px);
 }
 
 .vc-ws-hero__media {
@@ -51,32 +56,50 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    rgba(35, 64, 77, 0.42) 0%,
-    rgba(35, 64, 77, 0.12) 42%,
-    transparent 68%
-  );
+  background:
+    radial-gradient(
+      ellipse 75% 55% at 22% 38%,
+      rgba(35, 64, 77, 0.44) 0%,
+      rgba(35, 64, 77, 0.12) 52%,
+      transparent 78%
+    ),
+    linear-gradient(to top, rgba(35, 64, 77, 0.78) 0%, rgba(35, 64, 77, 0.1) 38%, transparent 68%);
   pointer-events: none;
 }
 
 .vc-ws-hero__inner {
   position: relative;
   z-index: 2;
+  flex: 1;
+  width: 100%;
   max-width: var(--vc-ws-container);
   margin: 0 auto;
-  padding: clamp(48px, 6vw, 88px) var(--vc-ws-gutter);
+  padding: clamp(40px, 6vh, 72px) var(--vc-ws-gutter) clamp(148px, 22vh, 220px);
   display: flex;
   align-items: center;
-  min-height: inherit;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.vc-ws-hero__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  position: relative;
+  flex: 1;
 }
 
 .vc-ws-hero__copy {
   position: relative;
   z-index: 2;
   padding: 0;
-  max-width: 560px;
+  max-width: min(720px, 92vw);
   min-width: 0;
+  margin: 0;
+  text-align: left;
 }
 
 .vc-ws-hero__copy .vc-ws-kicker {
@@ -103,7 +126,7 @@
   font-size: 17px;
   line-height: 1.65;
   margin: 0 0 32px;
-  max-width: 480px;
+  max-width: 520px;
   text-wrap: pretty;
   color: rgba(221, 234, 240, 0.88);
   font-weight: 400;
@@ -113,13 +136,15 @@
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  justify-content: flex-start;
 }
 
 .vc-ws-hero__tagline {
-  margin-top: 44px;
+  margin-top: 36px;
   display: flex;
   gap: 32px;
   flex-wrap: wrap;
+  justify-content: flex-start;
   font-size: 13px;
   color: rgba(221, 234, 240, 0.75);
   font-weight: 500;
@@ -145,14 +170,22 @@
   border-color: var(--vc-ws-on-dark);
 }
 
-.vc-ws-hero__chevrons {
+.vc-ws-hero__chevrons-anchor {
   position: absolute;
-  right: 6%;
-  bottom: 10%;
-  width: min(46vw, 480px);
-  height: min(38vh, 340px);
+  right: clamp(20px, 7vw, 96px);
+  left: auto;
+  bottom: var(--vc-ws-hero-chevron-bottom);
+  transform: none;
+  width: min(52vw, 520px);
+  height: min(34vh, 300px);
   z-index: 1;
   pointer-events: none;
+}
+
+.vc-ws-hero__chevrons {
+  position: relative;
+  width: 100%;
+  height: 100%;
   mix-blend-mode: soft-light;
   will-change: transform;
 }
@@ -188,6 +221,105 @@
   stroke-width: 0.4;
 }
 
+html.vc-ws-motion .vc-ws-hero-enter {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+html.vc-ws-motion .vc-ws-hero--ready .vc-ws-hero-enter {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.82s var(--vc-ws-ease),
+    transform 0.82s var(--vc-ws-ease);
+}
+
+.vc-ws-hero-enter--1 {
+  transition-delay: 0.08s;
+}
+
+.vc-ws-hero-enter--2 {
+  transition-delay: 0.16s;
+}
+
+.vc-ws-hero-enter--3 {
+  transition-delay: 0.24s;
+}
+
+.vc-ws-hero-enter--4 {
+  transition-delay: 0.32s;
+}
+
+.vc-ws-hero-enter--5 {
+  transition-delay: 0.4s;
+}
+
+.vc-ws-hero-enter--6 {
+  transition-delay: 0.48s;
+}
+
+.vc-ws-hero__scroll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(12px, 2.5vh, 28px);
+  z-index: 3;
+  margin-inline: auto;
+  width: max-content;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(221, 234, 240, 0.82);
+  padding: 8px 4px;
+  min-height: 44px;
+}
+
+.vc-ws-hero__scroll:hover {
+  color: var(--vc-ws-on-dark);
+}
+
+.vc-ws-hero__scroll-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  position: relative;
+}
+
+.vc-ws-hero__scroll-icon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vc-ws-hero--ready .vc-ws-hero__scroll-icon {
+    animation: vc-ws-hero-scroll-nudge 2.4s var(--vc-ws-ease) infinite;
+  }
+}
+
+@keyframes vc-ws-hero-scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vc-ws-hero__video {
     display: none;
@@ -201,5 +333,15 @@
   .vc-ws-hero__chevrons {
     will-change: auto;
     transform: none !important;
+  }
+
+  .vc-ws-hero-enter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .vc-ws-hero__scroll-icon {
+    animation: none;
   }
 }

@@ -22,6 +22,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "@id": "https://valuescorp.cl/wealth#service", "name": "Values Corp A&G Wealth Solutions", "url": "https://valuescorp.cl/wealth", "description": "Gestión patrimonial y asesoría de inversiones multigeneracional en Chile.", "areaServed": {"@type": "Country", "name": "Chile"}, "email": "contacto@valuescorp.cl", "parentOrganization": {"@id": "https://valuescorp.cl/#org", "name": "Values Corp"}}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.19/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/wealth-motion.js"></script>
 <script src="./vendor/boot-resources.js"></script>
 <script src="./support.js"></script>
 </head>
@@ -30,9 +35,6 @@
 <helmet>
 <link rel="stylesheet" href="/assets/fonts/montserrat/montserrat.css" />
 <style>
-  /* Hallmark · polish · wealth · built: Values Corp · brand: A&G Wealth Solutions */
-  /* critique: dc-runtime inline colours remain; tokens cover chrome, focus and controls */
-  /* waive: 54 · uppercase lockup art in bundled logo PNG */
   :root {
     --vc-ws-accent: #68A2B9;
     --vc-ws-accent-deep: #4E8AA3;
@@ -49,6 +51,8 @@
     --vc-ws-container: 1280px;
     --vc-ws-gutter: 24px;
     --vc-ws-header-stack: 122px;
+    --vc-ws-header-bar: 76px;
+    --vc-ws-header-glass: rgba(255, 255, 255, 0.78);
     --vc-ws-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --vc-ws-motion: 220ms;
     --vc-ws-focus: #23404D;
@@ -120,8 +124,16 @@
     position: sticky;
     top: 0;
     z-index: 50;
+    background: var(--vc-ws-header-glass);
+    border-bottom: 1px solid transparent;
+    box-shadow: none;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: background var(--vc-ws-motion) var(--vc-ws-ease), border-color var(--vc-ws-motion) var(--vc-ws-ease), box-shadow var(--vc-ws-motion) var(--vc-ws-ease);
+  }
+  .vc-ws-header.is-solid {
     background: var(--vc-ws-on-dark);
-    border-bottom: 1px solid var(--vc-ws-hairline);
+    border-bottom-color: var(--vc-ws-hairline);
     box-shadow: 0 1px 0 var(--vc-ws-header-shadow);
   }
   .vc-ws-header__inner {
@@ -129,10 +141,30 @@
     margin: 0 auto;
     padding: 14px var(--vc-ws-gutter);
     min-height: 76px;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .vc-ws-header__center { justify-self: center; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .vc-ws-header__center::-webkit-scrollbar { display: none; }
+  .vc-ws-nav-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
+    background: rgba(255,255,255,0.52); border: 1px solid rgba(255,255,255,0.38);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .vc-ws-header.is-solid .vc-ws-nav-pill { background: var(--vc-ws-surface); border-color: var(--vc-ws-hairline); }
+  .vc-ws-nav-pill__link {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; color: var(--vc-ws-ink); white-space: nowrap;
+  }
+  .vc-ws-nav-pill__link:hover { color: var(--vc-ws-accent-deep); background: rgba(255,255,255,0.45); }
+  .vc-ws-header__cta { justify-self: end; }
+  .vc-ws-header__cta .vc-ws-btn { padding: 12px 22px; min-height: 44px; }
+  @media (max-width: 900px) {
+    .vc-ws-header__inner { grid-template-columns: 1fr auto; grid-template-rows: auto auto; }
+    .vc-ws-header__center { grid-column: 1 / -1; justify-self: stretch; }
+    .vc-ws-header__cta { grid-row: 1; grid-column: 2; }
   }
   .vc-ws-brand {
     display: block;
@@ -245,21 +277,31 @@
     color: var(--vc-ws-accent);
   }
   [data-parallax] { will-change: transform; }
-  [data-parallax-reveal] {
+  html.vc-ws-motion [data-parallax-reveal] {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
   }
-  [data-parallax-reveal].dc-parallax-visible {
+  html.vc-ws-motion .vc-ws-gestion-swiper [data-parallax-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     transition: opacity 0.75s var(--vc-ws-ease), transform 0.75s var(--vc-ws-ease);
     transition-delay: calc(var(--reveal-delay, 0) * 90ms);
   }
   .vc-ws-hero {
+    --vc-ws-hero-chevron-bottom: clamp(168px, 21.5vh, 232px);
     position: relative;
     overflow: hidden;
     background: var(--vc-ws-dark);
-    min-height: clamp(520px, 72vh, 720px);
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(620px, 92vh, 920px);
+    margin-top: calc(-1 * var(--vc-ws-header-bar));
+    padding-top: var(--vc-ws-header-bar);
   }
   .vc-ws-hero__media {
     position: absolute;
@@ -301,19 +343,18 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-      90deg,
-      rgba(35, 64, 77, 0.42) 0%,
-      rgba(35, 64, 77, 0.12) 42%,
-      transparent 68%
-    );
+    background:
+      radial-gradient(ellipse 75% 55% at 22% 38%, rgba(35, 64, 77, 0.44) 0%, rgba(35, 64, 77, 0.12) 52%, transparent 78%),
+      linear-gradient(to top, rgba(35, 64, 77, 0.78) 0%, rgba(35, 64, 77, 0.1) 38%, transparent 68%);
   }
   .vc-ws-hero__copy {
     position: relative;
     z-index: 2;
     padding: 0;
-    max-width: 560px;
+    max-width: min(720px, 92vw);
     min-width: 0;
+    margin: 0;
+    text-align: left;
     background: none;
     border: 0;
     box-shadow: none;
@@ -350,21 +391,136 @@
   .vc-ws-hero__inner {
     position: relative;
     z-index: 2;
+    flex: 1;
+    width: 100%;
     max-width: var(--vc-ws-container);
     margin: 0 auto;
-    padding: clamp(48px, 6vw, 88px) var(--vc-ws-gutter);
+    padding: clamp(40px, 6vh, 72px) var(--vc-ws-gutter) clamp(148px, 22vh, 220px);
     display: flex;
     align-items: center;
-    min-height: inherit;
+    justify-content: flex-start;
+    box-sizing: border-box;
   }
-  .vc-ws-hero__chevrons {
+  .vc-ws-hero__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    position: relative;
+    flex: 1;
+  }
+  html.vc-ws-motion .vc-ws-hero-enter {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  html.vc-ws-motion .vc-ws-hero--ready .vc-ws-hero-enter {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.82s var(--vc-ws-ease), transform 0.82s var(--vc-ws-ease);
+  }
+  .vc-ws-hero-enter--1 { transition-delay: 0.08s; }
+  .vc-ws-hero-enter--2 { transition-delay: 0.16s; }
+  .vc-ws-hero-enter--3 { transition-delay: 0.24s; }
+  .vc-ws-hero-enter--4 { transition-delay: 0.32s; }
+  .vc-ws-hero-enter--5 { transition-delay: 0.4s; }
+  .vc-ws-hero-enter--6 { transition-delay: 0.48s; }
+  .vc-ws-hero__scroll {
     position: absolute;
-    right: 6%;
-    bottom: 10%;
-    width: min(46vw, 480px);
-    height: min(38vh, 340px);
+    left: 0;
+    right: 0;
+    bottom: clamp(12px, 2.5vh, 28px);
+    z-index: 3;
+    margin-inline: auto;
+    width: max-content;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(221, 234, 240, 0.82);
+    padding: 8px 4px;
+    min-height: 44px;
+  }
+  .vc-ws-hero__scroll:hover { color: var(--vc-ws-on-dark); }
+  .vc-ws-hero__scroll-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    position: relative;
+  }
+  .vc-ws-hero__scroll-icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+    transform: rotate(45deg);
+  }
+  @keyframes vc-ws-hero-scroll-nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vc-ws-hero--ready .vc-ws-hero__scroll-icon {
+      animation: vc-ws-hero-scroll-nudge 2.4s var(--vc-ws-ease) infinite;
+    }
+  }
+  .vc-ws-hero__title-line { display: block; }
+  .vc-ws-hero__title--lines { font-size: clamp(36px,4.4vw,60px); font-weight: 300; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 24px; }
+  .vc-ws-hero__metrics {
+    margin: 28px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start;
+    gap: 10px 16px; max-width: 640px; font-size: 12px; line-height: 1.5; font-weight: 500; letter-spacing: 0.02em;
+    color: rgba(221,234,240,0.48);
+  }
+  .vc-ws-hero__metric { margin: 0; }
+  .vc-ws-hero__metric-num { font-variant-numeric: tabular-nums; color: rgba(221,234,240,0.62); }
+  .vc-ws-hero__metric-sep { opacity: 0.45; user-select: none; }
+  @media (max-width: 560px) {
+    .vc-ws-hero__metric-sep { display: none; }
+    .vc-ws-hero__metrics { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+  .vc-ws-gestion-carousel { position: relative; margin-top: 8px; overflow: visible; }
+  .vc-ws-gestion-swiper { overflow: visible; }
+  .vc-ws-gestion-swiper .swiper-slide { height: auto; min-height: 420px; }
+  .vc-ws-gestion-swiper .vc-ws-flip { height: 420px; }
+  .vc-ws-gestion-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+  .vc-ws-gestion-prev, .vc-ws-gestion-next {
+    width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--vc-ws-hairline);
+    background: var(--vc-ws-on-dark); cursor: pointer; position: relative;
+  }
+  .vc-ws-gestion-prev::after, .vc-ws-gestion-next::after {
+    content: ''; position: absolute; inset: 0; margin: auto; width: 8px; height: 8px;
+    border-right: 2px solid var(--vc-ws-ink); border-bottom: 2px solid var(--vc-ws-ink);
+  }
+  .vc-ws-gestion-prev::after { transform: rotate(135deg) translate(-1px, 1px); }
+  .vc-ws-gestion-next::after { transform: rotate(-45deg) translate(1px, -1px); }
+  .vc-ws-gestion-pagination { position: static !important; width: auto !important; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .vc-ws-hero__chevrons-anchor {
+    position: absolute;
+    right: clamp(20px, 7vw, 96px);
+    left: auto;
+    bottom: var(--vc-ws-hero-chevron-bottom);
+    transform: none;
+    width: min(52vw, 520px);
+    height: min(34vh, 300px);
     z-index: 1;
     pointer-events: none;
+  }
+  .vc-ws-hero__chevrons {
+    position: relative;
+    width: 100%;
+    height: 100%;
     mix-blend-mode: soft-light;
   }
   .vc-ws-hero__chevron-svg {
@@ -547,47 +703,66 @@
       <a href="/" class="vc-ws-brand" aria-label="Values Corp A&amp;G Wealth Solutions, inicio">
         <img width="2493" height="356" src="assets/logo-lockup-wealth.png?v=5" alt="" />
       </a>
-      <nav class="vc-ws-nav" aria-label="Secciones principales">
-        <a class="vc-ws-nav__link" href="#gestion">Gestión patrimonial</a>
-        <a class="vc-ws-nav__link" href="#estrategia">Estrategia de inversión</a>
-        <a class="vc-ws-nav__link" href="#equipo">Mercados en línea</a>
-        <a class="vc-ws-nav__link" href="#contacto">Contacto</a>
+      <div class="vc-ws-header__center">
+        <nav class="vc-ws-nav-pill" aria-label="Secciones principales">
+          <a class="vc-ws-nav-pill__link" href="#gestion">Gestión patrimonial</a>
+          <a class="vc-ws-nav-pill__link" href="#estrategia">Estrategia de inversión</a>
+          <a class="vc-ws-nav-pill__link" href="#equipo">Mercados en línea</a>
+        </nav>
+      </div>
+      <div class="vc-ws-header__cta">
         <a class="vc-ws-btn vc-ws-btn--primary" href="#contacto">Agendar reunión</a>
-      </nav>
+      </div>
     </div>
   </header>
 
   <section class="vc-ws-hero">
     <div class="vc-ws-hero__media" aria-hidden="true">
-      <video class="vc-ws-hero__video" autoplay muted loop playsinline preload="auto" title="">
-        <source src="/assets/hero-wealth-bg.web.mp4" type="video/mp4" />
-        <source src="/assets/hero-wealth-bg.mp4" type="video/mp4" />
+      <video class="vc-ws-hero__video" autoplay muted playsinline preload="auto" title="">
+        <source src="assets/hero-wealth-bg.web.mp4" type="video/mp4" />
+        <source src="assets/hero-wealth-bg.mp4" type="video/mp4" />
       </video>
       <div class="vc-ws-hero__colorwash"></div>
       <div class="vc-ws-hero__veil"></div>
     </div>
-    <div class="vc-ws-hero__chevrons" data-parallax="0.04" aria-hidden="true">
-      <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--back" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
-        <path class="vc-ws-hero__chevron-path--back" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
-      </svg>
-      <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--front" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
-        <path class="vc-ws-hero__chevron-path--front" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
-      </svg>
+    <div class="vc-ws-hero__chevrons-anchor" aria-hidden="true">
+      <div class="vc-ws-hero__chevrons" data-parallax="0.04">
+        <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--back" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
+          <path class="vc-ws-hero__chevron-path--back" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
+        </svg>
+        <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--front" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
+          <path class="vc-ws-hero__chevron-path--front" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
+        </svg>
+      </div>
     </div>
     <div class="vc-ws-hero__inner">
-      <div class="vc-ws-hero__copy">
-        <p class="vc-ws-kicker">Gestión patrimonial independiente</p>
-        <h1 style="font-size:clamp(36px,4.4vw,60px);font-weight:300;line-height:1.08;letter-spacing:-0.02em;margin:0 0 24px;text-wrap:pretty;overflow-wrap:break-word">Construimos el valor que trasciende generaciones</h1>
-        <p style="font-size:17px;line-height:1.65;margin:0 0 32px;max-width:480px;text-wrap:pretty">Estrategias a tu medida, sin conflictos de interés.</p>
-        <div style="display:flex;gap:16px;flex-wrap:wrap">
-          <a class="vc-ws-btn vc-ws-btn--primary" href="#contacto">Agendar reunión</a>
-          <a class="vc-ws-btn vc-ws-btn--outline" href="#estrategia">Conocer nuestro enfoque</a>
-        </div>
-        <div class="vc-ws-hero__tagline" style="margin-top:44px;display:flex;gap:32px;flex-wrap:wrap;font-size:13px">
-          <span>Tranquilidad hoy, respaldo para el mañana</span>
-          <span class="vc-ws-hero__tagline-accent">Credibilidad local, visión global</span>
+      <div class="vc-ws-hero__stage">
+        <div class="vc-ws-hero__copy">
+          <p class="vc-ws-kicker vc-ws-hero-enter">Gestión patrimonial independiente</p>
+          <h1 class="vc-ws-hero__title vc-ws-hero__title--lines">
+            <span class="vc-ws-hero__title-line">Construimos el valor</span>
+            <span class="vc-ws-hero__title-line">que trasciende generaciones</span>
+          </h1>
+          <p class="vc-ws-hero-enter vc-ws-hero-enter--2" style="font-size:17px;line-height:1.65;margin:0 0 32px;max-width:520px;text-wrap:pretty">Estrategias a tu medida, sin conflictos de interés.</p>
+          <div class="vc-ws-hero-enter vc-ws-hero-enter--3" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-start">
+            <a class="vc-ws-btn vc-ws-btn--primary" href="#contacto">Agendar reunión</a>
+            <a class="vc-ws-btn vc-ws-btn--outline" href="#estrategia">Conocer nuestro enfoque</a>
+          </div>
+          <div class="vc-ws-hero__tagline vc-ws-hero-enter vc-ws-hero-enter--4" style="margin-top:36px;display:flex;gap:32px;flex-wrap:wrap;justify-content:flex-start;font-size:13px">
+            <span>Tranquilidad hoy, respaldo para el mañana</span>
+            <span class="vc-ws-hero__tagline-accent">Credibilidad local, visión global</span>
+          </div>
+          <div class="vc-ws-hero__metrics vc-ws-hero-enter vc-ws-hero-enter--5" aria-label="Cifras destacadas">
+            <p class="vc-ws-hero__metric">Más de <span class="vc-ws-hero__metric-num">+<span data-count-up="20000" data-count-format="es-CL">0</span> MM USD</span> en AUM</p>
+            <span class="vc-ws-hero__metric-sep" aria-hidden="true">·</span>
+            <p class="vc-ws-hero__metric">Más de <span class="vc-ws-hero__metric-num">+<span data-count-up="100">0</span></span> banqueros</p>
+          </div>
         </div>
       </div>
+      <a class="vc-ws-hero__scroll vc-ws-hero-enter vc-ws-hero-enter--6" href="#gestion">
+        <span>Explorar</span>
+        <span class="vc-ws-hero__scroll-icon" aria-hidden="true"></span>
+      </a>
     </div>
   </section>
 
@@ -600,49 +775,64 @@
       </div>
       <a href="#contacto" style="font-size:14px;font-weight:700;color:var(--vc-ws-link);border-bottom:1px solid var(--vc-ws-accent);padding-bottom:4px">Ver todas las soluciones</a>
     </div>
-    <div class="vc-ws-flip-grid">
-      <a class="vc-ws-flip" data-parallax-reveal style="--reveal-delay:0" href="#contacto" aria-label="Familias y legados">
-        <div class="vc-ws-flip__inner">
-          <div class="vc-ws-flip__face vc-ws-flip__face--front">
-            <img class="vc-ws-flip__media" data-parallax="0.04" width="914" height="1600" src="assets/seg-familias-abs.webp" alt="" />
-            <div class="vc-ws-flip__shade"></div>
-            <span class="vc-ws-flip__pill">Familias y legados</span>
+    <div class="vc-ws-gestion-carousel">
+      <div class="swiper vc-ws-gestion-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <a class="vc-ws-flip" href="#contacto" aria-label="Familias y legados">
+              <div class="vc-ws-flip__inner">
+                <div class="vc-ws-flip__face vc-ws-flip__face--front">
+                  <img class="vc-ws-flip__media" data-parallax="0.04" width="914" height="1600" src="assets/seg-familias-abs.webp" alt="" />
+                  <div class="vc-ws-flip__shade"></div>
+                  <span class="vc-ws-flip__pill">Familias y legados</span>
+                </div>
+                <div class="vc-ws-flip__face vc-ws-flip__face--back">
+                  <span class="vc-ws-flip__hint">Enfoque</span>
+                  <h3>Familias y legados</h3>
+                  <p>Planificación multigeneracional, protocolos de sucesión y consolidación del patrimonio familiar con un mismo interlocutor.</p>
+                </div>
+              </div>
+            </a>
           </div>
-          <div class="vc-ws-flip__face vc-ws-flip__face--back">
-            <span class="vc-ws-flip__hint">Enfoque</span>
-            <h3>Familias y legados</h3>
-            <p>Planificación multigeneracional, protocolos de sucesión y consolidación del patrimonio familiar con un mismo interlocutor.</p>
+          <div class="swiper-slide">
+            <a class="vc-ws-flip" href="#contacto" aria-label="Empresarios y emprendedores">
+              <div class="vc-ws-flip__inner">
+                <div class="vc-ws-flip__face vc-ws-flip__face--front">
+                  <img class="vc-ws-flip__media" data-parallax="0.05" width="900" height="1600" src="assets/seg-empresarios-abs.webp" alt="" />
+                  <div class="vc-ws-flip__shade"></div>
+                  <span class="vc-ws-flip__pill">Empresarios y emprendedores</span>
+                </div>
+                <div class="vc-ws-flip__face vc-ws-flip__face--back">
+                  <span class="vc-ws-flip__hint">Enfoque</span>
+                  <h3>Empresarios y emprendedores</h3>
+                  <p>Liquidez del negocio, diversificación fuera de la empresa y alineación con el ciclo de vida del emprendedor.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="swiper-slide">
+            <a class="vc-ws-flip" href="#contacto" aria-label="Profesionales de altos ingresos">
+              <div class="vc-ws-flip__inner">
+                <div class="vc-ws-flip__face vc-ws-flip__face--front">
+                  <img class="vc-ws-flip__media" data-parallax="0.045" width="900" height="1600" src="assets/seg-profesionales-abs.webp" alt="" />
+                  <div class="vc-ws-flip__shade"></div>
+                  <span class="vc-ws-flip__pill">Profesionales de altos ingresos</span>
+                </div>
+                <div class="vc-ws-flip__face vc-ws-flip__face--back">
+                  <span class="vc-ws-flip__hint">Enfoque</span>
+                  <h3>Profesionales de altos ingresos</h3>
+                  <p>Acumulación acelerada, horizontes de largo plazo y estructuras patrimoniales coherentes con tu perfil de riesgo.</p>
+                </div>
+              </div>
+            </a>
           </div>
         </div>
-      </a>
-      <a class="vc-ws-flip" data-parallax-reveal style="--reveal-delay:1" href="#contacto" aria-label="Empresarios y emprendedores">
-        <div class="vc-ws-flip__inner">
-          <div class="vc-ws-flip__face vc-ws-flip__face--front">
-            <img class="vc-ws-flip__media" data-parallax="0.05" width="900" height="1600" src="assets/seg-empresarios-abs.webp" alt="" />
-            <div class="vc-ws-flip__shade"></div>
-            <span class="vc-ws-flip__pill">Empresarios y emprendedores</span>
-          </div>
-          <div class="vc-ws-flip__face vc-ws-flip__face--back">
-            <span class="vc-ws-flip__hint">Enfoque</span>
-            <h3>Empresarios y emprendedores</h3>
-            <p>Liquidez del negocio, diversificación fuera de la empresa y alineación con el ciclo de vida del emprendedor.</p>
-          </div>
-        </div>
-      </a>
-      <a class="vc-ws-flip" data-parallax-reveal style="--reveal-delay:2" href="#contacto" aria-label="Profesionales de altos ingresos">
-        <div class="vc-ws-flip__inner">
-          <div class="vc-ws-flip__face vc-ws-flip__face--front">
-            <img class="vc-ws-flip__media" data-parallax="0.045" width="900" height="1600" src="assets/seg-profesionales-abs.webp" alt="" />
-            <div class="vc-ws-flip__shade"></div>
-            <span class="vc-ws-flip__pill">Profesionales de altos ingresos</span>
-          </div>
-          <div class="vc-ws-flip__face vc-ws-flip__face--back">
-            <span class="vc-ws-flip__hint">Enfoque</span>
-            <h3>Profesionales de altos ingresos</h3>
-            <p>Acumulación acelerada, horizontes de largo plazo y estructuras patrimoniales coherentes con tu perfil de riesgo.</p>
-          </div>
-        </div>
-      </a>
+      </div>
+      <div class="vc-ws-gestion-controls">
+        <button type="button" class="vc-ws-gestion-prev" aria-label="Anterior"></button>
+        <div class="vc-ws-gestion-pagination"></div>
+        <button type="button" class="vc-ws-gestion-next" aria-label="Siguiente"></button>
+      </div>
     </div>
   </section>
 
@@ -910,108 +1100,13 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Agendar Reunión&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;}}">
-function initWealthMotion(root) {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const parallaxEls = [...root.querySelectorAll('[data-parallax]:not([data-parallax-reveal])')];
-  const revealEls = [...root.querySelectorAll('[data-parallax-reveal]')];
-  const coarsePointer = window.matchMedia('(hover: none)').matches;
-
-  const revealVisible = (el) => el.classList.add('dc-parallax-visible');
-
-  const heroVideo = root.querySelector('.vc-ws-hero__video');
-  let onVisChange;
-  if (heroVideo) {
-    heroVideo.muted = true;
-    heroVideo.defaultMuted = true;
-    heroVideo.loop = true;
-    heroVideo.setAttribute('loop', '');
-    const keepPlaying = () => {
-      if (reduce || document.hidden) return;
-      if (heroVideo.paused || heroVideo.ended) {
-        heroVideo.play().catch(() => {});
-      }
-    };
-    heroVideo.addEventListener('ended', keepPlaying);
-    heroVideo.addEventListener('stalled', keepPlaying);
-    onVisChange = () => keepPlaying();
-    document.addEventListener('visibilitychange', onVisChange);
-    if (!reduce) keepPlaying();
-  }
-  if (reduce) {
-    revealEls.forEach(revealVisible);
-    if (heroVideo) {
-      heroVideo.pause();
-      heroVideo.removeAttribute('autoplay');
-    }
-    return () => {
-      onVisChange && document.removeEventListener('visibilitychange', onVisChange);
-    };
-  }
-
-  let revealObserver;
-  if ('IntersectionObserver' in window) {
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        revealVisible(entry.target);
-        revealObserver.unobserve(entry.target);
-      });
-    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach(revealVisible);
-  }
-
-  root.querySelectorAll('.vc-ws-flip').forEach((card) => {
-    card.addEventListener('click', (e) => {
-      if (!coarsePointer) return;
-      if (!card.classList.contains('is-flipped')) {
-        e.preventDefault();
-        root.querySelectorAll('.vc-ws-flip.is-flipped').forEach((other) => {
-          if (other !== card) other.classList.remove('is-flipped');
-        });
-        card.classList.add('is-flipped');
-      }
-    });
-  });
-
-  let ticking = false;
-  const update = () => {
-    const vh = window.innerHeight;
-    const scrollY = window.scrollY;
-    for (const el of parallaxEls) {
-      const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
-      const rect = el.getBoundingClientRect();
-      const elDocTop = rect.top + scrollY;
-      const offset = (scrollY + vh * 0.55 - elDocTop - rect.height * 0.5) * speed;
-      el.style.transform = `translate3d(0, ${offset}px, 0)`;
-    }
-    ticking = false;
-  };
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
-
-  return () => {
-    if (onVisChange) document.removeEventListener('visibilitychange', onVisChange);
-    window.removeEventListener('scroll', onScroll);
-    window.removeEventListener('resize', onScroll);
-    revealObserver?.disconnect();
-    parallaxEls.forEach((el) => { el.style.transform = ''; });
-  };
-}
 
 class Component extends DCLogic {
   state = { tab: 'fixed', sent: false };
 
   componentDidMount() {
-    this._motionCleanup = initWealthMotion(document);
+    const root = document.querySelector('.vc-ws-page') || document;
+    this._motionCleanup = initWealthMotion(root);
   }
 
   componentWillUnmount() {

@@ -1,10 +1,12 @@
 import {
   Component,
   OnInit,
+  Injector,
   afterNextRender,
   DestroyRef,
   ElementRef,
   inject,
+  runInInjectionContext,
   signal,
 } from '@angular/core';
 import { initWealthMotion } from './wealth-motion';
@@ -28,6 +30,7 @@ export class WealthPageComponent implements OnInit {
   private readonly meta = inject(Meta);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
 
   readonly page = signal<WealthPageContent | null>(null);
   private motionCleanup?: () => void;
@@ -61,11 +64,15 @@ export class WealthPageComponent implements OnInit {
   private scheduleMotion(): void {
     if (this.motionScheduled) return;
     this.motionScheduled = true;
-    afterNextRender(() => {
-      this.motionCleanup?.();
-      const root = this.host.nativeElement.querySelector('.vc-ws-page');
-      if (root) this.motionCleanup = initWealthMotion(root);
+    runInInjectionContext(this.injector, () => {
+      afterNextRender(() => this.initMotion());
     });
+  }
+
+  private initMotion(): void {
+    this.motionCleanup?.();
+    const root = this.host.nativeElement.querySelector('.vc-ws-page');
+    if (root) this.motionCleanup = initWealthMotion(root);
   }
 
   setStrategyTab(tab: StrategyTab): void {
@@ -74,6 +81,19 @@ export class WealthPageComponent implements OnInit {
 
   strategyItems(p: WealthPageContent): WealthPageContent['sections']['estrategia']['tabs'][StrategyTab] {
     return p.sections.estrategia.tabs[this.strategyTab()];
+  }
+
+  heroTitleLines(p: WealthPageContent): string[] {
+    const lines = p.hero.titleLines?.filter((l) => l.trim());
+    if (lines?.length) return lines;
+    return [p.hero.title];
+  }
+
+  /** Enlaces del pill del header (sin «Contacto»; el CTA va aparte). */
+  navPillLinks(p: WealthPageContent): WealthPageContent['nav']['links'] {
+    return p.nav.links.filter(
+      (link) => link.href !== '#contacto' && link.label.trim().toLowerCase() !== 'contacto',
+    );
   }
 
   submitContact(): void {

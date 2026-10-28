@@ -14,6 +14,8 @@
   --vc-ws-container: 1280px;
   --vc-ws-gutter: 24px;
   --vc-ws-header-stack: 122px;
+  --vc-ws-header-bar: 76px;
+  --vc-ws-header-glass: rgba(255, 255, 255, 0.78);
   --vc-ws-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --vc-ws-motion: 220ms;
   --vc-ws-focus: #23404d;
@@ -109,20 +111,37 @@ a.vc-ws-btn:hover {
   position: sticky;
   top: 0;
   z-index: 50;
+  background: var(--vc-ws-header-glass);
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background var(--vc-ws-motion) var(--vc-ws-ease),
+    border-color var(--vc-ws-motion) var(--vc-ws-ease),
+    box-shadow var(--vc-ws-motion) var(--vc-ws-ease);
+}
+
+.vc-ws-header:not(.is-solid) {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.vc-ws-header.is-solid {
   background: var(--vc-ws-on-dark);
-  border-bottom: 1px solid var(--vc-ws-hairline);
+  border-bottom-color: var(--vc-ws-hairline);
   box-shadow: 0 1px 0 var(--vc-ws-header-shadow);
+}
+
+[data-parallax] {
+  will-change: transform;
 }
 
 .vc-ws-header__inner {
   max-width: var(--vc-ws-container);
   margin: 0 auto;
   padding: 14px var(--vc-ws-gutter);
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
 }
 
 .vc-ws-brand {
@@ -224,12 +243,18 @@ a.vc-ws-btn:hover {
   color: var(--vc-ws-dark);
 }
 
-[data-parallax-reveal] {
+html.vc-ws-motion [data-parallax-reveal] {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
 }
 
-[data-parallax-reveal].dc-parallax-visible {
+html.vc-ws-motion .vc-ws-gestion-swiper [data-parallax-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:

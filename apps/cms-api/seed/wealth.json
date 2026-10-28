@@ -18,14 +18,37 @@
     "links": [
       { "label": "Gestión patrimonial", "href": "#gestion" },
       { "label": "Estrategia de inversión", "href": "#estrategia" },
-      { "label": "Mercados en línea", "href": "#equipo" },
-      { "label": "Contacto", "href": "#contacto" }
+      { "label": "Mercados en línea", "href": "#equipo" }
     ],
     "ctaLabel": "Agendar reunión"
   },
   "hero": {
     "kicker": "Gestión patrimonial independiente",
     "title": "Construimos el valor que trasciende generaciones",
+    "titleLines": [
+      "Construimos el valor",
+      "que trasciende generaciones"
+    ],
+    "highlight": {
+      "stats": [
+        {
+          "moreLabel": "Más de",
+          "prefix": "+",
+          "countTarget": 20000,
+          "suffix": " MM USD",
+          "label": "en AUM",
+          "format": "es-CL"
+        },
+        {
+          "moreLabel": "Más de",
+          "prefix": "+",
+          "countTarget": 100,
+          "suffix": "",
+          "label": "Banqueros",
+          "format": "plain"
+        }
+      ]
+    },
     "subtitle": "Estrategias a tu medida, sin conflictos de interés.",
     "primaryCta": { "label": "Agendar reunión", "href": "#contacto" },
     "secondaryCta": { "label": "Conocer nuestro enfoque", "href": "#estrategia" },

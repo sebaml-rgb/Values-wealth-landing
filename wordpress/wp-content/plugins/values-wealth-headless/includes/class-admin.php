@@ -107,6 +107,19 @@ final class Admin {
 			case 'hero':
 				$content['hero']['kicker']   = sanitize_text_field($raw['hero']['kicker'] ?? '');
 				$content['hero']['title']    = sanitize_text_field($raw['hero']['title'] ?? '');
+				if (isset($raw['hero']['titleLines']) && is_array($raw['hero']['titleLines'])) {
+					$content['hero']['titleLines'] = array_values(
+						array_map(
+							static fn($line) => sanitize_text_field((string) $line),
+							$raw['hero']['titleLines']
+						)
+					);
+				}
+				$content['hero']['highlight']['countTarget'] = isset($raw['hero']['highlight']['countTarget'])
+					? (int) $raw['hero']['highlight']['countTarget']
+					: (int) ( $content['hero']['highlight']['countTarget'] ?? 0 );
+				$content['hero']['highlight']['suffix'] = sanitize_text_field($raw['hero']['highlight']['suffix'] ?? '');
+				$content['hero']['highlight']['label']  = sanitize_text_field($raw['hero']['highlight']['label'] ?? '');
 				$content['hero']['subtitle'] = sanitize_textarea_field($raw['hero']['subtitle'] ?? '');
 				$content['hero']['primaryCta']['label']   = sanitize_text_field($raw['hero']['primaryCta']['label'] ?? '');
 				$content['hero']['primaryCta']['href']    = sanitize_text_field($raw['hero']['primaryCta']['href'] ?? '');
@@ -193,6 +206,17 @@ final class Admin {
 							<td><input name="wealth[hero][kicker]" id="hero_kicker" type="text" class="regular-text" value="<?php echo esc_attr($c['hero']['kicker'] ?? ''); ?>" /></td></tr>
 						<tr><th scope="row"><label for="hero_title">Título</label></th>
 							<td><input name="wealth[hero][title]" id="hero_title" type="text" class="large-text" value="<?php echo esc_attr($c['hero']['title'] ?? ''); ?>" /></td></tr>
+						<tr><th scope="row">Título (líneas)</th>
+							<td>
+								<input name="wealth[hero][titleLines][0]" type="text" class="large-text" value="<?php echo esc_attr($c['hero']['titleLines'][0] ?? ''); ?>" /><br />
+								<input name="wealth[hero][titleLines][1]" type="text" class="large-text" value="<?php echo esc_attr($c['hero']['titleLines'][1] ?? ''); ?>" />
+							</td></tr>
+						<tr><th scope="row">Tarjeta hero</th>
+							<td>
+								<input name="wealth[hero][highlight][countTarget]" type="number" min="0" step="1" value="<?php echo esc_attr((string) ( $c['hero']['highlight']['countTarget'] ?? '' )); ?>" />
+								<input name="wealth[hero][highlight][suffix]" type="text" placeholder=" min" value="<?php echo esc_attr($c['hero']['highlight']['suffix'] ?? ''); ?>" />
+								<input name="wealth[hero][highlight][label]" type="text" class="large-text" placeholder="Etiqueta" value="<?php echo esc_attr($c['hero']['highlight']['label'] ?? ''); ?>" />
+							</td></tr>
 						<tr><th scope="row"><label for="hero_sub">Subtítulo</label></th>
 							<td><textarea name="wealth[hero][subtitle]" id="hero_sub" class="large-text" rows="3"><?php echo esc_textarea($c['hero']['subtitle'] ?? ''); ?></textarea></td></tr>
 						<tr><th scope="row">CTA principal</th>
