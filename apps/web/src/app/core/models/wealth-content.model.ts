@@ -32,6 +32,19 @@ export interface WealthPillar {
   text: string;
 }
 
+export interface WealthAgHighlight {
+  value: string;
+  title: string;
+  text: string;
+}
+
+export interface WealthFilosofiaAg {
+  kicker: string;
+  intro: string;
+  text: string;
+  highlights: WealthAgHighlight[];
+}
+
 export interface WealthStat {
   label: string;
   value: string;
@@ -106,6 +119,7 @@ export interface WealthPageContent {
       title: string;
       text: string;
       pillars: WealthPillar[];
+      ag?: WealthFilosofiaAg;
     };
     equipo: {
       kicker: string;

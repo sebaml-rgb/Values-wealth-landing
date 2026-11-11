@@ -24,9 +24,6 @@
             }
           </nav>
         </div>
-        <div class="vc-ws-header__cta">
-          <a class="vc-ws-btn vc-ws-btn--primary" href="#contacto">{{ p.nav.ctaLabel }}</a>
-        </div>
       </div>
     </header>
 
@@ -38,16 +35,6 @@
         </video>
         <div class="vc-ws-hero__colorwash"></div>
         <div class="vc-ws-hero__veil"></div>
-      </div>
-      <div class="vc-ws-hero__chevrons-anchor" aria-hidden="true">
-        <div class="vc-ws-hero__chevrons" data-parallax="0.04">
-          <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--back" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
-            <path class="vc-ws-hero__chevron-path--back" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
-          </svg>
-          <svg class="vc-ws-hero__chevron-svg vc-ws-hero__chevron-svg--front" viewBox="0 0 100 60.7" preserveAspectRatio="xMidYMax meet">
-            <path class="vc-ws-hero__chevron-path--front" d="M 9.57,0 L 50,40.43 L 90.43,0 L 100,27.25 L 78.25,49 A 39.95,39.95 0 0 1 21.75,49 L 0,27.25 Z"></path>
-          </svg>
-        </div>
       </div>
       <div class="vc-ws-hero__inner">
         <div class="vc-ws-hero__stage">
@@ -203,6 +190,22 @@
             }
           </div>
         </div>
+        @if (p.sections.filosofia.ag; as ag) {
+          <div class="vc-ws-filosofia-ag">
+            <p class="vc-ws-kicker vc-ws-kicker--on-dark">{{ ag.kicker }}</p>
+            <p class="vc-ws-filosofia-ag-intro">{{ ag.intro }}</p>
+            <p class="vc-ws-filosofia-ag-text">{{ ag.text }}</p>
+            <div class="vc-ws-filosofia-ag-highlights">
+              @for (item of ag.highlights; track item.title) {
+                <article class="vc-ws-filosofia-ag-highlight">
+                  <p class="vc-ws-filosofia-ag-highlight__value">{{ item.value }}</p>
+                  <p class="vc-ws-filosofia-ag-highlight__title">{{ item.title }}</p>
+                  <p class="vc-ws-filosofia-ag-highlight__text">{{ item.text }}</p>
+                </article>
+              }
+            </div>
+          </div>
+        }
       </section>
     }
 

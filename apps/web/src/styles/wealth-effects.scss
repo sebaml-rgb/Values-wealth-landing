@@ -13,7 +13,8 @@ html.lenis body {
 
 .vc-ws-header__inner {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
   min-height: 76px;
@@ -24,30 +25,30 @@ html.lenis body {
   z-index: 2;
   flex: 0 1 auto;
   min-width: 0;
-  max-width: min(280px, 38vw);
+  max-width: min(370px, 51vw);
 }
 
 .vc-ws-header__center {
-  position: absolute;
-  left: 50%;
-  top: 50%;
+  position: relative;
   z-index: 1;
-  transform: translate(-50%, -50%);
+  justify-self: end;
   width: max-content;
-  max-width: min(680px, calc(100% - 340px));
+  max-width: 100%;
+  min-width: 0;
+  margin-inline-start: clamp(20px, 4vw, 56px);
   overflow: visible;
 }
 
 .vc-ws-nav-pill {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   max-width: 100%;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--color-paper-3);
+  border: 0;
+  box-shadow: var(--vc-ws-press-groove);
   isolation: isolate;
   transform: translateZ(0);
 }
@@ -58,67 +59,64 @@ html.lenis body {
 }
 
 .vc-ws-header.is-solid .vc-ws-nav-pill {
-  background: var(--vc-ws-surface);
-  border-color: var(--vc-ws-hairline);
+  background: var(--color-paper-3);
 }
 
 .vc-ws-nav-pill__link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 38px;
+  height: 40px;
   min-height: 0;
   padding: 0 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: var(--vc-ws-radius-card);
+  font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1;
   color: var(--vc-ws-ink);
   white-space: nowrap;
+  transition:
+    color var(--vc-ws-motion) var(--vc-ws-ease),
+    background var(--vc-ws-motion) var(--vc-ws-ease),
+    box-shadow var(--vc-ws-motion) var(--vc-ws-ease),
+    transform var(--vc-ws-motion) var(--vc-ws-ease);
 }
 
 .vc-ws-nav-pill__link:hover {
-  color: var(--vc-ws-accent-deep);
-  background: rgba(255, 255, 255, 0.45);
+  color: var(--color-print);
+  background: var(--vc-ws-accent-soft);
+  box-shadow: var(--vc-ws-edge-stock), var(--vc-ws-cast-stock);
+}
+
+.vc-ws-nav-pill__link:focus-visible {
+  outline: 2px solid var(--vc-ws-focus);
+  outline-offset: 2px;
 }
 
 .vc-ws-header.is-solid .vc-ws-nav-pill__link:hover {
-  background: var(--vc-ws-dark-soft);
-}
-
-.vc-ws-header__cta {
-  position: relative;
-  z-index: 2;
-  margin-left: auto;
-  flex: 0 0 auto;
-}
-
-.vc-ws-header__cta .vc-ws-btn {
-  height: 44px;
-  min-height: 0;
-  padding: 0 22px;
-  line-height: 1;
-  transform: translateZ(0);
+  background: var(--color-cotton);
 }
 
 @media (max-width: 900px) {
   .vc-ws-header__inner {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     grid-template-rows: auto auto;
     align-items: center;
   }
 
   .vc-ws-brand {
-    max-width: min(240px, 58vw);
+    max-width: min(317px, 58vw);
   }
 
   .vc-ws-header__center {
     position: static;
     transform: none;
     grid-column: 1 / -1;
+    justify-self: stretch;
     width: 100%;
     max-width: none;
+    margin-inline-start: 0;
   }
 
   .vc-ws-nav-pill {
@@ -131,11 +129,29 @@ html.lenis body {
   .vc-ws-nav-pill::-webkit-scrollbar {
     display: none;
   }
+}
 
-  .vc-ws-header__cta {
-    grid-row: 1;
-    grid-column: 2;
-    margin-left: 0;
+@media (max-width: 768px) {
+  .vc-ws-brand img {
+    max-height: 46px;
+    width: min(100%, 300px);
+  }
+
+  .vc-ws-nav-pill__link {
+    font-size: 0.75rem;
+    padding: 0 10px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .vc-ws-brand img {
+    max-height: 50px;
+  }
+
+  .vc-ws-nav-pill__link {
+    font-size: 0.8125rem;
+    padding: 0 11px;
   }
 }
 
@@ -155,11 +171,11 @@ html.lenis body {
   justify-content: flex-start;
   gap: 10px 16px;
   max-width: 640px;
-  font-size: 12px;
+  font-size: 0.8125rem;
   line-height: 1.5;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: rgba(221, 234, 240, 0.48);
+  color: var(--vc-ws-ink-muted);
 }
 
 .vc-ws-hero__metric {
@@ -168,11 +184,13 @@ html.lenis body {
 
 .vc-ws-hero__metric-num {
   font-variant-numeric: tabular-nums;
-  color: rgba(221, 234, 240, 0.62);
+  font-weight: 700;
+  color: var(--vc-ws-brand-deep);
 }
 
 .vc-ws-hero__metric-sep {
-  opacity: 0.45;
+  color: var(--vc-ws-ink-muted);
+  opacity: 0.85;
   user-select: none;
 }
 
@@ -233,9 +251,10 @@ html.lenis body {
   height: 44px;
   border-radius: 999px;
   border: 1px solid var(--vc-ws-hairline);
-  background: var(--vc-ws-on-dark);
+  background: var(--vc-ws-card);
   cursor: pointer;
   position: relative;
+  box-shadow: var(--vc-ws-glass-hi);
 }
 
 .vc-ws-gestion-prev::after,

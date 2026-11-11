@@ -2,3 +2,14 @@
 .thumbnail
 uploads
 *.dc.html
+node_modules
+apps/web/node_modules
+apps/cms-api/node_modules
+wordpress
+.git
+wealth.html
+/privacidad.html
+/terminos.html
+/index.html
+infra
+.gitignore

@@ -20,7 +20,7 @@
       { "label": "Estrategia de inversión", "href": "#estrategia" },
       { "label": "Mercados en línea", "href": "#equipo" }
     ],
-    "ctaLabel": "Agendar reunión"
+    "ctaLabel": "Conversemos"
   },
   "hero": {
     "kicker": "Gestión patrimonial independiente",
@@ -50,14 +50,14 @@
       ]
     },
     "subtitle": "Estrategias a tu medida, sin conflictos de interés.",
-    "primaryCta": { "label": "Agendar reunión", "href": "#contacto" },
+    "primaryCta": { "label": "Conversemos", "href": "#contacto" },
     "secondaryCta": { "label": "Conocer nuestro enfoque", "href": "#estrategia" },
     "taglines": [
       "Tranquilidad hoy, respaldo para el mañana",
       "Credibilidad local, visión global"
     ],
     "videoWebm": null,
-    "videoMp4": "/assets/hero-wealth-bg.web.mp4",
+    "videoMp4": "/assets/hero-wealth-bg.mp4",
     "videoMp4Fallback": "/assets/hero-wealth-bg.mp4"
   },
   "sections": {
@@ -119,12 +119,34 @@
     "filosofia": {
       "kicker": "Nuestra filosofía",
       "title": "Tranquilidad hoy, respaldo para el mañana",
-      "text": "Somos asesores independientes: no distribuimos producto propio ni recibimos incentivos de terceros. Nuestra única obligación es con el patrimonio que administramos y con la generación que lo recibirá.",
+      "text": "Somos asesores independientes: no distribuimos producto propio ni recibimos incentivos de terceros. Nuestra única obligación es con el patrimonio que administramos y con la generación que lo recibirá. En Chile lo hacemos como Values Corp A&G Wealth Solutions, combinando cercanía local con el alcance del grupo A&G.",
       "pillars": [
         { "title": "Arquitectura abierta", "text": "Acceso a gestores globales sin restricciones de plataforma." },
         { "title": "Honorarios transparentes", "text": "Una sola comisión de asesoría, informada por escrito." },
         { "title": "Continuidad familiar", "text": "Protocolos de sucesión y educación financiera para la siguiente generación." }
-      ]
+      ],
+      "ag": {
+        "kicker": "Sobre A&G",
+        "intro": "Una trayectoria independiente que fortalece nuestra propuesta con experiencia, especialización y visión global.",
+        "text": "Grupo A&G, fundado en 1987 por Alberto Rodríguez-Fraile, fue el primer multi-family office de España y hoy es una entidad líder e independiente de banca privada en el país. Su modelo integra gestión de activos, asesoría personalizada y banca privada, con gestoras propias en España y Luxemburgo. Desde Chile, Values Corp conecta el conocimiento del mercado local con esa red internacional y con oportunidades de inversión para familias y empresarios.",
+        "highlights": [
+          {
+            "value": "1987",
+            "title": "Origen de A&G",
+            "text": "Nació como el primer multi-family office de España."
+          },
+          {
+            "value": "+100",
+            "title": "Banqueros",
+            "text": "Equipo especializado en once oficinas en España y Luxemburgo."
+          },
+          {
+            "value": "USD 21.000M",
+            "title": "Activos bajo gestión",
+            "text": "A nivel de grupo A&G, al cierre de junio de 2026."
+          }
+        ]
+      }
     },
     "equipo": {
       "kicker": "Mercados en línea",
@@ -149,7 +171,7 @@
       "intro": "Una primera conversación de 45 minutos, sin costo ni compromiso, para entender tu situación patrimonial y explicarte cómo trabajamos.",
       "email": "contacto@valuescorp.cl",
       "webLabel": "www.valuescorp.cl",
-      "submitLabel": "Agendar reunión",
+      "submitLabel": "Conversemos",
       "privacyNote": "Al enviar aceptas la política de privacidad. Tus datos se utilizan únicamente para coordinar la reunión."
     },
     "footer": {

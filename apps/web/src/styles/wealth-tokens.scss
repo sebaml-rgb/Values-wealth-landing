@@ -1,31 +1,113 @@
+/* Hallmark stamp: custom Values A&G; blue scale + logo chevron; genre modern-minimal */
+/* critique: values wealth landing; #90D5FF #57B9FF #77B1D4 #517891 · chevron #68A2B9 · Montserrat */
+
 :root {
-  --vc-ws-accent: #68a2b9;
-  --vc-ws-accent-deep: #4e8aa3;
-  --vc-ws-ink: #202020;
-  --vc-ws-ink-muted: #4a4a4a;
-  --vc-ws-surface: #f6f7f7;
-  --vc-ws-surface-page: #fbfcfc;
-  --vc-ws-on-dark: #ffffff;
-  --vc-ws-dark: #23404d;
-  --vc-ws-dark-soft: #ddeaf0;
-  --vc-ws-dark-muted: #b4d0dd;
-  --vc-ws-hairline: #d9d9d9;
-  --vc-ws-link: var(--vc-ws-accent-deep);
+  --vc-ws-blue-mist: #90d5ff;
+  --vc-ws-blue-sky: #57b9ff;
+  --vc-ws-blue-dusty: #77b1d4;
+  --vc-ws-blue-slate: #517891;
+
+  --vc-ws-brand-mid: #68a2b9;
+  --vc-ws-brand-shadow: #2a5f6f;
+  --vc-ws-brand-mid-hover: color-mix(in srgb, var(--vc-ws-brand-mid) 68%, var(--vc-ws-brand-shadow));
+  --vc-ws-brand-section: color-mix(in srgb, var(--vc-ws-brand-mid) 46%, var(--vc-ws-brand-shadow));
+  --vc-ws-brand-deep: color-mix(in srgb, var(--vc-ws-brand-mid) 24%, #163843);
+  --vc-ws-brand-light: var(--vc-ws-blue-sky);
+  --vc-ws-brand-sand: color-mix(in srgb, var(--vc-ws-blue-mist) 16%, #ffffff);
+
+  --color-paper: var(--vc-ws-brand-sand);
+  --color-paper-2: color-mix(in srgb, var(--vc-ws-brand-sand) 78%, var(--vc-ws-blue-mist) 22%);
+  --color-paper-3: color-mix(in srgb, var(--vc-ws-brand-sand) 62%, var(--vc-ws-blue-dusty) 18%);
+  --color-ink: var(--vc-ws-brand-deep);
+  --color-ink-2: color-mix(in srgb, var(--vc-ws-brand-shadow) 72%, var(--vc-ws-brand-deep));
+  --color-muted: color-mix(in srgb, var(--vc-ws-brand-shadow) 38%, var(--vc-ws-brand-deep));
+  --color-rule: color-mix(in srgb, var(--vc-ws-brand-sand) 48%, var(--vc-ws-blue-dusty) 30%);
+  --color-rule-2: color-mix(in srgb, var(--vc-ws-brand-sand) 36%, var(--vc-ws-blue-slate) 28%);
+  --color-accent: var(--vc-ws-blue-sky);
+  --color-accent-ink: var(--vc-ws-brand-deep);
+  --color-accent-2: var(--vc-ws-blue-slate);
+  --color-focus: var(--vc-ws-blue-sky);
+  --color-cotton: color-mix(in srgb, var(--vc-ws-brand-sand) 68%, #ffffff);
+  --color-desk: var(--vc-ws-brand-sand);
+  --color-print: var(--vc-ws-brand-deep);
+  --color-board: var(--vc-ws-brand-section);
+  --color-board-type: var(--vc-ws-brand-sand);
+  --color-paid: var(--vc-ws-brand-mid);
+
+  --vc-ws-edge-stock: inset 0 1px 0 color-mix(in srgb, #ffffff 92%, var(--vc-ws-brand-sand)),
+    inset 0 -1px 0 color-mix(in srgb, var(--vc-ws-brand-deep) 8%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--vc-ws-brand-mid) 14%, transparent);
+  --vc-ws-cast-stock: 0 6px 16px -10px color-mix(in srgb, var(--vc-ws-brand-shadow) 22%, transparent);
+  --vc-ws-cast-stock-lift: 0 12px 22px -12px color-mix(in srgb, var(--vc-ws-brand-shadow) 28%, transparent);
+  --vc-ws-press-groove: inset 1px 1.5px 2px color-mix(in srgb, var(--vc-ws-brand-deep) 12%, transparent),
+    inset -1px -1px 0 color-mix(in srgb, #ffffff 70%, var(--vc-ws-brand-sand));
+
+  --vc-ws-paper: var(--vc-ws-brand-section);
+  --vc-ws-paper-2: color-mix(in srgb, var(--vc-ws-brand-section) 55%, var(--vc-ws-brand-mid));
+  --vc-ws-paper-3: color-mix(in srgb, var(--vc-ws-brand-section) 38%, var(--vc-ws-brand-mid));
+  --vc-ws-well: var(--color-paper-2);
+  --vc-ws-well-2: color-mix(in srgb, var(--vc-ws-brand-sand) 92%, var(--vc-ws-brand-light) 8%);
+  --vc-ws-card: var(--color-cotton);
+  --vc-ws-fog: var(--color-desk);
+
+  --vc-ws-accent: var(--vc-ws-blue-sky);
+  --vc-ws-accent-hi: var(--vc-ws-blue-mist);
+  --vc-ws-accent-deep: var(--vc-ws-brand-shadow);
+  --vc-ws-accent-text: var(--vc-ws-brand-shadow);
+  --vc-ws-accent-fill: var(--vc-ws-brand-mid);
+  --vc-ws-accent-fill-hover: var(--vc-ws-brand-mid-hover);
+  --vc-ws-accent-ink: color-mix(in srgb, #ffffff 92%, var(--vc-ws-brand-sand));
+  --vc-ws-cta-glow: 0 10px 26px -10px color-mix(in srgb, var(--vc-ws-brand-mid) 64%, var(--vc-ws-brand-shadow));
+  --vc-ws-cta-glow-hover: 0 14px 32px -12px color-mix(in srgb, var(--vc-ws-brand-mid) 74%, var(--vc-ws-brand-shadow));
+  --vc-ws-accent-soft: color-mix(in srgb, var(--vc-ws-blue-mist) 32%, var(--vc-ws-brand-sand));
+  --vc-ws-accent-2: var(--vc-ws-blue-sky);
+
+  --vc-ws-ink: var(--color-ink);
+  --vc-ws-ink-muted: var(--color-muted);
+  --vc-ws-day-ink: var(--color-ink);
+  --vc-ws-day-muted: var(--color-muted);
+
+  --vc-ws-surface: var(--color-paper-2);
+  --vc-ws-surface-page: var(--color-desk);
+  --vc-ws-on-dark: color-mix(in srgb, #ffffff 36%, var(--vc-ws-brand-sand));
+  --vc-ws-dark: var(--vc-ws-brand-section);
+  --vc-ws-dark-soft: color-mix(in srgb, #ffffff 32%, var(--vc-ws-brand-sand));
+  --vc-ws-dark-muted: color-mix(in srgb, #ffffff 22%, var(--vc-ws-brand-sand));
+  --vc-ws-hairline: var(--color-rule);
+  --vc-ws-hairline-dark: var(--color-rule-2);
+  --vc-ws-well-rule: var(--color-rule);
+  --vc-ws-link: color-mix(in srgb, var(--vc-ws-brand-shadow) 82%, var(--vc-ws-brand-deep));
+
+  --vc-ws-glass: color-mix(in srgb, var(--vc-ws-brand-deep) 58%, transparent);
+  --vc-ws-glass-light: color-mix(in srgb, var(--vc-ws-brand-sand) 90%, #ffffff);
+  --vc-ws-glass-blur: 18px;
+  --vc-ws-glass-hi: var(--vc-ws-edge-stock);
+  --vc-ws-glass-light-hi: var(--vc-ws-edge-stock), var(--vc-ws-cast-stock);
+  --vc-ws-shadow-card: var(--vc-ws-edge-stock), var(--vc-ws-cast-stock);
+
   --vc-ws-container: 1280px;
   --vc-ws-gutter: 24px;
   --vc-ws-header-stack: 122px;
   --vc-ws-header-bar: 76px;
-  --vc-ws-header-glass: rgba(255, 255, 255, 0.78);
+  --vc-ws-header-glass: var(--vc-ws-glass-light);
   --vc-ws-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --vc-ws-motion: 220ms;
-  --vc-ws-focus: #23404d;
-  --vc-ws-font: Montserrat, sans-serif;
-  --vc-ws-utility-sep: rgba(255, 255, 255, 0.35);
-  --vc-ws-header-shadow: rgba(217, 217, 217, 0.6);
-  --vc-ws-shade-top: rgba(35, 64, 77, 0.82);
-  --vc-ws-shade-mid: rgba(35, 64, 77, 0.12);
-  --vc-ws-hero-video-filter: sepia(0.22) saturate(1.35) hue-rotate(156deg) brightness(0.9)
-    contrast(1.04);
+  --vc-ws-focus: var(--vc-ws-brand-mid-hover);
+  --vc-ws-font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --vc-ws-font: var(--vc-ws-font-display);
+  --vc-ws-font-mono: var(--vc-ws-font-display);
+  --vc-ws-tracking-display: -0.02em;
+  --vc-ws-display-weight: 500;
+  --vc-ws-type-scale: 1.38;
+  --vc-ws-radius-card: 8px;
+  --vc-ws-radius-inner: 6px;
+  --vc-ws-radius-pill: 8px;
+  --vc-ws-utility-sep: color-mix(in srgb, var(--vc-ws-brand-shadow) 38%, transparent);
+  --vc-ws-utility-bg: #ffffff;
+  --vc-ws-header-shadow: 0 1px 0 color-mix(in srgb, var(--vc-ws-brand-deep) 12%, transparent);
+  --vc-ws-shade-top: color-mix(in srgb, var(--vc-ws-brand-section) 88%, transparent);
+  --vc-ws-shade-mid: color-mix(in srgb, var(--vc-ws-brand-shadow) 18%, transparent);
+  --vc-ws-hero-video-filter: saturate(0.68) contrast(1.06) brightness(1.05);
 }
 
 html,
@@ -34,7 +116,37 @@ body {
 }
 
 html {
+  font-size: calc(100% * var(--vc-ws-type-scale));
   scroll-padding-top: var(--vc-ws-header-stack);
+}
+
+/* iPad / tablet */
+@media (max-width: 1024px) {
+  :root {
+    --vc-ws-type-scale: 1.22;
+    --vc-ws-gutter: 22px;
+    --vc-ws-header-bar: 72px;
+    --vc-ws-header-stack: 116px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --vc-ws-type-scale: 1.08;
+    --vc-ws-gutter: 18px;
+    --vc-ws-header-bar: 68px;
+    --vc-ws-header-stack: 108px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --vc-ws-type-scale: 1;
+    --vc-ws-gutter: 16px;
+    --vc-ws-header-bar: 64px;
+    --vc-ws-header-stack: 102px;
+  }
 }
 
 [id] {
@@ -46,7 +158,21 @@ body {
   font-family: var(--vc-ws-font);
   color: var(--vc-ws-ink);
   background: var(--vc-ws-surface-page);
+  line-height: 1.55;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.vc-ws-hero__title,
+.vc-ws-section__title,
+.vc-ws-filosofia-title {
+  font-family: var(--vc-ws-font-display);
+  font-weight: var(--vc-ws-display-weight);
+  letter-spacing: var(--vc-ws-tracking-display);
+  text-wrap: balance;
 }
 
 a {
@@ -56,6 +182,7 @@ a {
 
 a:hover {
   color: var(--vc-ws-ink);
+  text-decoration-color: var(--vc-ws-accent-deep);
 }
 
 a.vc-ws-btn:hover {
@@ -64,6 +191,7 @@ a.vc-ws-btn:hover {
 
 .vc-ws-page {
   width: 100%;
+  background-color: var(--vc-ws-surface-page);
 }
 
 .vc-ws-skip {
@@ -75,17 +203,20 @@ a.vc-ws-btn:hover {
   background: var(--vc-ws-dark);
   color: var(--vc-ws-on-dark);
   font-weight: 600;
-  border-radius: 4px;
+  border-radius: var(--vc-ws-radius-inner);
 }
 
-.vc-ws-skip:focus {
+.vc-ws-skip:focus-visible {
   top: 12px;
+  outline: 2px solid var(--vc-ws-focus);
+  outline-offset: 2px;
 }
 
 .vc-ws-utility {
-  background: var(--vc-ws-dark);
-  color: var(--vc-ws-on-dark);
-  font-size: 13px;
+  background: var(--vc-ws-utility-bg);
+  color: var(--vc-ws-ink-muted);
+  border-bottom: 1px solid var(--vc-ws-well-rule);
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
@@ -100,7 +231,11 @@ a.vc-ws-btn:hover {
 }
 
 .vc-ws-utility a {
-  color: var(--vc-ws-dark-soft);
+  color: var(--vc-ws-link);
+}
+
+.vc-ws-utility a:hover {
+  color: var(--vc-ws-ink);
 }
 
 .vc-ws-utility__sep {
@@ -129,9 +264,11 @@ a.vc-ws-btn:hover {
 }
 
 .vc-ws-header.is-solid {
-  background: var(--vc-ws-on-dark);
-  border-bottom-color: var(--vc-ws-hairline);
-  box-shadow: 0 1px 0 var(--vc-ws-header-shadow);
+  background: var(--vc-ws-glass-light);
+  backdrop-filter: blur(var(--vc-ws-glass-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--vc-ws-glass-blur)) saturate(1.2);
+  border-bottom-color: var(--vc-ws-well-rule);
+  box-shadow: var(--vc-ws-glass-light-hi);
 }
 
 [data-parallax] {
@@ -152,9 +289,9 @@ a.vc-ws-btn:hover {
 
 .vc-ws-brand img {
   display: block;
-  width: min(100%, 280px);
+  width: min(100%, 370px);
   height: auto;
-  max-height: 40px;
+  max-height: 53px;
   object-fit: contain;
   object-position: left center;
 }
@@ -170,7 +307,7 @@ a.vc-ws-btn:hover {
 }
 
 .vc-ws-nav__link {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--vc-ws-ink);
   padding: 8px 4px;
@@ -180,36 +317,46 @@ a.vc-ws-btn:hover {
 }
 
 .vc-ws-nav__link:hover {
-  color: var(--vc-ws-accent);
+  color: var(--vc-ws-accent-text);
 }
 
 .vc-ws-kicker {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--vc-ws-accent-deep);
+  color: var(--vc-ws-accent-text);
   margin: 0 0 16px;
+}
+
+.vc-ws-kicker--on-dark {
+  color: var(--vc-ws-dark-soft);
 }
 
 .vc-ws-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 14px 26px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 0 22px;
   min-height: 48px;
-  border-radius: 999px;
-  border: 1px solid transparent;
+  border-radius: var(--vc-ws-radius-card);
+  border: 0;
   cursor: pointer;
   transition:
     background var(--vc-ws-motion) var(--vc-ws-ease),
     color var(--vc-ws-motion) var(--vc-ws-ease),
     border-color var(--vc-ws-motion) var(--vc-ws-ease),
-    transform var(--vc-ws-motion) var(--vc-ws-ease);
+    transform var(--vc-ws-motion) var(--vc-ws-ease),
+    box-shadow var(--vc-ws-motion) var(--vc-ws-ease);
   text-decoration: none;
+}
+
+.vc-ws-btn:focus-visible {
+  outline: 2px solid var(--vc-ws-focus);
+  outline-offset: 2px;
 }
 
 .vc-ws-btn:hover {
@@ -217,35 +364,38 @@ a.vc-ws-btn:hover {
 }
 
 .vc-ws-btn:active {
-  transform: translateY(0);
+  transform: translateY(1px);
 }
 
 .vc-ws-btn--primary {
-  background: var(--vc-ws-accent);
-  color: var(--vc-ws-on-dark);
-  border-color: var(--vc-ws-accent);
+  background: var(--vc-ws-accent-fill);
+  color: var(--vc-ws-accent-ink);
+  font-weight: 600;
+  box-shadow: var(--vc-ws-edge-stock), var(--vc-ws-cta-glow);
 }
 
 .vc-ws-btn--primary:hover {
-  background: var(--vc-ws-accent-deep);
-  border-color: var(--vc-ws-accent-deep);
-  color: var(--vc-ws-on-dark);
+  background: var(--vc-ws-brand-mid-hover);
+  color: var(--vc-ws-accent-ink);
+  box-shadow: var(--vc-ws-edge-stock), var(--vc-ws-cta-glow-hover);
 }
 
 .vc-ws-btn--outline {
-  background: transparent;
-  color: var(--vc-ws-accent-deep);
-  border-color: var(--vc-ws-accent);
+  background: var(--vc-ws-card);
+  color: var(--color-print);
+  box-shadow: var(--vc-ws-edge-stock), var(--vc-ws-cast-stock);
+  text-shadow: 0.5px 0.75px 0 var(--color-cotton);
 }
 
 .vc-ws-btn--outline:hover {
-  background: var(--vc-ws-dark-soft);
-  color: var(--vc-ws-dark);
+  background: color-mix(in srgb, var(--vc-ws-brand-mid) 10%, var(--color-cotton));
+  color: var(--vc-ws-accent-text);
+  box-shadow: var(--vc-ws-edge-stock), var(--vc-ws-cast-stock-lift);
 }
 
 html.vc-ws-motion [data-parallax-reveal] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 10px, 0);
 }
 
 html.vc-ws-motion .vc-ws-gestion-swiper [data-parallax-reveal] {
@@ -258,9 +408,9 @@ html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 0.75s var(--vc-ws-ease),
-    transform 0.75s var(--vc-ws-ease);
-  transition-delay: calc(var(--reveal-delay, 0) * 90ms);
+    opacity 0.95s var(--vc-ws-ease),
+    transform 0.95s var(--vc-ws-ease);
+  transition-delay: calc(var(--reveal-delay, 0) * 70ms);
 }
 
 .vc-ws-flip-grid {
@@ -293,8 +443,9 @@ html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
-  border-radius: 12px;
+  border-radius: var(--vc-ws-radius-card);
   overflow: hidden;
+  box-shadow: var(--vc-ws-edge-stock), var(--vc-ws-cast-stock);
 }
 
 .vc-ws-flip__face--back {
@@ -316,7 +467,7 @@ html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
 .vc-ws-flip__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(35, 64, 77, 0.75), transparent 55%);
+  background: linear-gradient(to top, var(--vc-ws-shade-top), transparent 55%);
 }
 
 .vc-ws-flip__pill {
@@ -325,4 +476,31 @@ html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
   bottom: 16px;
   color: var(--vc-ws-on-dark);
   font-weight: 600;
+}
+
+.vc-ws-proceso-num,
+.vc-ws-filosofia-ag-highlight__value,
+.vc-ws-equipo-stat strong {
+  font-family: var(--vc-ws-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.vc-ws-motion [data-parallax-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
+    transition: none;
+  }
+
+  .vc-ws-flip__inner {
+    transition: none;
+  }
+
+  .vc-ws-btn:hover,
+  .vc-ws-btn:active {
+    transform: none;
+  }
 }

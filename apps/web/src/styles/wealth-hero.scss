@@ -2,9 +2,12 @@
 
 .vc-ws-hero {
   --vc-ws-hero-chevron-bottom: clamp(168px, 21.5vh, 232px);
+  --vc-ws-hero-surface: #ffffff;
+  --vc-ws-hero-scrim-strong: #ffffff;
+  --vc-ws-hero-scrim-soft: color-mix(in srgb, #ffffff 52%, transparent);
   position: relative;
   overflow: hidden;
-  background: var(--vc-ws-dark);
+  background-color: var(--vc-ws-hero-surface);
   display: flex;
   flex-direction: column;
   min-height: clamp(620px, 92vh, 920px);
@@ -20,6 +23,7 @@
   height: 100%;
   overflow: hidden;
   pointer-events: none;
+  background-color: var(--vc-ws-hero-surface);
 }
 
 .vc-ws-hero__video {
@@ -32,8 +36,9 @@
   height: auto;
   transform: translate(-50%, -50%);
   object-fit: cover;
+  object-position: center center;
   display: block;
-  opacity: 0.62;
+  opacity: 0.5;
   filter: var(--vc-ws-hero-video-filter);
 }
 
@@ -41,13 +46,11 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    125deg,
-    rgba(35, 64, 77, 0.38) 0%,
-    rgba(78, 138, 163, 0.22) 55%,
-    rgba(104, 162, 185, 0.14) 100%
+    118deg,
+    transparent 48%,
+    color-mix(in srgb, var(--vc-ws-brand-mid) 14%, transparent) 78%,
+    color-mix(in srgb, var(--vc-ws-brand-shadow) 10%, transparent) 100%
   );
-  mix-blend-mode: color;
-  opacity: 0.85;
   pointer-events: none;
 }
 
@@ -57,13 +60,17 @@
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(
-      ellipse 75% 55% at 22% 38%,
-      rgba(35, 64, 77, 0.44) 0%,
-      rgba(35, 64, 77, 0.12) 52%,
-      transparent 78%
+    linear-gradient(
+      102deg,
+      var(--vc-ws-hero-scrim-strong) 0%,
+      var(--vc-ws-hero-scrim-soft) 40%,
+      transparent 66%
     ),
-    linear-gradient(to top, rgba(35, 64, 77, 0.78) 0%, rgba(35, 64, 77, 0.1) 38%, transparent 68%);
+    linear-gradient(
+      to bottom,
+      transparent 84%,
+      var(--vc-ws-fog) 100%
+    );
   pointer-events: none;
 }
 
@@ -103,32 +110,32 @@
 }
 
 .vc-ws-hero__copy .vc-ws-kicker {
-  color: rgba(221, 234, 240, 0.82);
+  color: var(--vc-ws-accent-text);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0;
   text-transform: none;
   margin: 0 0 16px;
 }
 
 .vc-ws-hero__title {
-  font-size: clamp(36px, 4.4vw, 60px);
-  font-weight: 300;
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  font-weight: var(--vc-ws-display-weight);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--vc-ws-tracking-display);
   margin: 0 0 24px;
-  text-wrap: pretty;
+  text-wrap: balance;
   overflow-wrap: break-word;
-  color: rgba(255, 255, 255, 0.96);
+  color: var(--vc-ws-brand-deep);
 }
 
 .vc-ws-hero__subtitle {
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.65;
   margin: 0 0 32px;
   max-width: 520px;
   text-wrap: pretty;
-  color: rgba(221, 234, 240, 0.88);
+  color: var(--vc-ws-ink-muted);
   font-weight: 400;
 }
 
@@ -145,29 +152,14 @@
   gap: 32px;
   flex-wrap: wrap;
   justify-content: flex-start;
-  font-size: 13px;
-  color: rgba(221, 234, 240, 0.75);
+  font-size: 0.8125rem;
+  color: var(--vc-ws-brand-deep);
   font-weight: 500;
 }
 
 .vc-ws-hero__tagline-accent {
-  color: rgba(180, 208, 221, 0.9);
-  font-weight: 500;
-}
-
-.vc-ws-hero__copy .vc-ws-btn--primary:hover {
-  color: var(--vc-ws-on-dark);
-}
-
-.vc-ws-hero__copy .vc-ws-btn--outline {
-  color: var(--vc-ws-on-dark);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.vc-ws-hero__copy .vc-ws-btn--outline:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--vc-ws-on-dark);
-  border-color: var(--vc-ws-on-dark);
+  color: var(--vc-ws-brand-deep);
+  font-weight: 600;
 }
 
 .vc-ws-hero__chevrons-anchor {
@@ -210,14 +202,14 @@
 }
 
 .vc-ws-hero__chevron-path--back {
-  fill: rgba(255, 255, 255, 0.14);
-  stroke: rgba(221, 234, 240, 0.28);
+  fill: rgba(104, 162, 185, 0.18);
+  stroke: rgba(78, 138, 163, 0.28);
   stroke-width: 0.35;
 }
 
 .vc-ws-hero__chevron-path--front {
-  fill: rgba(104, 162, 185, 0.22);
-  stroke: rgba(221, 234, 240, 0.35);
+  fill: rgba(104, 162, 185, 0.32);
+  stroke: rgba(78, 138, 163, 0.4);
   stroke-width: 0.4;
 }
 
@@ -270,22 +262,22 @@ html.vc-ws-motion .vc-ws-hero--ready .vc-ws-hero-enter {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: rgba(221, 234, 240, 0.82);
+  color: var(--vc-ws-accent-text);
   padding: 8px 4px;
   min-height: 44px;
 }
 
 .vc-ws-hero__scroll:hover {
-  color: var(--vc-ws-on-dark);
+  color: var(--vc-ws-ink);
 }
 
 .vc-ws-hero__scroll-icon {
   display: block;
   width: 22px;
   height: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--vc-ws-accent-deep);
   border-radius: 999px;
   position: relative;
 }
@@ -298,14 +290,77 @@ html.vc-ws-motion .vc-ws-hero--ready .vc-ws-hero-enter {
   width: 6px;
   height: 6px;
   margin-left: -3px;
-  border-right: 1.5px solid rgba(255, 255, 255, 0.85);
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-right: 1.5px solid var(--vc-ws-accent-text);
+  border-bottom: 1.5px solid var(--vc-ws-accent-text);
   transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .vc-ws-hero--ready .vc-ws-hero__scroll-icon {
     animation: vc-ws-hero-scroll-nudge 2.4s var(--vc-ws-ease) infinite;
+  }
+}
+
+@media (max-width: 1024px) {
+  .vc-ws-hero {
+    min-height: clamp(540px, 88vh, 840px);
+  }
+
+  .vc-ws-hero__title {
+    font-size: clamp(2rem, 5.2vw, 3.1rem);
+  }
+
+  .vc-ws-hero__inner {
+    padding-bottom: clamp(120px, 18vh, 180px);
+  }
+}
+
+@media (max-width: 768px) {
+  .vc-ws-hero {
+    min-height: clamp(500px, 82vh, 760px);
+  }
+
+  .vc-ws-hero__title {
+    font-size: clamp(1.75rem, 6.8vw, 2.35rem);
+    line-height: 1.12;
+  }
+
+  .vc-ws-hero__subtitle {
+    font-size: 1rem;
+    max-width: none;
+  }
+
+  .vc-ws-hero__tagline {
+    gap: 16px 20px;
+    font-size: 0.75rem;
+  }
+
+  .vc-ws-hero__inner {
+    padding: clamp(32px, 5vh, 48px) var(--vc-ws-gutter) clamp(100px, 16vh, 148px);
+  }
+
+  .vc-ws-hero__actions {
+    width: 100%;
+  }
+
+  .vc-ws-hero__actions .vc-ws-btn {
+    flex: 1 1 auto;
+    min-width: min(100%, 200px);
+  }
+}
+
+@media (max-width: 480px) {
+  .vc-ws-hero__title {
+    font-size: clamp(1.625rem, 7.4vw, 2rem);
+  }
+
+  .vc-ws-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vc-ws-hero__actions .vc-ws-btn {
+    width: 100%;
   }
 }
 
