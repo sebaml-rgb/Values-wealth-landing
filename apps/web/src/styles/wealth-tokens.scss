@@ -11,7 +11,7 @@
   --vc-ws-brand-shadow: #2a5f6f;
   --vc-ws-brand-mid-hover: color-mix(in srgb, var(--vc-ws-brand-mid) 68%, var(--vc-ws-brand-shadow));
   --vc-ws-brand-section: color-mix(in srgb, var(--vc-ws-brand-mid) 46%, var(--vc-ws-brand-shadow));
-  --vc-ws-brand-deep: color-mix(in srgb, var(--vc-ws-brand-mid) 24%, #163843);
+  --vc-ws-brand-deep: color-mix(in srgb, var(--vc-ws-brand-mid) 12%, #0b252d);
   --vc-ws-brand-light: var(--vc-ws-blue-sky);
   --vc-ws-brand-sand: color-mix(in srgb, var(--vc-ws-blue-mist) 16%, #ffffff);
 
@@ -19,8 +19,8 @@
   --color-paper-2: color-mix(in srgb, var(--vc-ws-brand-sand) 78%, var(--vc-ws-blue-mist) 22%);
   --color-paper-3: color-mix(in srgb, var(--vc-ws-brand-sand) 62%, var(--vc-ws-blue-dusty) 18%);
   --color-ink: var(--vc-ws-brand-deep);
-  --color-ink-2: color-mix(in srgb, var(--vc-ws-brand-shadow) 72%, var(--vc-ws-brand-deep));
-  --color-muted: color-mix(in srgb, var(--vc-ws-brand-shadow) 38%, var(--vc-ws-brand-deep));
+  --color-ink-2: color-mix(in srgb, var(--vc-ws-brand-shadow) 88%, var(--vc-ws-brand-deep));
+  --color-muted: color-mix(in srgb, var(--vc-ws-brand-shadow) 64%, var(--vc-ws-brand-deep));
   --color-rule: color-mix(in srgb, var(--vc-ws-brand-sand) 48%, var(--vc-ws-blue-dusty) 30%);
   --color-rule-2: color-mix(in srgb, var(--vc-ws-brand-sand) 36%, var(--vc-ws-blue-slate) 28%);
   --color-accent: var(--vc-ws-blue-sky);
@@ -53,7 +53,7 @@
   --vc-ws-accent: var(--vc-ws-blue-sky);
   --vc-ws-accent-hi: var(--vc-ws-blue-mist);
   --vc-ws-accent-deep: var(--vc-ws-brand-shadow);
-  --vc-ws-accent-text: var(--vc-ws-brand-shadow);
+  --vc-ws-accent-text: color-mix(in srgb, var(--vc-ws-brand-shadow) 42%, var(--vc-ws-brand-deep));
   --vc-ws-accent-fill: var(--vc-ws-brand-mid);
   --vc-ws-accent-fill-hover: var(--vc-ws-brand-mid-hover);
   --vc-ws-accent-ink: color-mix(in srgb, #ffffff 92%, var(--vc-ws-brand-sand));
@@ -69,14 +69,14 @@
 
   --vc-ws-surface: var(--color-paper-2);
   --vc-ws-surface-page: var(--color-desk);
-  --vc-ws-on-dark: color-mix(in srgb, #ffffff 36%, var(--vc-ws-brand-sand));
+  --vc-ws-on-dark: color-mix(in srgb, #ffffff 50%, var(--vc-ws-brand-sand) 8%);
   --vc-ws-dark: var(--vc-ws-brand-section);
-  --vc-ws-dark-soft: color-mix(in srgb, #ffffff 32%, var(--vc-ws-brand-sand));
-  --vc-ws-dark-muted: color-mix(in srgb, #ffffff 22%, var(--vc-ws-brand-sand));
+  --vc-ws-dark-soft: color-mix(in srgb, #ffffff 40%, var(--vc-ws-brand-sand) 10%);
+  --vc-ws-dark-muted: color-mix(in srgb, #ffffff 30%, var(--vc-ws-brand-sand) 12%);
   --vc-ws-hairline: var(--color-rule);
   --vc-ws-hairline-dark: var(--color-rule-2);
   --vc-ws-well-rule: var(--color-rule);
-  --vc-ws-link: color-mix(in srgb, var(--vc-ws-brand-shadow) 82%, var(--vc-ws-brand-deep));
+  --vc-ws-link: color-mix(in srgb, var(--vc-ws-brand-shadow) 58%, var(--vc-ws-brand-deep));
 
   --vc-ws-glass: color-mix(in srgb, var(--vc-ws-brand-deep) 58%, transparent);
   --vc-ws-glass-light: color-mix(in srgb, var(--vc-ws-brand-sand) 90%, #ffffff);
@@ -102,7 +102,7 @@
   --vc-ws-radius-card: 8px;
   --vc-ws-radius-inner: 6px;
   --vc-ws-radius-pill: 8px;
-  --vc-ws-utility-sep: color-mix(in srgb, var(--vc-ws-brand-shadow) 38%, transparent);
+  --vc-ws-utility-sep: color-mix(in srgb, var(--vc-ws-brand-shadow) 48%, transparent);
   --vc-ws-utility-bg: #ffffff;
   --vc-ws-header-shadow: 0 1px 0 color-mix(in srgb, var(--vc-ws-brand-deep) 12%, transparent);
   --vc-ws-shade-top: color-mix(in srgb, var(--vc-ws-brand-section) 88%, transparent);
@@ -214,7 +214,7 @@ a.vc-ws-btn:hover {
 
 .vc-ws-utility {
   background: var(--vc-ws-utility-bg);
-  color: var(--vc-ws-ink-muted);
+  color: var(--color-ink-2);
   border-bottom: 1px solid var(--vc-ws-well-rule);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -322,7 +322,7 @@ a.vc-ws-btn:hover {
 
 .vc-ws-kicker {
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
   color: var(--vc-ws-accent-text);

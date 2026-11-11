@@ -59,6 +59,102 @@ function initHeroTitleLines(hero: HTMLElement, reduce: boolean): void {
   });
 }
 
+const HERO_LOOP_FADE_S = 0.75;
+const HERO_LOOP_LEAD_S = 0.55;
+
+function initSeamlessHeroVideo(
+  media: HTMLElement | null,
+  reduce: boolean,
+): { stack: HTMLElement | null; cleanup: () => void } {
+  const stack = media?.querySelector<HTMLElement>('.vc-ws-hero__video-stack') ?? null;
+  const layers = stack
+    ? [...stack.querySelectorAll<HTMLVideoElement>('.vc-ws-hero__video')]
+    : [...(media?.querySelectorAll<HTMLVideoElement>('.vc-ws-hero__video') ?? [])];
+
+  if (!layers.length) {
+    return { stack, cleanup: () => {} };
+  }
+
+  const prepare = (v: HTMLVideoElement) => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.loop = false;
+    v.removeAttribute('loop');
+    v.setAttribute('muted', '');
+  };
+  layers.forEach(prepare);
+
+  const keepPlaying = (v: HTMLVideoElement) => {
+    if (reduce || document.hidden) return;
+    if (v.paused || v.ended) {
+      v.play().catch(() => {});
+    }
+  };
+
+  if (reduce || layers.length < 2) {
+    const only = layers[0];
+    only.classList.add('is-active');
+    const onVis = () => keepPlaying(only);
+    document.addEventListener('visibilitychange', onVis);
+    if (!reduce) only.play().catch(() => {});
+    only.loop = true;
+    return {
+      stack,
+      cleanup: () => document.removeEventListener('visibilitychange', onVis),
+    };
+  }
+
+  let activeIdx = 0;
+  let swapping = false;
+
+  const setActive = () => {
+    layers.forEach((v, i) => v.classList.toggle('is-active', i === activeIdx));
+  };
+
+  setActive();
+  layers[0].play().catch(() => {});
+
+  const swap = () => {
+    if (swapping) return;
+    const current = layers[activeIdx];
+    if (!Number.isFinite(current.duration) || current.duration < HERO_LOOP_LEAD_S + 0.2) return;
+
+    swapping = true;
+    const nextIdx = 1 - activeIdx;
+    const next = layers[nextIdx];
+    next.currentTime = 0;
+    next.play().catch(() => {});
+    activeIdx = nextIdx;
+    setActive();
+
+    window.setTimeout(() => {
+      current.pause();
+      current.currentTime = 0;
+      swapping = false;
+    }, HERO_LOOP_FADE_S * 1000 + 80);
+  };
+
+  const onTime = () => {
+    if (swapping || reduce) return;
+    const v = layers[activeIdx];
+    if (!Number.isFinite(v.duration)) return;
+    if (v.duration - v.currentTime <= HERO_LOOP_LEAD_S) swap();
+  };
+
+  layers.forEach((v) => v.addEventListener('timeupdate', onTime));
+  const onVis = () => keepPlaying(layers[activeIdx]);
+  document.addEventListener('visibilitychange', onVis);
+
+  return {
+    stack,
+    cleanup: () => {
+      document.removeEventListener('visibilitychange', onVis);
+      layers.forEach((v) => v.removeEventListener('timeupdate', onTime));
+    },
+  };
+}
+
 function initGestSwiper(root: ParentNode): Swiper | undefined {
   const el = root.querySelector<HTMLElement>('.vc-ws-gestion-swiper');
   if (!el) return undefined;
@@ -95,41 +191,13 @@ export function initWealthMotion(root: ParentNode): () => void {
   const revealVisible = (el: HTMLElement) => el.classList.add('dc-parallax-visible');
 
   const hero = root.querySelector<HTMLElement>('.vc-ws-hero');
-  const heroVideo = root.querySelector<HTMLVideoElement>('.vc-ws-hero__video');
+  const heroMedia = root.querySelector<HTMLElement>('.vc-ws-hero__media');
+  const heroVideoCleanup = initSeamlessHeroVideo(heroMedia, reduce);
+  const heroVideoStack = heroVideoCleanup.stack;
   const header = root.querySelector<HTMLElement>('.vc-ws-header');
-  let onVisChange: (() => void) | undefined;
   let lenis: Lenis | undefined;
   let scrollY = window.scrollY;
   let lenisRaf: ((time: number) => void) | undefined;
-
-  let onVideoTime: (() => void) | undefined;
-  if (heroVideo) {
-    heroVideo.muted = true;
-    heroVideo.defaultMuted = true;
-    heroVideo.loop = false;
-    heroVideo.removeAttribute('loop');
-    heroVideo.setAttribute('muted', '');
-    const loopIn = 0.02;
-    const loopTail = 0.05;
-    onVideoTime = () => {
-      if (reduce || !Number.isFinite(heroVideo.duration)) return;
-      if (heroVideo.duration - heroVideo.currentTime <= loopTail) {
-        heroVideo.currentTime = loopIn;
-      }
-    };
-    heroVideo.addEventListener('timeupdate', onVideoTime);
-    const keepPlaying = () => {
-      if (reduce || document.hidden) return;
-      if (heroVideo.paused || heroVideo.ended) {
-        heroVideo.play().catch(() => {});
-      }
-    };
-    heroVideo.addEventListener('ended', keepPlaying);
-    heroVideo.addEventListener('stalled', keepPlaying);
-    onVisChange = () => keepPlaying();
-    document.addEventListener('visibilitychange', onVisChange);
-    if (!reduce) keepPlaying();
-  }
 
   if (hero) {
     const markHeroReady = () => {
@@ -188,13 +256,12 @@ export function initWealthMotion(root: ParentNode): () => void {
 
   if (reduce) {
     revealEls.forEach(revealVisible);
-    if (heroVideo) {
-      heroVideo.pause();
-      heroVideo.removeAttribute('autoplay');
-    }
+    root.querySelectorAll<HTMLVideoElement>('.vc-ws-hero__video').forEach((v) => {
+      v.pause();
+      v.removeAttribute('autoplay');
+    });
     return () => {
-      if (onVisChange) document.removeEventListener('visibilitychange', onVisChange);
-      if (heroVideo && onVideoTime) heroVideo.removeEventListener('timeupdate', onVideoTime);
+      heroVideoCleanup.cleanup();
       anchorLinks.forEach((a) => a.removeEventListener('click', onAnchorClick));
       countObserver?.disconnect();
       gestSwiper?.destroy(true, true);
@@ -235,12 +302,12 @@ export function initWealthMotion(root: ParentNode): () => void {
   const update = () => {
     const vh = window.innerHeight;
 
-    if (hero && heroVideo) {
+    if (hero && heroVideoStack) {
       const rect = hero.getBoundingClientRect();
       const progress = Math.min(1, Math.max(0, (vh - rect.top) / Math.max(rect.height + vh * 0.2, 1)));
       const scale = 1 + (1 - progress) * 0.06;
       const driftY = (1 - progress) * 28;
-      heroVideo.style.transform = `translate(-50%, calc(-50% + ${driftY}px)) scale(${scale})`;
+      heroVideoStack.style.transform = `translate(-50%, calc(-50% + ${driftY}px)) scale(${scale})`;
     }
 
     if (header) {
@@ -273,17 +340,16 @@ export function initWealthMotion(root: ParentNode): () => void {
   update();
 
   return () => {
-    if (onVisChange) document.removeEventListener('visibilitychange', onVisChange);
+    heroVideoCleanup.cleanup();
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onScroll);
     revealObserver?.disconnect();
     countObserver?.disconnect();
     anchorLinks.forEach((a) => a.removeEventListener('click', onAnchorClick));
-    if (heroVideo && onVideoTime) heroVideo.removeEventListener('timeupdate', onVideoTime);
     parallaxEls.forEach((el) => {
       el.style.transform = '';
     });
-    if (heroVideo) heroVideo.style.transform = '';
+    if (heroVideoStack) heroVideoStack.style.transform = '';
     header?.classList.remove('is-solid');
     gestSwiper?.destroy(true, true);
     lenis?.destroy();

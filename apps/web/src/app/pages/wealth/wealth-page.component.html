@@ -29,10 +29,23 @@
 
     <section class="vc-ws-hero">
       <div class="vc-ws-hero__media" aria-hidden="true">
-        <video class="vc-ws-hero__video" autoplay muted playsinline preload="auto" title="">
-          <source [src]="p.hero.videoMp4" type="video/mp4" />
-          <source [src]="p.hero.videoMp4Fallback" type="video/mp4" />
-        </video>
+        <div class="vc-ws-hero__video-stack" aria-hidden="true">
+          <video
+            class="vc-ws-hero__video is-active"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            title=""
+          >
+            <source [src]="p.hero.videoMp4" type="video/mp4" />
+            <source [src]="p.hero.videoMp4Fallback" type="video/mp4" />
+          </video>
+          <video class="vc-ws-hero__video" muted playsinline preload="auto" title="">
+            <source [src]="p.hero.videoMp4" type="video/mp4" />
+            <source [src]="p.hero.videoMp4Fallback" type="video/mp4" />
+          </video>
+        </div>
         <div class="vc-ws-hero__colorwash"></div>
         <div class="vc-ws-hero__veil"></div>
       </div>
