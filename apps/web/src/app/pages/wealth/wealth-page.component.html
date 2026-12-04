@@ -15,7 +15,7 @@
     <header class="vc-ws-header">
       <div class="vc-ws-header__inner">
         <a href="/" class="vc-ws-brand" [attr.aria-label]="p.nav.brandAria">
-          <img width="2493" height="356" [src]="p.nav.logoSrc" alt="" />
+          <img width="2493" height="356" [src]="p.nav.logoSrc" [attr.alt]="p.nav.brandAria" />
         </a>
         <div class="vc-ws-header__center">
           <nav class="vc-ws-nav-pill" aria-label="Secciones principales">
@@ -55,7 +55,7 @@
             <p class="vc-ws-kicker vc-ws-hero-enter">{{ p.hero.kicker }}</p>
             <h1 class="vc-ws-hero__title vc-ws-hero__title--lines">
               @for (line of heroTitleLines(p); track line) {
-                <span class="vc-ws-hero__title-line">{{ line }}</span>
+                <span class="vc-ws-hero__title-line vc-ws-hero-enter">{{ line }}</span>
               }
             </h1>
             <p class="vc-ws-hero__subtitle vc-ws-hero-enter vc-ws-hero-enter--2">{{ p.hero.subtitle }}</p>
@@ -123,7 +123,7 @@
                 <a class="vc-ws-flip" href="#contacto" [attr.aria-label]="card.title">
                   <div class="vc-ws-flip__inner">
                     <div class="vc-ws-flip__face vc-ws-flip__face--front">
-                      <img class="vc-ws-flip__media" [src]="card.image" alt="" />
+                      <img class="vc-ws-flip__media" [src]="card.image" [attr.alt]="card.title" />
                       <div class="vc-ws-flip__shade"></div>
                       <span class="vc-ws-flip__pill">{{ card.title }}</span>
                     </div>
@@ -169,11 +169,52 @@
             <p class="vc-ws-section__intro">{{ p.sections.estrategia.intro }}</p>
           </div>
           <div class="vc-ws-tabs" role="tablist" aria-label="Clases de inversión">
-            <button type="button" role="tab" class="vc-ws-tab" [attr.aria-selected]="strategyTab() === 'fixed'" (click)="setStrategyTab('fixed')">Renta fija</button>
-            <button type="button" role="tab" class="vc-ws-tab" [attr.aria-selected]="strategyTab() === 'equity'" (click)="setStrategyTab('equity')">Renta variable</button>
-            <button type="button" role="tab" class="vc-ws-tab" [attr.aria-selected]="strategyTab() === 'alts'" (click)="setStrategyTab('alts')">Activos alternativos</button>
+            <button
+              type="button"
+              role="tab"
+              class="vc-ws-tab"
+              [id]="strategyTabId('fixed')"
+              [attr.aria-selected]="strategyTab() === 'fixed'"
+              [attr.aria-controls]="strategyPanelId()"
+              [tabIndex]="strategyTab() === 'fixed' ? 0 : -1"
+              (click)="setStrategyTab('fixed')"
+              (keydown)="onStrategyTabKeydown($event, 'fixed')"
+            >
+              Renta fija
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="vc-ws-tab"
+              [id]="strategyTabId('equity')"
+              [attr.aria-selected]="strategyTab() === 'equity'"
+              [attr.aria-controls]="strategyPanelId()"
+              [tabIndex]="strategyTab() === 'equity' ? 0 : -1"
+              (click)="setStrategyTab('equity')"
+              (keydown)="onStrategyTabKeydown($event, 'equity')"
+            >
+              Renta variable
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="vc-ws-tab"
+              [id]="strategyTabId('alts')"
+              [attr.aria-selected]="strategyTab() === 'alts'"
+              [attr.aria-controls]="strategyPanelId()"
+              [tabIndex]="strategyTab() === 'alts' ? 0 : -1"
+              (click)="setStrategyTab('alts')"
+              (keydown)="onStrategyTabKeydown($event, 'alts')"
+            >
+              Activos alternativos
+            </button>
           </div>
-          <div class="vc-ws-strategy-grid" role="tabpanel">
+          <div
+            class="vc-ws-strategy-grid"
+            role="tabpanel"
+            [id]="strategyPanelId()"
+            [attr.aria-labelledby]="strategyTabId(strategyTab())"
+          >
             @for (item of strategyItems(p); track item.title) {
               <div class="vc-ws-strategy-card">
                 <h3>{{ item.title }}</h3>
@@ -285,7 +326,18 @@
           Mensaje
           <textarea name="mensaje" rows="4" [(ngModel)]="form.mensaje"></textarea>
         </label>
-        <button type="submit" class="vc-ws-btn vc-ws-btn--primary" [disabled]="contactState() === 'sending'">
+        @if (turnstileSiteKey) {
+          <div
+            #turnstileHost
+            class="vc-ws-turnstile vc-ws-form__full"
+            aria-label="Verificación de seguridad"
+          ></div>
+        }
+        <button
+          type="submit"
+          class="vc-ws-btn vc-ws-btn--primary"
+          [disabled]="contactSubmitDisabled()"
+        >
           @if (contactState() === 'sending') {
             Enviando…
           } @else if (contactState() === 'sent') {
@@ -296,7 +348,10 @@
             {{ p.sections.contacto.submitLabel }}
           }
         </button>
-        <p class="vc-ws-form-note">Al enviar aceptas la <a href="/privacidad">política de privacidad</a>. Tus datos se utilizan únicamente para coordinar la reunión.</p>
+        <p class="vc-ws-form-note">
+          Al enviar aceptas la <a href="/privacidad">política de privacidad</a>.
+          {{ contactPrivacyTail(p.sections.contacto.privacyNote) }}
+        </p>
       </form>
       </div>
     </section>
@@ -338,11 +393,15 @@
 } @else if (loadError()) {
   <div class="vc-ws-fallback vc-ws-fallback--error">
     <h1>No se pudo cargar la landing</h1>
-    <p>Angular necesita contenido desde WordPress (<code>/wp-json/values/v1/wealth</code>) o el CMS Node en <code>:7071</code>.</p>
-    <ol>
-      <li>WordPress: <code>npm run wp:up</code> y completa la instalación en <a href="http://localhost:8080/wp-admin/install.php">localhost:8080</a></li>
-      <li>O arranca todo: <code>npm run dev:wp</code> desde el repo</li>
-    </ol>
+    @if (isDevErrorHints) {
+      <p>Angular necesita contenido desde WordPress (<code>/wp-json/values/v1/wealth</code>) o el CMS Node en <code>:7071</code>.</p>
+      <ol>
+        <li>WordPress: <code>npm run wp:up</code> y completa la instalación en <a href="http://127.0.0.1:8080/wp-admin/install.php">127.0.0.1:8080</a></li>
+        <li>O arranca todo: <code>npm run dev</code> desde el repo</li>
+      </ol>
+    } @else {
+      <p>No pudimos obtener el contenido del sitio. Intenta de nuevo en unos minutos o escríbenos a <a [href]="'mailto:contacto@valuescorp.cl'">contacto&#64;valuescorp.cl</a>.</p>
+    }
   </div>
 } @else {
   <p class="vc-ws-fallback">Cargando…</p>

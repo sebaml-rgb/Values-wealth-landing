@@ -64,15 +64,15 @@
 
   --vc-ws-ink: var(--color-ink);
   --vc-ws-ink-muted: var(--color-muted);
-  --vc-ws-day-ink: var(--color-ink);
-  --vc-ws-day-muted: var(--color-muted);
+  --vc-ws-day-ink: #2b2b2b;
+  --vc-ws-day-muted: color-mix(in srgb, #2b2b2b 72%, #ffffff);
 
   --vc-ws-surface: var(--color-paper-2);
   --vc-ws-surface-page: var(--color-desk);
-  --vc-ws-on-dark: color-mix(in srgb, #ffffff 50%, var(--vc-ws-brand-sand) 8%);
+  --vc-ws-on-dark: #ffffff;
   --vc-ws-dark: var(--vc-ws-brand-section);
-  --vc-ws-dark-soft: color-mix(in srgb, #ffffff 40%, var(--vc-ws-brand-sand) 10%);
-  --vc-ws-dark-muted: color-mix(in srgb, #ffffff 30%, var(--vc-ws-brand-sand) 12%);
+  --vc-ws-dark-soft: #ffffff;
+  --vc-ws-dark-muted: #ffffff;
   --vc-ws-hairline: var(--color-rule);
   --vc-ws-hairline-dark: var(--color-rule-2);
   --vc-ws-well-rule: var(--color-rule);
@@ -87,8 +87,8 @@
 
   --vc-ws-container: 1280px;
   --vc-ws-gutter: 24px;
-  --vc-ws-header-stack: 122px;
-  --vc-ws-header-bar: 76px;
+  --vc-ws-header-stack: 112px;
+  --vc-ws-header-bar: 72px;
   --vc-ws-header-glass: var(--vc-ws-glass-light);
   --vc-ws-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --vc-ws-motion: 220ms;
@@ -98,7 +98,11 @@
   --vc-ws-font-mono: var(--vc-ws-font-display);
   --vc-ws-tracking-display: -0.02em;
   --vc-ws-display-weight: 500;
-  --vc-ws-type-scale: 1.38;
+  /* Desktop: 16px base; h2/hero alineados con wealth.html (28–38px / 36–60px) */
+  --vc-ws-type-scale: 1;
+  --vc-ws-type-hero: clamp(2.25rem, 4.4vw, 3.75rem);
+  --vc-ws-type-h2: clamp(1.75rem, 3vw, 2.375rem);
+  --vc-ws-type-h2-feature: clamp(1.75rem, 3.2vw, 2.625rem);
   --vc-ws-radius-card: 8px;
   --vc-ws-radius-inner: 6px;
   --vc-ws-radius-pill: 8px;
@@ -123,17 +127,17 @@ html {
 /* iPad / tablet */
 @media (max-width: 1024px) {
   :root {
-    --vc-ws-type-scale: 1.22;
+    --vc-ws-type-scale: 1;
     --vc-ws-gutter: 22px;
     --vc-ws-header-bar: 72px;
-    --vc-ws-header-stack: 116px;
+    --vc-ws-header-stack: 114px;
   }
 }
 
 /* Mobile */
 @media (max-width: 768px) {
   :root {
-    --vc-ws-type-scale: 1.08;
+    --vc-ws-type-scale: 1.03;
     --vc-ws-gutter: 18px;
     --vc-ws-header-bar: 68px;
     --vc-ws-header-stack: 108px;
@@ -278,18 +282,20 @@ a.vc-ws-btn:hover {
 .vc-ws-header__inner {
   max-width: var(--vc-ws-container);
   margin: 0 auto;
-  padding: 14px var(--vc-ws-gutter);
+  padding: clamp(22px, 2.5vw, 28px) var(--vc-ws-gutter);
 }
 
 .vc-ws-brand {
   display: block;
   flex-shrink: 0;
   line-height: 0;
+  min-width: 110px;
 }
 
 .vc-ws-brand img {
   display: block;
   width: min(100%, 370px);
+  min-width: 110px;
   height: auto;
   max-height: 53px;
   object-fit: contain;
@@ -325,12 +331,12 @@ a.vc-ws-btn:hover {
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--vc-ws-accent-text);
+  color: color-mix(in srgb, var(--vc-ws-brand-shadow) 78%, #1a333c);
   margin: 0 0 16px;
 }
 
 .vc-ws-kicker--on-dark {
-  color: var(--vc-ws-dark-soft);
+  color: #ffffff;
 }
 
 .vc-ws-btn {
@@ -451,11 +457,19 @@ html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
 .vc-ws-flip__face--back {
   transform: rotateY(180deg);
   background: var(--vc-ws-dark);
-  color: var(--vc-ws-on-dark);
+  color: #ffffff;
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: auto;
+}
+
+.vc-ws-flip__face--back h3,
+.vc-ws-flip__face--back p,
+.vc-ws-flip__hint {
+  color: #ffffff;
 }
 
 .vc-ws-flip__media {
@@ -474,7 +488,7 @@ html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
   position: absolute;
   left: 16px;
   bottom: 16px;
-  color: var(--vc-ws-on-dark);
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -503,4 +517,39 @@ html.vc-ws-motion [data-parallax-reveal].dc-parallax-visible {
   .vc-ws-btn:active {
     transform: none;
   }
+}
+
+/* Filosofía + Sobre A&G: texto blanco sobre fondo section (global, no encapsulado) */
+.vc-ws-section--filosofia {
+  color: #ffffff;
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: auto;
+}
+
+.vc-ws-section--filosofia .vc-ws-kicker,
+.vc-ws-section--filosofia .vc-ws-kicker--on-dark,
+.vc-ws-section--filosofia .vc-ws-filosofia-title,
+.vc-ws-section--filosofia .vc-ws-filosofia-text,
+.vc-ws-section--filosofia .vc-ws-filosofia-ag-intro,
+.vc-ws-section--filosofia .vc-ws-filosofia-ag-text,
+.vc-ws-section--filosofia .vc-ws-filosofia-ag-highlight__value,
+.vc-ws-section--filosofia .vc-ws-filosofia-ag-highlight__title,
+.vc-ws-section--filosofia .vc-ws-filosofia-ag-highlight__text {
+  color: #ffffff;
+}
+
+/* Footer y superficies oscuras: mismo blanco que Filosofía */
+.vc-ws-footer {
+  color: #ffffff;
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: auto;
+}
+
+.vc-ws-footer__tagline,
+.vc-ws-footer__heading,
+.vc-ws-footer__grid a,
+.vc-ws-footer__legal,
+.vc-ws-footer__legal a,
+.vc-ws-footer__legal a:hover {
+  color: #ffffff;
 }

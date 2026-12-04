@@ -45,6 +45,7 @@ npx serve -l 3456
 ## Variables
 
 - **Contacto:** `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` en `apps/cms-api/.env`
+- **Turnstile (opcional):** `TURNSTILE_SECRET_KEY` en Vercel/`apps/cms-api`; `TURNSTILE_SITE_KEY` en Vercel (build inyecta la clave al Angular)
 - **CMS Node (legacy):** `CMS_ADMIN_TOKEN` — no necesario si usas WordPress (`contentProvider: 'wordpress'` en Angular)
 
 ## Origen

@@ -1,3 +1,7 @@
+import { clientIp, rateLimit } from './rate-limit.js';
+import { isValidEmail, normalizeEmail } from './email.js';
+import { verifyTurnstile } from './turnstile.js';
+
 const PAGES = { home: 'Values Corp', wealth: 'A&G Wealth Solutions', factoring: 'Factoring Solutions' };
 const LABELS = {
   nombre: 'Nombre',
@@ -8,9 +12,13 @@ const LABELS = {
   facturacion: 'Facturación mensual',
   mensaje: 'Mensaje',
 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export async function handleContact(req, res) {
+  const ip = clientIp(req);
+  const rl = rateLimit({ key: `contact:${ip}`, max: 6, windowMs: 60_000 });
+  if (!rl.allowed) {
+    res.setHeader('Retry-After', String(rl.retryAfterSec));
+    return res.status(429).json({ ok: false, error: 'rate_limited' });
+  }
   let body = req.body || {};
   if (typeof body === 'string') {
     try {
@@ -22,6 +30,12 @@ export async function handleContact(req, res) {
 
   if (body.website) return res.status(200).json({ ok: true });
 
+  const turnstileOk = await verifyTurnstile(
+    body.turnstileToken || body['cf-turnstile-response'],
+    ip,
+  );
+  if (!turnstileOk) return res.status(400).json({ ok: false, error: 'captcha' });
+
   const clean = (v, max) => String(v ?? '').trim().slice(0, max);
   const fields = {};
   for (const key of Object.keys(LABELS)) {
@@ -30,7 +44,8 @@ export async function handleContact(req, res) {
   }
   const page = PAGES[body.page] ? body.page : 'wealth';
 
-  if (!fields.email || !EMAIL_RE.test(fields.email)) {
+  fields.email = normalizeEmail(fields.email);
+  if (!fields.email || !isValidEmail(fields.email)) {
     return res.status(400).json({ ok: false, error: 'email' });
   }
 

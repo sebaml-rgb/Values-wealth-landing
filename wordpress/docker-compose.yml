@@ -1,14 +1,14 @@
 # WordPress headless (CMS) — solo desarrollo local.
-# Sitio público: Angular. Edición: http://localhost:8080/wp-admin
+# Sitio público: Angular. Edición: http://127.0.0.1:8080/wp-admin
 services:
   db:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: wordpress
-      MYSQL_USER: wordpress
-      MYSQL_PASSWORD: wordpress
-      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wordpress}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
     volumes:
       - wp_db_data:/var/lib/mysql
     healthcheck:
@@ -21,13 +21,14 @@ services:
     image: wordpress:6.7-php8.2-apache
     restart: unless-stopped
     ports:
-      - '8080:80'
+      - '127.0.0.1:8080:80'
     environment:
       WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_USER: wordpress
-      WORDPRESS_DB_PASSWORD: wordpress
-      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress}
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
     volumes:
+      - wp_uploads:/var/www/html/wp-content/uploads
       - ./wp-content/plugins/values-wealth-headless:/var/www/html/wp-content/plugins/values-wealth-headless
       - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
     depends_on:
@@ -36,3 +37,4 @@ services:
 
 volumes:
   wp_db_data:
+  wp_uploads:

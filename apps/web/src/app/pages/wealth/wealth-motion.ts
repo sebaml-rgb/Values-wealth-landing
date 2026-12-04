@@ -1,10 +1,6 @@
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Swiper from 'swiper';
 import { A11y, Navigation, Pagination } from 'swiper/modules';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function animateCountUp(el: HTMLElement, reduce: boolean): void {
   if (reduce || el.dataset['countDone'] === '1') return;
@@ -43,20 +39,6 @@ function observeCountUps(root: ParentNode, reduce: boolean): IntersectionObserve
   );
   nodes.forEach((n) => io.observe(n));
   return io;
-}
-
-function initHeroTitleLines(hero: HTMLElement, reduce: boolean): void {
-  const lines = [...hero.querySelectorAll<HTMLElement>('.vc-ws-hero__title-line')];
-  if (!lines.length || reduce) return;
-  gsap.set(lines, { y: 44, opacity: 0 });
-  gsap.to(lines, {
-    y: 0,
-    opacity: 1,
-    stagger: 0.11,
-    duration: 0.9,
-    ease: 'power3.out',
-    delay: 0.12,
-  });
 }
 
 const HERO_LOOP_FADE_S = 0.75;
@@ -198,11 +180,11 @@ export function initWealthMotion(root: ParentNode): () => void {
   let lenis: Lenis | undefined;
   let scrollY = window.scrollY;
   let lenisRaf: ((time: number) => void) | undefined;
+  let lenisRafId = 0;
 
   if (hero) {
     const markHeroReady = () => {
       hero.classList.add('vc-ws-hero--ready');
-      if (!reduce) initHeroTitleLines(hero, reduce);
     };
     if (!reduce) requestAnimationFrame(markHeroReady);
     else markHeroReady();
@@ -244,14 +226,13 @@ export function initWealthMotion(root: ParentNode): () => void {
     });
     lenis.on('scroll', ({ scroll }: { scroll: number }) => {
       scrollY = scroll;
-      ScrollTrigger.update();
       runScrollFrame();
     });
     lenisRaf = (time: number) => {
       lenis?.raf(time);
-      requestAnimationFrame(lenisRaf!);
+      lenisRafId = requestAnimationFrame(lenisRaf!);
     };
-    requestAnimationFrame(lenisRaf);
+    lenisRafId = requestAnimationFrame(lenisRaf);
   }
 
   if (reduce) {
@@ -285,8 +266,9 @@ export function initWealthMotion(root: ParentNode): () => void {
     revealEls.forEach(revealVisible);
   }
 
+  const flipHandlers: Array<{ card: HTMLElement; onClick: (e: Event) => void }> = [];
   root.querySelectorAll<HTMLElement>('.vc-ws-flip').forEach((card) => {
-    card.addEventListener('click', (e) => {
+    const onClick = (e: Event) => {
       if (!coarsePointer) return;
       if (!card.classList.contains('is-flipped')) {
         e.preventDefault();
@@ -295,7 +277,9 @@ export function initWealthMotion(root: ParentNode): () => void {
         });
         card.classList.add('is-flipped');
       }
-    });
+    };
+    card.addEventListener('click', onClick);
+    flipHandlers.push({ card, onClick });
   });
 
   let ticking = false;
@@ -346,14 +330,15 @@ export function initWealthMotion(root: ParentNode): () => void {
     revealObserver?.disconnect();
     countObserver?.disconnect();
     anchorLinks.forEach((a) => a.removeEventListener('click', onAnchorClick));
+    flipHandlers.forEach(({ card, onClick }) => card.removeEventListener('click', onClick));
     parallaxEls.forEach((el) => {
       el.style.transform = '';
     });
     if (heroVideoStack) heroVideoStack.style.transform = '';
     header?.classList.remove('is-solid');
     gestSwiper?.destroy(true, true);
+    if (lenisRafId) cancelAnimationFrame(lenisRafId);
     lenis?.destroy();
-    ScrollTrigger.getAll().forEach((t) => t.kill());
     document.documentElement.classList.remove('vc-ws-motion', 'lenis');
   };
 }

@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin must-use: activa Values Wealth Headless sin paso manual.
+ * El ciclo de vida oficial es MU + seed idempotente en init (sin activation hook).
  *
  * @package ValuesWealth
  */

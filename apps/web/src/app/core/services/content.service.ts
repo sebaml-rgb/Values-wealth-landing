@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { WealthPageContent } from '../models/wealth-content.model';
+import { sanitizeWealthContent } from '../utils/cms-url';
 
 type WealthApiResponse = { ok?: boolean; data?: WealthPageContent };
 
@@ -13,9 +14,7 @@ export class ContentService {
   getWealthPage(): Observable<WealthPageContent> {
     if (environment.contentProvider === 'wordpress') {
       return this.fetchWordPress().pipe(
-        switchMap((data) =>
-          data ? of(data) : this.getWealthPageLegacy(),
-        ),
+        switchMap((data) => (data ? of(data) : this.getWealthPageLegacy())),
         catchError(() => this.getWealthPageLegacy()),
       );
     }
@@ -23,15 +22,18 @@ export class ContentService {
   }
 
   private fetchWordPress(): Observable<WealthPageContent | null> {
-    const paths = [
-      environment.wordpressWealthPath,
-      (environment as { wordpressDirectUrl?: string }).wordpressDirectUrl,
-    ].filter(Boolean) as string[];
+    const paths = [environment.wordpressWealthPath];
+    if (!environment.production && (environment as { wordpressDirectUrl?: string }).wordpressDirectUrl) {
+      paths.push((environment as { wordpressDirectUrl?: string }).wordpressDirectUrl!);
+    }
 
     const tryPath = (index: number): Observable<WealthPageContent | null> => {
       if (index >= paths.length) return of(null);
       return this.http.get<WealthApiResponse>(paths[index]).pipe(
-        map((r) => (r?.ok && r.data ? r.data : null)),
+        map((r) => {
+          if (!r?.ok || !r.data) return null;
+          return sanitizeWealthContent(r.data);
+        }),
         catchError(() => tryPath(index + 1)),
       );
     };
@@ -39,21 +41,11 @@ export class ContentService {
   }
 
   private getWealthPageLegacy(): Observable<WealthPageContent> {
-    return this.http
-      .get<WealthApiResponse>(`${environment.apiBaseUrl}/api/v1/pages/wealth`)
-      .pipe(
-        map((r) => {
-          if (!r?.ok || !r.data) throw new Error('legacy_cms_empty');
-          return r.data;
-        }),
-      );
-  }
-
-  saveWealthPage(body: WealthPageContent, adminToken: string): Observable<{ ok: boolean }> {
-    return this.http.put<{ ok: boolean }>(
-      `${environment.apiBaseUrl}/api/v1/admin/pages/wealth`,
-      body,
-      { headers: { Authorization: `Bearer ${adminToken}` } },
+    return this.http.get<WealthApiResponse>(`${environment.apiBaseUrl}/api/v1/pages/wealth`).pipe(
+      map((r) => {
+        if (!r?.ok || !r.data) throw new Error('legacy_cms_empty');
+        return sanitizeWealthContent(r.data);
+      }),
     );
   }
 }

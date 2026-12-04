@@ -1381,10 +1381,17 @@
       const bg = appTheme === "dark" ? CANVAS_BG_DARK : CANVAS_BG_LIGHT;
       canvasStyleEl.textContent = `html,body{background:${bg}}#dc-root>.sc-host{position:relative}`;
     }
+    function parentTargetOrigin() {
+      try {
+        if (document.referrer) return new URL(document.referrer).origin;
+      } catch {
+      }
+      return window.location.origin;
+    }
     function postDesignMode(mode) {
       if (window.parent === window) return;
       try {
-        window.parent.postMessage({ type: "__dc_design_mode", mode }, "*");
+        window.parent.postMessage({ type: "__dc_design_mode", mode }, parentTargetOrigin());
       } catch {
       }
     }
@@ -1851,6 +1858,13 @@
     const baseCss = document.createElement("style");
     baseCss.textContent = BASE_CSS;
     document.head.prepend(baseCss);
+    const parentTargetOrigin = () => {
+      try {
+        if (document.referrer) return new URL(document.referrer).origin;
+      } catch {
+      }
+      return window.location.origin;
+    };
     const notifyHost = () => {
       if (window.parent === window) return;
       const r = runtime.registry.entries[rootName];
@@ -1862,7 +1876,7 @@
             propsMeta: r && r.propsMeta || null,
             preview: r && r.preview || null
           },
-          "*"
+          parentTargetOrigin()
         );
       } catch {
       }

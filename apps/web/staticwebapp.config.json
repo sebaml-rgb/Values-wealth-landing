@@ -1,9 +1,26 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/*.css", "/*.js", "/*.map", "/api/*"]
+    "exclude": [
+      "/assets/*",
+      "/*.css",
+      "/*.js",
+      "/*.map",
+      "/api/*",
+      "/privacidad",
+      "/privacidad.html",
+      "/terminos",
+      "/terminos.html",
+      "/sitemap.xml",
+      "/robots.txt"
+    ]
   },
   "routes": [
+    {
+      "route": "/wp-json/*",
+      "allowedRoles": ["anonymous", "authenticated"],
+      "rewrite": "https://cms.valuescorp.cl/wp-json/*"
+    },
     {
       "route": "/admin*",
       "allowedRoles": ["administrator"]
@@ -12,10 +29,5 @@
       "route": "/api/*",
       "allowedRoles": ["anonymous"]
     }
-  ],
-  "responseOverrides": {
-    "401": {
-      "rewrite": "/index.html"
-    }
-  }
+  ]
 }

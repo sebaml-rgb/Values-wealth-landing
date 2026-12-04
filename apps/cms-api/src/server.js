@@ -1,8 +1,10 @@
 import 'dotenv/config';
+import { timingSafeEqual } from 'node:crypto';
 import cors from 'cors';
 import express from 'express';
 import { openDb, getPage, upsertPage } from './db.js';
 import { handleContact } from './contact.js';
+import { validateWealthPage } from './validate-page.js';
 
 const app = express();
 const db = openDb();
@@ -40,15 +42,20 @@ function requireAdmin(req, res, next) {
   }
   const auth = req.headers.authorization || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  if (token !== adminToken) return res.status(401).json({ ok: false, error: 'unauthorized' });
+  const a = Buffer.from(token);
+  const b = Buffer.from(adminToken);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) {
+    return res.status(401).json({ ok: false, error: 'unauthorized' });
+  }
   next();
 }
 
 app.put('/api/v1/admin/pages/:slug', requireAdmin, (req, res) => {
   const slug = req.params.slug;
   const body = req.body;
-  if (!body || typeof body !== 'object') {
-    return res.status(400).json({ ok: false, error: 'invalid_body' });
+  const validation = validateWealthPage(body);
+  if (!validation.ok) {
+    return res.status(400).json({ ok: false, error: validation.error });
   }
   body.slug = slug;
   const meta = upsertPage(db, slug, body);

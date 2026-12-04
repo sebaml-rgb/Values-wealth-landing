@@ -1,7 +1,7 @@
-@import './styles/wealth-tokens';
-@import './styles/wealth-hero';
-@import './styles/wealth-effects';
-@import 'lenis/dist/lenis.css';
+@use './styles/wealth-tokens';
+@use './styles/wealth-hero';
+@use './styles/wealth-effects';
+@use 'lenis/dist/lenis.css';
 
 * {
   box-sizing: border-box;

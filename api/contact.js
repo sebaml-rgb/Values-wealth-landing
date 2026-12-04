@@ -11,7 +11,9 @@ const LABELS = {
   nombre: 'Nombre', empresa: 'Empresa', email: 'Email', interes: 'Me interesa',
   perfil: 'Perfil', facturacion: 'Facturación mensual', mensaje: 'Mensaje',
 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const { clientIp, rateLimit } = require('./rate-limit');
+const { normalizeEmail, isValidEmail } = require('./email');
+const { verifyTurnstile } = require('./turnstile');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -27,15 +29,26 @@ module.exports = async (req, res) => {
   // Honeypot: bots fill the hidden "website" field; pretend success.
   if (body.website) return res.status(200).json({ ok: true });
 
+  const ip = clientIp(req);
+  const turnstileOk = await verifyTurnstile(body.turnstileToken || body['cf-turnstile-response'], ip);
+  if (!turnstileOk) return res.status(400).json({ ok: false, error: 'captcha' });
+
   const clean = (v, max) => String(v ?? '').trim().slice(0, max);
   const fields = {};
   for (const key of Object.keys(LABELS)) {
     const value = clean(body[key], key === 'mensaje' ? 4000 : 200);
     if (value) fields[key] = value;
   }
-  const page = PAGES[body.page] ? body.page : 'home';
+  const rl = rateLimit({ key: `contact:${ip}`, max: 6, windowMs: 60_000 });
+  if (!rl.allowed) {
+    res.setHeader('Retry-After', String(rl.retryAfterSec));
+    return res.status(429).json({ ok: false, error: 'rate_limited' });
+  }
 
-  if (!fields.email || !EMAIL_RE.test(fields.email)) {
+  const page = PAGES[body.page] ? body.page : 'wealth';
+
+  fields.email = normalizeEmail(fields.email);
+  if (!fields.email || !isValidEmail(fields.email)) {
     return res.status(400).json({ ok: false, error: 'email' });
   }
   if (!process.env.RESEND_API_KEY) {

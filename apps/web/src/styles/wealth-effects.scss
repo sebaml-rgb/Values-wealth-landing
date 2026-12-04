@@ -1,6 +1,6 @@
-@import 'swiper/css';
-@import 'swiper/css/navigation';
-@import 'swiper/css/pagination';
+@use 'swiper/css';
+@use 'swiper/css/navigation';
+@use 'swiper/css/pagination';
 
 html.lenis,
 html.lenis body {
@@ -17,7 +17,7 @@ html.lenis body {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  min-height: 76px;
+  min-height: var(--vc-ws-header-bar, 72px);
 }
 
 .vc-ws-brand {
@@ -133,8 +133,9 @@ html.lenis body {
 
 @media (max-width: 768px) {
   .vc-ws-brand img {
-    max-height: 46px;
+    max-height: 52px;
     width: min(100%, 300px);
+    min-width: 110px;
   }
 
   .vc-ws-nav-pill__link {

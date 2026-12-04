@@ -13,6 +13,56 @@ final class Admin {
 	private const PAGE_SLUG = 'values-wealth-landing';
 	private const NONCE     = 'values_wealth_save';
 
+	private static function sanitize_href(string $raw): string {
+		$raw = trim($raw);
+		if ( $raw === '' || str_starts_with( $raw, '#' ) ) {
+			return sanitize_text_field( $raw );
+		}
+		if ( str_starts_with( $raw, '/' ) && ! str_starts_with( $raw, '//' ) ) {
+			return sanitize_text_field( $raw );
+		}
+		$url = esc_url_raw( $raw );
+		return $url !== '' ? $url : '';
+	}
+
+	/**
+	 * @param array<string, mixed> $content
+	 * @param array<string, mixed> $raw
+	 */
+	private static function merge_estrategia_tabs(array &$content, array $raw): void {
+		$tab_keys = [ 'fixed', 'equity', 'alts' ];
+		if ( ! isset( $raw['sections']['estrategia']['tabs'] ) || ! is_array( $raw['sections']['estrategia']['tabs'] ) ) {
+			return;
+		}
+		foreach ( $tab_keys as $tab_key ) {
+			if ( ! isset( $raw['sections']['estrategia']['tabs'][ $tab_key ] ) || ! is_array( $raw['sections']['estrategia']['tabs'][ $tab_key ] ) ) {
+				continue;
+			}
+			foreach ( $raw['sections']['estrategia']['tabs'][ $tab_key ] as $i => $item ) {
+				if ( ! is_array( $item ) ) {
+					continue;
+				}
+				$content['sections']['estrategia']['tabs'][ $tab_key ][ $i ] = [
+					'title'   => sanitize_text_field( $item['title'] ?? '' ),
+					'text'    => sanitize_textarea_field( $item['text'] ?? '' ),
+					'horizon' => sanitize_text_field( $item['horizon'] ?? '' ),
+				];
+			}
+		}
+	}
+
+	private static function sanitize_media_url(string $raw): string {
+		$raw = trim( $raw );
+		if ( $raw === '' ) {
+			return '';
+		}
+		if ( str_starts_with( $raw, '/' ) && ! str_starts_with( $raw, '//' ) ) {
+			return sanitize_text_field( $raw );
+		}
+		$url = esc_url_raw( $raw );
+		return $url !== '' ? $url : '';
+	}
+
 	public static function register(): void {
 		add_action('admin_menu', [self::class, 'menu']);
 		add_action('admin_init', [self::class, 'handle_save']);
@@ -83,7 +133,7 @@ final class Admin {
 				$content['seo']['title']       = sanitize_text_field($raw['seo']['title'] ?? '');
 				$content['seo']['description'] = sanitize_textarea_field($raw['seo']['description'] ?? '');
 				$content['seo']['canonical']   = esc_url_raw($raw['seo']['canonical'] ?? '');
-				$content['seo']['ogImage']     = sanitize_text_field($raw['seo']['ogImage'] ?? '');
+				$content['seo']['ogImage']     = self::sanitize_media_url( (string) ( $raw['seo']['ogImage'] ?? '' ) );
 				break;
 			case 'utility':
 				$content['utility']['officesLabel']      = sanitize_text_field($raw['utility']['officesLabel'] ?? '');
@@ -92,7 +142,7 @@ final class Admin {
 				break;
 			case 'nav':
 				$content['nav']['brandAria'] = sanitize_text_field($raw['nav']['brandAria'] ?? '');
-				$content['nav']['logoSrc']   = sanitize_text_field($raw['nav']['logoSrc'] ?? '');
+				$content['nav']['logoSrc']   = self::sanitize_media_url( (string) ( $raw['nav']['logoSrc'] ?? '' ) );
 				$content['nav']['ctaLabel']  = sanitize_text_field($raw['nav']['ctaLabel'] ?? '');
 				if (isset($raw['nav']['links']) && is_array($raw['nav']['links'])) {
 					foreach ($raw['nav']['links'] as $i => $link) {
@@ -100,7 +150,7 @@ final class Admin {
 							continue;
 						}
 						$content['nav']['links'][ $i ]['label'] = sanitize_text_field($link['label'] ?? '');
-						$content['nav']['links'][ $i ]['href']   = sanitize_text_field($link['href'] ?? '');
+						$content['nav']['links'][ $i ]['href']   = self::sanitize_href( (string) ( $link['href'] ?? '' ) );
 					}
 				}
 				break;
@@ -115,20 +165,32 @@ final class Admin {
 						)
 					);
 				}
-				$content['hero']['highlight']['countTarget'] = isset($raw['hero']['highlight']['countTarget'])
-					? (int) $raw['hero']['highlight']['countTarget']
-					: (int) ( $content['hero']['highlight']['countTarget'] ?? 0 );
-				$content['hero']['highlight']['suffix'] = sanitize_text_field($raw['hero']['highlight']['suffix'] ?? '');
-				$content['hero']['highlight']['label']  = sanitize_text_field($raw['hero']['highlight']['label'] ?? '');
+				if ( isset( $raw['hero']['highlight']['stats'] ) && is_array( $raw['hero']['highlight']['stats'] ) ) {
+					$stats = [];
+					foreach ( $raw['hero']['highlight']['stats'] as $stat ) {
+						if ( ! is_array( $stat ) ) {
+							continue;
+						}
+						$stats[] = [
+							'moreLabel'    => sanitize_text_field( $stat['moreLabel'] ?? '' ),
+							'prefix'       => sanitize_text_field( $stat['prefix'] ?? '' ),
+							'countTarget'  => isset( $stat['countTarget'] ) ? (int) $stat['countTarget'] : 0,
+							'suffix'       => sanitize_text_field( $stat['suffix'] ?? '' ),
+							'label'        => sanitize_text_field( $stat['label'] ?? '' ),
+							'format'       => sanitize_text_field( $stat['format'] ?? 'plain' ),
+						];
+					}
+					$content['hero']['highlight']['stats'] = $stats;
+				}
 				$content['hero']['subtitle'] = sanitize_textarea_field($raw['hero']['subtitle'] ?? '');
 				$content['hero']['primaryCta']['label']   = sanitize_text_field($raw['hero']['primaryCta']['label'] ?? '');
-				$content['hero']['primaryCta']['href']    = sanitize_text_field($raw['hero']['primaryCta']['href'] ?? '');
+				$content['hero']['primaryCta']['href']    = self::sanitize_href( (string) ( $raw['hero']['primaryCta']['href'] ?? '' ) );
 				$content['hero']['secondaryCta']['label'] = sanitize_text_field($raw['hero']['secondaryCta']['label'] ?? '');
-				$content['hero']['secondaryCta']['href']  = sanitize_text_field($raw['hero']['secondaryCta']['href'] ?? '');
+				$content['hero']['secondaryCta']['href']  = self::sanitize_href( (string) ( $raw['hero']['secondaryCta']['href'] ?? '' ) );
 				$content['hero']['taglines'][0]           = sanitize_text_field($raw['hero']['taglines'][0] ?? '');
 				$content['hero']['taglines'][1]           = sanitize_text_field($raw['hero']['taglines'][1] ?? '');
-				$content['hero']['videoMp4']               = sanitize_text_field($raw['hero']['videoMp4'] ?? '');
-				$content['hero']['videoMp4Fallback']       = sanitize_text_field($raw['hero']['videoMp4Fallback'] ?? '');
+				$content['hero']['videoMp4']         = self::sanitize_media_url( (string) ( $raw['hero']['videoMp4'] ?? '' ) );
+				$content['hero']['videoMp4Fallback'] = self::sanitize_media_url( (string) ( $raw['hero']['videoMp4Fallback'] ?? '' ) );
 				break;
 			case 'gestion':
 				$content['sections']['gestion']['kicker'] = sanitize_text_field($raw['sections']['gestion']['kicker'] ?? '');
@@ -140,15 +202,70 @@ final class Admin {
 							continue;
 						}
 						$content['sections']['gestion']['cards'][ $i ]['title']    = sanitize_text_field($card['title'] ?? '');
-						$content['sections']['gestion']['cards'][ $i ]['image']     = sanitize_text_field($card['image'] ?? '');
+						$content['sections']['gestion']['cards'][ $i ]['image']     = self::sanitize_media_url( (string) ( $card['image'] ?? '' ) );
 						$content['sections']['gestion']['cards'][ $i ]['backText']  = sanitize_textarea_field($card['backText'] ?? '');
 					}
 				}
 				break;
 			case 'contacto':
-				$content['sections']['contacto']['title']       = sanitize_text_field($raw['sections']['contacto']['title'] ?? '');
-				$content['sections']['contacto']['intro']       = sanitize_textarea_field($raw['sections']['contacto']['intro'] ?? '');
-				$content['sections']['contacto']['submitLabel'] = sanitize_text_field($raw['sections']['contacto']['submitLabel'] ?? '');
+				$content['sections']['contacto']['kicker']       = sanitize_text_field( $raw['sections']['contacto']['kicker'] ?? '' );
+				$content['sections']['contacto']['title']        = sanitize_text_field($raw['sections']['contacto']['title'] ?? '');
+				$content['sections']['contacto']['intro']        = sanitize_textarea_field($raw['sections']['contacto']['intro'] ?? '');
+				$content['sections']['contacto']['submitLabel']  = sanitize_text_field($raw['sections']['contacto']['submitLabel'] ?? '');
+				$content['sections']['contacto']['email']        = sanitize_email( $raw['sections']['contacto']['email'] ?? '' );
+				$content['sections']['contacto']['webLabel']     = sanitize_text_field( $raw['sections']['contacto']['webLabel'] ?? '' );
+				$content['sections']['contacto']['privacyNote'] = sanitize_textarea_field( $raw['sections']['contacto']['privacyNote'] ?? '' );
+				break;
+			case 'proceso':
+				if ( isset( $raw['sections']['proceso']['steps'] ) && is_array( $raw['sections']['proceso']['steps'] ) ) {
+					foreach ( $raw['sections']['proceso']['steps'] as $i => $step ) {
+						if ( ! is_array( $step ) ) {
+							continue;
+						}
+						$content['sections']['proceso']['steps'][ $i ]['num']   = sanitize_text_field( $step['num'] ?? '' );
+						$content['sections']['proceso']['steps'][ $i ]['title'] = sanitize_text_field( $step['title'] ?? '' );
+						$content['sections']['proceso']['steps'][ $i ]['text']  = sanitize_textarea_field( $step['text'] ?? '' );
+					}
+				}
+				break;
+			case 'estrategia':
+				$content['sections']['estrategia']['kicker'] = sanitize_text_field( $raw['sections']['estrategia']['kicker'] ?? '' );
+				$content['sections']['estrategia']['title']  = sanitize_text_field( $raw['sections']['estrategia']['title'] ?? '' );
+				$content['sections']['estrategia']['intro']  = sanitize_textarea_field( $raw['sections']['estrategia']['intro'] ?? '' );
+				self::merge_estrategia_tabs( $content, $raw );
+				break;
+			case 'filosofia':
+				$content['sections']['filosofia']['kicker'] = sanitize_text_field( $raw['sections']['filosofia']['kicker'] ?? '' );
+				$content['sections']['filosofia']['title']  = sanitize_text_field( $raw['sections']['filosofia']['title'] ?? '' );
+				$content['sections']['filosofia']['text']   = sanitize_textarea_field( $raw['sections']['filosofia']['text'] ?? '' );
+				if ( isset( $raw['sections']['filosofia']['pillars'] ) && is_array( $raw['sections']['filosofia']['pillars'] ) ) {
+					foreach ( $raw['sections']['filosofia']['pillars'] as $i => $pillar ) {
+						if ( ! is_array( $pillar ) ) {
+							continue;
+						}
+						$content['sections']['filosofia']['pillars'][ $i ]['title'] = sanitize_text_field( $pillar['title'] ?? '' );
+						$content['sections']['filosofia']['pillars'][ $i ]['text']  = sanitize_textarea_field( $pillar['text'] ?? '' );
+					}
+				}
+				break;
+			case 'equipo':
+				$content['sections']['equipo']['kicker'] = sanitize_text_field( $raw['sections']['equipo']['kicker'] ?? '' );
+				$content['sections']['equipo']['title']  = sanitize_text_field( $raw['sections']['equipo']['title'] ?? '' );
+				$content['sections']['equipo']['intro']  = sanitize_textarea_field( $raw['sections']['equipo']['intro'] ?? '' );
+				$content['sections']['equipo']['body']   = sanitize_textarea_field( $raw['sections']['equipo']['body'] ?? '' );
+				if ( isset( $raw['sections']['equipo']['stats'] ) && is_array( $raw['sections']['equipo']['stats'] ) ) {
+					foreach ( $raw['sections']['equipo']['stats'] as $i => $stat ) {
+						if ( ! is_array( $stat ) ) {
+							continue;
+						}
+						$content['sections']['equipo']['stats'][ $i ]['label'] = sanitize_text_field( $stat['label'] ?? '' );
+						$content['sections']['equipo']['stats'][ $i ]['value'] = sanitize_text_field( $stat['value'] ?? '' );
+					}
+				}
+				break;
+			case 'footer':
+				$content['sections']['footer']['tagline']    = sanitize_text_field( $raw['sections']['footer']['tagline'] ?? '' );
+				$content['sections']['footer']['disclaimer'] = sanitize_textarea_field( $raw['sections']['footer']['disclaimer'] ?? '' );
 				break;
 		}
 		return $content;
@@ -161,12 +278,17 @@ final class Admin {
 
 		$tab     = isset($_GET['tab']) ? sanitize_key((string) $_GET['tab']) : 'hero';
 		$tabs    = [
-			'hero'     => 'Hero',
-			'gestion'  => 'A quién acompañamos',
-			'contacto' => 'Contacto',
-			'nav'      => 'Navegación',
-			'utility'  => 'Barra superior',
-			'seo'      => 'SEO',
+			'hero'       => 'Hero',
+			'gestion'    => 'A quién acompañamos',
+			'proceso'    => 'Proceso',
+			'estrategia' => 'Estrategia',
+			'filosofia'  => 'Filosofía',
+			'equipo'     => 'Equipo',
+			'contacto'   => 'Contacto',
+			'footer'     => 'Footer',
+			'nav'        => 'Navegación',
+			'utility'    => 'Barra superior',
+			'seo'        => 'SEO',
 		];
 		if (! isset($tabs[ $tab ])) {
 			$tab = 'hero';
@@ -211,12 +333,17 @@ final class Admin {
 								<input name="wealth[hero][titleLines][0]" type="text" class="large-text" value="<?php echo esc_attr($c['hero']['titleLines'][0] ?? ''); ?>" /><br />
 								<input name="wealth[hero][titleLines][1]" type="text" class="large-text" value="<?php echo esc_attr($c['hero']['titleLines'][1] ?? ''); ?>" />
 							</td></tr>
-						<tr><th scope="row">Tarjeta hero</th>
-							<td>
-								<input name="wealth[hero][highlight][countTarget]" type="number" min="0" step="1" value="<?php echo esc_attr((string) ( $c['hero']['highlight']['countTarget'] ?? '' )); ?>" />
-								<input name="wealth[hero][highlight][suffix]" type="text" placeholder=" min" value="<?php echo esc_attr($c['hero']['highlight']['suffix'] ?? ''); ?>" />
-								<input name="wealth[hero][highlight][label]" type="text" class="large-text" placeholder="Etiqueta" value="<?php echo esc_attr($c['hero']['highlight']['label'] ?? ''); ?>" />
-							</td></tr>
+						<?php foreach ( $c['hero']['highlight']['stats'] ?? [] as $si => $stat ) : ?>
+							<tr><th scope="row"><?php echo esc_html( sprintf( __( 'Métrica hero %d', 'values-wealth' ), $si + 1 ) ); ?></th>
+								<td>
+									<input name="wealth[hero][highlight][stats][<?php echo (int) $si; ?>][moreLabel]" type="text" placeholder="Más de" value="<?php echo esc_attr( $stat['moreLabel'] ?? '' ); ?>" />
+									<input name="wealth[hero][highlight][stats][<?php echo (int) $si; ?>][prefix]" type="text" placeholder="+" value="<?php echo esc_attr( $stat['prefix'] ?? '' ); ?>" />
+									<input name="wealth[hero][highlight][stats][<?php echo (int) $si; ?>][countTarget]" type="number" min="0" step="1" value="<?php echo esc_attr( (string) ( $stat['countTarget'] ?? '' ) ); ?>" />
+									<input name="wealth[hero][highlight][stats][<?php echo (int) $si; ?>][suffix]" type="text" placeholder=" MM USD" value="<?php echo esc_attr( $stat['suffix'] ?? '' ); ?>" />
+									<input name="wealth[hero][highlight][stats][<?php echo (int) $si; ?>][label]" type="text" class="large-text" placeholder="Etiqueta" value="<?php echo esc_attr( $stat['label'] ?? '' ); ?>" />
+									<input name="wealth[hero][highlight][stats][<?php echo (int) $si; ?>][format]" type="text" placeholder="es-CL" value="<?php echo esc_attr( $stat['format'] ?? 'plain' ); ?>" />
+								</td></tr>
+						<?php endforeach; ?>
 						<tr><th scope="row"><label for="hero_sub">Subtítulo</label></th>
 							<td><textarea name="wealth[hero][subtitle]" id="hero_sub" class="large-text" rows="3"><?php echo esc_textarea($c['hero']['subtitle'] ?? ''); ?></textarea></td></tr>
 						<tr><th scope="row">CTA principal</th>
@@ -253,11 +380,81 @@ final class Admin {
 							<tr><th scope="row">Texto al girar</th><td><textarea name="wealth[sections][gestion][cards][<?php echo (int) $i; ?>][backText]" class="large-text" rows="3"><?php echo esc_textarea($card['backText'] ?? ''); ?></textarea></td></tr>
 						</table>
 					<?php endforeach; ?>
+				<?php elseif ($tab === 'proceso') : ?>
+					<?php foreach ( $c['sections']['proceso']['steps'] ?? [] as $i => $step ) : ?>
+						<h2 class="title"><?php echo esc_html( $step['title'] ?? ( 'Paso ' . ( $i + 1 ) ) ); ?></h2>
+						<table class="form-table" role="presentation">
+							<tr><th scope="row">Número</th><td><input name="wealth[sections][proceso][steps][<?php echo (int) $i; ?>][num]" type="text" value="<?php echo esc_attr( $step['num'] ?? '' ); ?>" /></td></tr>
+							<tr><th scope="row">Título</th><td><input name="wealth[sections][proceso][steps][<?php echo (int) $i; ?>][title]" type="text" class="large-text" value="<?php echo esc_attr( $step['title'] ?? '' ); ?>" /></td></tr>
+							<tr><th scope="row">Texto</th><td><textarea name="wealth[sections][proceso][steps][<?php echo (int) $i; ?>][text]" class="large-text" rows="3"><?php echo esc_textarea( $step['text'] ?? '' ); ?></textarea></td></tr>
+						</table>
+					<?php endforeach; ?>
+				<?php elseif ($tab === 'estrategia') : ?>
+					<table class="form-table" role="presentation">
+						<tr><th scope="row">Kicker</th><td><input name="wealth[sections][estrategia][kicker]" type="text" class="regular-text" value="<?php echo esc_attr( $c['sections']['estrategia']['kicker'] ?? '' ); ?>" /></td></tr>
+						<tr><th scope="row">Título</th><td><input name="wealth[sections][estrategia][title]" type="text" class="large-text" value="<?php echo esc_attr( $c['sections']['estrategia']['title'] ?? '' ); ?>" /></td></tr>
+						<tr><th scope="row">Intro</th><td><textarea name="wealth[sections][estrategia][intro]" class="large-text" rows="3"><?php echo esc_textarea( $c['sections']['estrategia']['intro'] ?? '' ); ?></textarea></td></tr>
+					</table>
+					<?php
+					$estrategia_tabs = [
+						'fixed'  => __( 'Renta fija', 'values-wealth' ),
+						'equity' => __( 'Renta variable', 'values-wealth' ),
+						'alts'   => __( 'Activos alternativos', 'values-wealth' ),
+					];
+					foreach ( $estrategia_tabs as $tab_key => $tab_label ) :
+						foreach ( $c['sections']['estrategia']['tabs'][ $tab_key ] ?? [] as $i => $item ) :
+							?>
+							<h2 class="title"><?php echo esc_html( $tab_label . ' · ' . ( $item['title'] ?? ( 'Ítem ' . ( $i + 1 ) ) ) ); ?></h2>
+							<table class="form-table" role="presentation">
+								<tr><th scope="row">Título</th><td><input name="wealth[sections][estrategia][tabs][<?php echo esc_attr( $tab_key ); ?>][<?php echo (int) $i; ?>][title]" type="text" class="large-text" value="<?php echo esc_attr( $item['title'] ?? '' ); ?>" /></td></tr>
+								<tr><th scope="row">Texto</th><td><textarea name="wealth[sections][estrategia][tabs][<?php echo esc_attr( $tab_key ); ?>][<?php echo (int) $i; ?>][text]" class="large-text" rows="3"><?php echo esc_textarea( $item['text'] ?? '' ); ?></textarea></td></tr>
+								<tr><th scope="row">Horizonte</th><td><input name="wealth[sections][estrategia][tabs][<?php echo esc_attr( $tab_key ); ?>][<?php echo (int) $i; ?>][horizon]" type="text" class="regular-text" value="<?php echo esc_attr( $item['horizon'] ?? '' ); ?>" /></td></tr>
+							</table>
+							<?php
+						endforeach;
+					endforeach;
+					?>
+				<?php elseif ($tab === 'filosofia') : ?>
+					<table class="form-table" role="presentation">
+						<tr><th scope="row">Kicker</th><td><input name="wealth[sections][filosofia][kicker]" type="text" value="<?php echo esc_attr( $c['sections']['filosofia']['kicker'] ?? '' ); ?>" /></td></tr>
+						<tr><th scope="row">Título</th><td><input name="wealth[sections][filosofia][title]" type="text" class="large-text" value="<?php echo esc_attr( $c['sections']['filosofia']['title'] ?? '' ); ?>" /></td></tr>
+						<tr><th scope="row">Texto</th><td><textarea name="wealth[sections][filosofia][text]" class="large-text" rows="5"><?php echo esc_textarea( $c['sections']['filosofia']['text'] ?? '' ); ?></textarea></td></tr>
+					</table>
+					<?php foreach ( $c['sections']['filosofia']['pillars'] ?? [] as $i => $pillar ) : ?>
+						<h2 class="title"><?php echo esc_html( $pillar['title'] ?? ( 'Pilar ' . ( $i + 1 ) ) ); ?></h2>
+						<table class="form-table" role="presentation">
+							<tr><th scope="row">Título</th><td><input name="wealth[sections][filosofia][pillars][<?php echo (int) $i; ?>][title]" type="text" value="<?php echo esc_attr( $pillar['title'] ?? '' ); ?>" /></td></tr>
+							<tr><th scope="row">Texto</th><td><textarea name="wealth[sections][filosofia][pillars][<?php echo (int) $i; ?>][text]" class="large-text" rows="3"><?php echo esc_textarea( $pillar['text'] ?? '' ); ?></textarea></td></tr>
+						</table>
+					<?php endforeach; ?>
+				<?php elseif ($tab === 'equipo') : ?>
+					<table class="form-table" role="presentation">
+						<tr><th scope="row">Kicker</th><td><input name="wealth[sections][equipo][kicker]" type="text" value="<?php echo esc_attr( $c['sections']['equipo']['kicker'] ?? '' ); ?>" /></td></tr>
+						<tr><th scope="row">Título</th><td><input name="wealth[sections][equipo][title]" type="text" class="large-text" value="<?php echo esc_attr( $c['sections']['equipo']['title'] ?? '' ); ?>" /></td></tr>
+						<tr><th scope="row">Intro</th><td><textarea name="wealth[sections][equipo][intro]" class="large-text" rows="3"><?php echo esc_textarea( $c['sections']['equipo']['intro'] ?? '' ); ?></textarea></td></tr>
+						<tr><th scope="row">Cuerpo</th><td><textarea name="wealth[sections][equipo][body]" class="large-text" rows="4"><?php echo esc_textarea( $c['sections']['equipo']['body'] ?? '' ); ?></textarea></td></tr>
+					</table>
+					<?php foreach ( $c['sections']['equipo']['stats'] ?? [] as $i => $stat ) : ?>
+						<h2 class="title"><?php echo esc_html( $stat['label'] ?? ( 'Stat ' . ( $i + 1 ) ) ); ?></h2>
+						<table class="form-table" role="presentation">
+							<tr><th scope="row">Etiqueta</th><td><input name="wealth[sections][equipo][stats][<?php echo (int) $i; ?>][label]" type="text" value="<?php echo esc_attr( $stat['label'] ?? '' ); ?>" /></td></tr>
+							<tr><th scope="row">Valor</th><td><input name="wealth[sections][equipo][stats][<?php echo (int) $i; ?>][value]" type="text" value="<?php echo esc_attr( $stat['value'] ?? '' ); ?>" /></td></tr>
+						</table>
+					<?php endforeach; ?>
 				<?php elseif ($tab === 'contacto') : ?>
 					<table class="form-table" role="presentation">
+						<tr><th scope="row">Kicker</th><td><input name="wealth[sections][contacto][kicker]" type="text" value="<?php echo esc_attr( $c['sections']['contacto']['kicker'] ?? '' ); ?>" /></td></tr>
 						<tr><th scope="row">Título</th><td><input name="wealth[sections][contacto][title]" type="text" class="large-text" value="<?php echo esc_attr($c['sections']['contacto']['title'] ?? ''); ?>" /></td></tr>
 						<tr><th scope="row">Intro</th><td><textarea name="wealth[sections][contacto][intro]" class="large-text" rows="3"><?php echo esc_textarea($c['sections']['contacto']['intro'] ?? ''); ?></textarea></td></tr>
+						<tr><th scope="row">Email</th><td><input name="wealth[sections][contacto][email]" type="email" value="<?php echo esc_attr( $c['sections']['contacto']['email'] ?? '' ); ?>" /></td></tr>
+						<tr><th scope="row">Web</th><td><input name="wealth[sections][contacto][webLabel]" type="text" value="<?php echo esc_attr( $c['sections']['contacto']['webLabel'] ?? '' ); ?>" /></td></tr>
 						<tr><th scope="row">Botón</th><td><input name="wealth[sections][contacto][submitLabel]" type="text" class="regular-text" value="<?php echo esc_attr($c['sections']['contacto']['submitLabel'] ?? ''); ?>" /></td></tr>
+						<tr><th scope="row">Aviso privacidad</th><td><textarea name="wealth[sections][contacto][privacyNote]" class="large-text" rows="2"><?php echo esc_textarea( $c['sections']['contacto']['privacyNote'] ?? '' ); ?></textarea></td></tr>
+					</table>
+				<?php elseif ($tab === 'footer') : ?>
+					<table class="form-table" role="presentation">
+						<tr><th scope="row">Tagline</th><td><input name="wealth[sections][footer][tagline]" type="text" class="large-text" value="<?php echo esc_attr( $c['sections']['footer']['tagline'] ?? '' ); ?>" /></td></tr>
+						<tr><th scope="row">Disclaimer</th><td><textarea name="wealth[sections][footer][disclaimer]" class="large-text" rows="4"><?php echo esc_textarea( $c['sections']['footer']['disclaimer'] ?? '' ); ?></textarea></td></tr>
 					</table>
 				<?php elseif ($tab === 'nav') : ?>
 					<table class="form-table" role="presentation">

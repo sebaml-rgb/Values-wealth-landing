@@ -10,6 +10,7 @@ export interface ContactPayload {
   perfil?: string;
   mensaje?: string;
   website?: string;
+  turnstileToken?: string;
 }
 
 @Injectable({ providedIn: 'root' })

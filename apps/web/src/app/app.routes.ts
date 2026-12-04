@@ -1,9 +1,17 @@
 import { Routes } from '@angular/router';
-import { WealthPageComponent } from './pages/wealth/wealth-page.component';
-import { AdminPageComponent } from './admin/admin-page.component';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
-  { path: '', component: WealthPageComponent },
-  { path: 'admin', component: AdminPageComponent },
+  {
+    path: '',
+    loadComponent: () =>
+      import('./pages/wealth/wealth-page.component').then((m) => m.WealthPageComponent),
+  },
+  {
+    path: 'admin',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./admin/admin-page.component').then((m) => m.AdminPageComponent),
+  },
   { path: '**', redirectTo: '' },
 ];
